@@ -22,6 +22,98 @@ const ORDEN = {
 	5: ["marta", "nino"],
 	6: ["final_marta", "final_nino"]
 }
+const MONOLOGOS_A_CALLE = {    # cabina -> calle (noche que acaba de terminar)
+	1: [
+		"Cinco llamadas, cinco voces. Ninguna cuenta la misma historia.",
+		"Una madre busca a su hijo. Un niño me pidió ayuda desde un lugar oscuro. Quiero creer que es el mismo.",
+		"Nadie más los escuchó. En esta ciudad ya no escucha nadie: solo yo los oigo a todos.",
+		"Lo que me cuentan se queda anotado, y lo anotado se enciende en la calle.",
+		"Pero la gente miente, recuerda mal o se calla. No le creeré a nadie solo por cómo suena.",
+		"Saldré a mirar con mis propios ojos, y sacaré mis propias conclusiones.",
+		"Hasta el amanecer tengo tres luces. Cada pista que examine apagará una, a veces dos.",
+	],
+	2: [
+		"El niño sigue vivo. Eso, al menos, lo sé.",
+		"Pero lo que me cuentan es miedo, y el miedo exagera. Los objetos no.",
+		"Las voces me dan el rumbo. Lo que encuentre tendré que juzgarlo yo.",
+	],
+	3: [
+		"Ernesto, Rosa, Marta. Cada uno guarda un pedazo del pueblo en la boca.",
+		"Hay lugares que se repiten en más de una voz. Eso nunca es casualidad.",
+		"Tres luces otra vez. Elegiré con cuidado cuáles gastar.",
+	],
+	4: [
+		"Cada noche aparece un detalle nuevo, y casi todos apuntan a la misma calle.",
+		"Ya no busco solo a un niño: busco a alguien que camina esta ciudad como si fuera suya.",
+		"No puedo seguirlo todo. Tendré que decidir a quién le creo.",
+	],
+	5: [
+		"Marta se contradice. El niño cree saber quién fue. Dos voces que se parecen demasiado a una certeza.",
+		"Una certeza sin pruebas es solo otra voz. Necesito algo que pueda tocar.",
+		"Es la última noche en la calle.",
+	],
+}
+
+const MONOLOGOS_A_CABINA = {   # calle -> cabina (noche que empieza)
+	1: ["Noche 1", "Soy la voz de la madrugada. Casi nadie escucha, pero siempre alguien llama."],
+	2: ["Amanece sin respuestas, pero con cosas que antes no tenía.", "Vuelvo a la cabina. Alguien tiene que estar al aire."],
+	3: ["Lo que vi no coincide del todo con lo que me contaron.", "Esa diferencia es donde empieza la verdad."],
+	4: ["Cada lugar que visito me devuelve más preguntas. Eso también es avanzar.", "Vuelvo a la radio."],
+	5: ["Repaso lo que anoté y lo que vi. Algunas cosas ya no pueden ser casualidad.", "Vuelvo al aire."],
+	6: ["Última transmisión.", "Lo que sé es lo que vi, y lo que decidí creer. Ya no queda más noche."],
+}
+
+const MONOLOGO_ACUSACION = [
+	"Cinco noches, decenas de voces. Algunas decían la verdad.",
+	"No hay juez ni policía. Solo un locutor con un diario lleno de palabras.",
+	"Ahora me toca decidir a quién creer.",
+]
+
+const HILOS = ["caso", "apagon", "farolas", "migas"]    # "caso" primero: gana los empates
+
+const FINALES_ALT = {
+	"final_apagon": {
+		"titulo": "3:13",
+		"lineas": [
+			"Treinta y un nombres. Una página arrancada. Una hora que nunca avanza.",
+			"El niño no era el único que faltaba. Esta ciudad lleva años llamando, y nadie contestaba.",
+			"Al niño no lo encontré. Eso me va a pesar más que cualquier hora.",
+			"Pero esta noche, por primera vez, el reloj de la torre se movió un minuto.",
+		],
+	},
+	"final_farolas": {
+		"titulo": "El farolero",
+		"lineas": [
+			"Gaspar no rompía las farolas. Las apagaba una a una, con su propia mano.",
+			"Cerraba el camino viejo para que nadie viera quién pasaba por él.",
+			"No sabía quién era. Solo sabía que, cuando dejaba una luz encendida, alguien no volvía a casa.",
+			"Ahora lo sé yo también. Y la calle sigue a oscuras, con un niño esperando al final de ella.",
+		],
+	},
+	"final_migas": {
+		"titulo": "Migas de pan",
+		"lineas": [
+			"Seguí las migas desde la plaza hasta una puerta baja, detrás de la casa vieja.",
+			"Alguien se llevaba el pan de Ernesto cada madrugada y lo bajaba hasta esa puerta. Quien fuera, quería al niño vivo.",
+			"Abajo había un niño flaco y vivo. Comía con las dos manos.",
+			"No sé quién lo encerró. Él solo repite que alguien tenía llaves.",
+			"El caso sigue abierto. Pero esta noche, en esta ciudad, alguien volvió a casa.",
+		],
+	},
+	"sin_rumbo": {
+		"titulo": "Noche sin nombre",
+		"lineas": [
+			"Miré un poco de todo y no terminé de entender nada.",
+			"Cada voz tenía su pedazo de verdad, pero nunca junté dos pedazos.",
+			"Amaneció. El niño no apareció y las farolas siguieron apagándose.",
+			"Mañana volverán a llamar. Y yo volveré a escuchar, esta vez con más cuidado.",
+		],
+	},
+}
+const ESCENAS_FINALES = {
+	"sin_rumbo": "res://final_sin_rumbo.tscn",
+	"final_apagon": "res://final_apagon.tscn",
+}
 
 var noche = 1
 var diario: Array[String] = []
@@ -34,6 +126,7 @@ var marta_confrontada: bool = false
 var tutorial_visto = false
 var pa = PA_MAXIMO
 var hallazgos: Array[String] = []    # pistas ya examinadas en la calle
+var introduccion_calle_mostrada := false
 
 # VARIABLES PARA EL RETO 
 var reto_actual : String = "" # id de la pista que se intenta conseguir
@@ -42,12 +135,17 @@ var retos_superados : Array[String] = [] # lista de pistas de las que el reto ya
 # Reproductores de efectos de sonido
 var reproductores_efectos: Dictionary = {}
 var acusado_elegido: String = ""
-
+var final_actual: String = ""
 
 # ---------------------------------------------------------
 # REINICIAR PARTIDA (llamar al pulsar "Nueva partida")
 # ---------------------------------------------------------
 func reiniciar_partida() -> void:
+	introduccion_calle_mostrada = false
+	tutorial_visto = false
+	retos_superados.clear()
+	reto_actual = ""
+	final_actual = ""
 	noche = 1
 	diario.clear()
 	credibilidad = 0
@@ -79,12 +177,19 @@ func tiene_hallazgo(id: String) -> bool:
 # ---------------------------------------------------------
 func ir_a_cabina():
 	detener_todos_los_efectos()
-	Transicion.cambiar_escena(ESCENA_CABINA, "Noche %d" % noche)
+	Transicion.cambiar_escena(ESCENA_CABINA, MONOLOGOS_A_CABINA.get(noche, ["Noche %d" % noche]))
 
 func ir_a_exploracion():
 	detener_todos_los_efectos()
-	Transicion.cambiar_escena(ESCENA_EXPLORACION)
 
+	var monologo: Array = []
+
+	if not introduccion_calle_mostrada:
+		monologo = MONOLOGOS_A_CALLE.get(noche, [])
+		introduccion_calle_mostrada = true
+
+	Transicion.cambiar_escena(ESCENA_EXPLORACION, monologo)
+	
 func terminar_investigacion():
 	reiniciar_pa()
 	siguiente_noche()
@@ -120,6 +225,7 @@ func reiniciar_pa():
 
 func siguiente_noche():
 	noche += 1
+	introduccion_calle_mostrada = false
 
 
 # ---------------------------------------------------------
@@ -171,7 +277,50 @@ func desbloqueado_alguno(lista: Array) -> bool:
 		if desbloqueado(r):
 			return true
 	return false
+	
+func hallazgos_del_hilo(hilo: String) -> int:
+	var n := 0
+	for id in hallazgos:
+		if Catalogo.PISTAS.get(id, {}).get("hilo", "") == hilo:
+			n += 1
+	return n
 
+func hilo_dominante() -> String:
+	var mejor := ""
+	var mejor_n := 2
+	for h in HILOS:
+		var n := hallazgos_del_hilo(h)
+		if n > mejor_n:
+			mejor_n = n
+			mejor = h
+	return mejor
+
+func final_alternativo() -> String:
+	var h := hilo_dominante()
+	if h == "caso":
+		return ""
+	if h == "":
+		return "sin_rumbo"
+	return "final_" + h
+
+func ir_a_final():
+	detener_todos_los_efectos()
+	var alt := final_alternativo()
+	if alt == "":
+		final_actual = "acusacion"
+		Transicion.cambiar_escena("res://pantalla_acusacion.tscn", MONOLOGO_ACUSACION)
+		return
+
+	final_actual = alt
+	juego_terminado.emit(alt)
+	if ESCENAS_FINALES.has(alt):
+		Transicion.cambiar_escena(ESCENAS_FINALES[alt])
+	else:
+		# finales que todavía no tienen escena propia (final_farolas, final_migas)
+		var datos = FINALES_ALT[alt]
+		var lineas: Array = datos["lineas"].duplicate()
+		lineas.append("— %s —" % datos["titulo"])
+		Transicion.cambiar_escena("res://final_placeholder.tscn", lineas)
 
 # ---------------------------------------------------------
 # EVENTOS DE LA HISTORIA
@@ -199,6 +348,7 @@ func culpar(sospechoso: String) -> void:
 		return
 
 	acusado_elegido = sospechoso
+	final_actual = "acusa_" + sospechoso
 	print("El jugador ha culpado a: ", acusado_elegido)
 	juego_terminado.emit(acusado_elegido)
 	Transicion.cambiar_escena("res://final_placeholder.tscn")

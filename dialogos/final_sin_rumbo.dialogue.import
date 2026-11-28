@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dftv28ywnqddb"
+path="res://.godot/imported/final_sin_rumbo.dialogue-40d3a87a477b7ab3f4b402841722ac12.tres"
+
+[deps]
+
+source_file="res://dialogos/final_sin_rumbo.dialogue"
+dest_files=["res://.godot/imported/final_sin_rumbo.dialogue-40d3a87a477b7ab3f4b402841722ac12.tres"]
+
+[params]
+
+defaults=true

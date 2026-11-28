@@ -58,12 +58,10 @@ func transmitir():
 	await terminar_noche()
 
 func terminar_noche():
-	Estado.detener_efecto("estatica")
 	$Timbre.stop()
 	$Musica.stop()
-	
 	if Estado.noche >= 6:
-		get_tree().change_scene_to_file("res://pantalla_acusacion.tscn")
+		Estado.ir_a_final()
 	else:
 		Estado.ir_a_exploracion()
 	

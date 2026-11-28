@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cdoupkhjjpnr6"]
+
+[ext_resource type="Script" uid="uid://bp11trd2hyt58" path="res://final_apagon.gd" id="1_ubugu"]
+
+[node name="FinalApagon" type="Control" unique_id=1432500735]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ubugu")
