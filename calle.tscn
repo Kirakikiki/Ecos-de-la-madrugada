@@ -40,7 +40,7 @@ size = Vector2(9, 377.5)
 size = Vector2(1404, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2io2x"]
-size = Vector2(1034, 6)
+size = Vector2(1034, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_obptw"]
 size = Vector2(42, 207)
@@ -168,7 +168,7 @@ position = Vector2(664, 97)
 shape = SubResource("RectangleShape2D_2i28s")
 
 [node name="Abajo" type="CollisionShape2D" parent="Limites" unique_id=2094380730]
-position = Vector2(484, 275)
+position = Vector2(474, 300)
 shape = SubResource("RectangleShape2D_2io2x")
 
 [node name="Derecha" type="CollisionShape2D" parent="Limites" unique_id=1906783516]
@@ -230,7 +230,7 @@ texture_scale = 3.0
 script = ExtResource("6_xqhf4")
 
 [node name="Farola4" type="PointLight2D" parent="Lampara" unique_id=1614804975]
-position = Vector2(1550, 649.65985)
+position = Vector2(1551.6666, 649.65985)
 scale = Vector2(1.190538, 1.0328772)
 color = Color(0.8901961, 0.60784316, 0.23137255, 1)
 energy = 1.5

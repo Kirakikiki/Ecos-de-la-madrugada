@@ -1,0 +1,7 @@
+~ sin_rumbo
+Locutor: Miré un poco de todo y no terminé de entender nada.
+Locutor: Cada voz tenía su pedazo de verdad, pero nunca junté dos pedazos.
+Locutor: Amaneció. El niño no apareció y las farolas siguieron apagándose.
+do! cruzar_imagenes()
+Locutor: [wait=3.6]Mañana volverán a llamar. Y yo volveré a escuchar, esta vez con más cuidado.
+=> END

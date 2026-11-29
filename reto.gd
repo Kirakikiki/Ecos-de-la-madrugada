@@ -15,7 +15,7 @@ extends Node2D
 var jugador : CharacterBody2D  # Aurelio se busca por grupo
 var linterna : PointLight2D    # luz dentro de Aurelio
 var tiempo = 0.0               # segundos trancuridos
-var terminado = false          # evita terminar dos veces
+var terminado = false          # evita terminar dos veces3
 
 func _ready():
 	get_tree().paused = false   # por si nos redirige desde una pausa como diario o visor
@@ -36,6 +36,8 @@ func _ready():
 	lanzar.timeout.connect(_lanzar_piedra) #cada ciclo del timer tira una piedra
 	lanzar.start() # arranca el timer
 	Estado.reproducir_efecto("amenaza", -14.0) # ambiente tenso
+
+
 
 func _process(delta): 
 	if terminado or jugador == null: # si acabo o no esta aurelio, no hace nada

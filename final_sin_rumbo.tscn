@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b08uqdo50gso5"]
+
+[ext_resource type="Script" uid="uid://bvjajkm2yjloj" path="res://final_sin_rumbo.gd" id="1_kjxga"]
+
+[node name="FinalSinRumbo" type="Control" unique_id=1182646404]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_kjxga")

@@ -45,12 +45,13 @@ Niño: Escucho sirenas… ¿son ustedes?
 
 ~ resolver_final
 do Estado.detener_efecto("estatica")
+if Estado.final_alternativo() != ""
+	=> END
 if Estado.confianza_nino <= 0 and not Estado.autoridades_avisadas
 	=> final_4_ultima_llamada
 elif Estado.marta_confrontada and not Estado.autoridades_avisadas
 	=> final_3_huida
-
-elif Estado.num_pistas() >= 6 and Estado.autoridades_avisadas
+elif Estado.pistas.size() >= 6 and Estado.autoridades_avisadas
 	=> final_1_rescate
 else
 	=> final_2_tarde

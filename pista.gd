@@ -1,67 +1,119 @@
+
 extends Area2D
 
-@export var id = ""    # debe coincidir con una clave de Catalogo.PISTAS
+@export var id: String = ""  # Debe coincidir con una clave de Catalogo.PISTAS
 
-var cerca = false
+var cerca: bool = false
 
-func _ready():
+
+func _ready() -> void:
 	body_entered.connect(_on_entra)
 	body_exited.connect(_on_sale)
 
 	var datos = Catalogo.PISTAS.get(id)
+
 	if datos == null:
 		push_warning("Pista sin datos en el catálogo: " + id)
 		hide()
 		monitoring = false
 		return
 
-	# Solo aparece si el jugador tiene alguna de las palabras o pistas requeridas
+	# Solo aparece si el jugador tiene alguna de las palabras
+	# o pistas requeridas.
 	if not Estado.desbloqueado_alguno(datos["requisitos"]):
 		hide()
 		monitoring = false
 		return
 
-	# Si ya la examinó, el brillo se apaga
+	# Si ya la examinó, el brillo se apaga.
 	if Estado.tiene_hallazgo(id):
 		$Brillo.hide()
 
-func _on_entra(body):
+
+# ---------------------------------------------------------
+# DETECTAR AL JUGADOR
+# ---------------------------------------------------------
+
+func _on_entra(body: Node2D) -> void:
 	if body.is_in_group("jugador"):
 		cerca = true
 
-func _on_sale(body):
+
+func _on_sale(body: Node2D) -> void:
 	if body.is_in_group("jugador"):
 		cerca = false
 
-func _unhandled_input(event):
-	if cerca and event.is_action_pressed("interactuar"):
-		get_viewport().set_input_as_handled()
-		
-		var esNueva = not Estado.tiene_hallazgo(id)
-		var costo = Catalogo.PISTAS[id].get("costo", 1)
-		
-		# 1 pista nueva cuesta 1PA; las que ya estan examindas no cuestan
-		if esNueva:
-			if not Estado.tiene_pa(costo):
-				print("Sin puntos de acción")
-				return
-			
-			if costo >= 2 and id not in Estado.retos_superados: 
-				print("4. yendo al reto")
-				Estado.interactuo_en_calle = true
-				Estado.reto_actual = id
-				Estado.ir_a_reto()
-				return
-			
-			Estado.gastar_pa(costo)
-			Estado.registrar_hallazgo(id)
 
-		Estado.interactuo_en_calle = true
-		Estado.registrar_hallazgo(id)
-		
-		$Brillo.hide()
-		
-		print("Pista: E pulsada en ", id)
-		var visor = get_tree().get_first_node_in_group("visor")
-		if visor:
-			visor.mostrar(id)
+# ---------------------------------------------------------
+# INTERACCIÓN CON LA PISTA
+# ---------------------------------------------------------
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (cerca and event.is_action_pressed("interactuar")):
+		return
+
+	get_viewport().set_input_as_handled()
+
+	# Comprueba si es una pista nueva.
+	var es_nueva: bool = not Estado.tiene_hallazgo(id)
+
+	var datos = Catalogo.PISTAS.get(id)
+
+	if datos == null:
+		push_warning("No se encontraron datos para la pista: " + id)
+		return
+
+	# Las pistas ya examinadas no consumen PA.
+	if es_nueva:
+		var costo_catalogo: int = int(datos.get("costo", 1))
+
+		# Las pistas de 2 PA o más requieren superar un reto.
+		# Los PA se cobran después de superar el reto.
+		if costo_catalogo >= 2 and id not in Estado.retos_superados:
+			Estado.interactuo_en_calle = true
+			Estado.reto_actual = id
+			Estado.ir_a_reto()
+			return
+
+		# Si quedan menos PA que el costo de la pista,
+		# se gastan los disponibles para evitar quedar atascado.
+		var costo: int = clampi(
+			costo_catalogo,
+			1,
+			maxi(Estado.pa, 1)
+		)
+
+		if not Estado.gastar_pa(costo):
+			print("Sin puntos de acción")
+			return
+
+	# Registra que el jugador interactuó en la calle.
+	Estado.interactuo_en_calle = true
+
+	# Registra el hallazgo sin duplicarlo.
+	Estado.registrar_hallazgo(id)
+
+	# Apaga el brillo de la pista.
+	$Brillo.hide()
+
+	print("Pista examinada: ", id)
+
+	# Busca el visor de pistas.
+	var visor = get_tree().get_first_node_in_group("visor")
+
+	if visor:
+		visor.mostrar(id)
+
+		# Si era una pista nueva y se acabaron los PA,
+		# espera a que el jugador cierre la tarjeta.
+		if es_nueva and Estado.pa <= 0:
+			await visor.cerrado
+			Estado.terminar_investigacion()
+
+	else:
+		push_warning("No hay ningún nodo en el grupo 'visor'")
+
+		# Si no existe el visor, igualmente termina
+		# la investigación cuando se agotaron los PA.
+		if es_nueva and Estado.pa <= 0:
+			Estado.terminar_investigacion()
