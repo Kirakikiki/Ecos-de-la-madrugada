@@ -1,15 +1,16 @@
+
 extends CanvasLayer
 
 # Autoload: Transicion
 # Fundido a negro con un monólogo opcional del locutor mientras se cambia de escena.
 
-const DURACION := 0.6            # segundos del fundido
-const PAUSA_FINAL := 0.4         # tiempo en negro después de cambiar la escena
-const VELOCIDAD_TEXTO := 38.0    # letras por segundo
-const LECTURA_BASE := 1.2        # segundos mínimos que se queda cada línea
-const LECTURA_POR_LETRA := 0.03  # segundos extra por cada letra
+const DURACION := 0.6
+const PAUSA_FINAL := 0.4
+const VELOCIDAD_TEXTO := 38.0
+const LECTURA_BASE := 1.2
+const LECTURA_POR_LETRA := 0.03
 const TAMANO_TEXTO := 10
-const RUTA_FUENTE := ""          # opcional, ej. "res://fuentes/pixel.ttf"
+const RUTA_FUENTE := ""
 
 var _rect: ColorRect
 var _label: Label
@@ -55,6 +56,7 @@ func _ready() -> void:
 	_aviso.hide()
 	_rect.add_child(_aviso)
 
+	# Carga de fuente personalizada si existe.
 	if RUTA_FUENTE != "" and ResourceLoader.exists(RUTA_FUENTE):
 		var f = load(RUTA_FUENTE)
 		_label.add_theme_font_override("font", f)
@@ -62,73 +64,118 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _ocupado and (event.is_action_pressed("interactuar") or event.is_action_pressed("ui_accept")):
+	if _ocupado and (
+		event.is_action_pressed("interactuar")
+		or event.is_action_pressed("ui_accept")
+	):
 		_saltar = true
 
 
-# texto: un String o una lista de líneas (el monólogo)
-func cambiar_escena(ruta: String, texto: Variant = "") -> void:
+# texto: un String o una lista de líneas del monólogo.
+# duracion: tiempo configurable del fundido a negro.
+func cambiar_escena(
+	ruta: String,
+	texto: Variant = "",
+	duracion: float = DURACION
+) -> void:
+
 	if _ocupado:
 		return
+
 	_ocupado = true
+	_saltar = false
 
 	var lineas: Array = []
+
 	if texto is Array:
 		lineas = texto
 	elif texto is String and texto != "":
 		lineas = [texto]
 
 	_label.text = ""
-	_rect.mouse_filter = Control.MOUSE_FILTER_STOP
-	get_tree().paused = true    # la escena vieja se congela mientras se oscurece
+	_label.visible_ratio = 1.0
+	_aviso.hide()
 
-	# 1) Fundido a negro
+	_rect.mouse_filter = Control.MOUSE_FILTER_STOP
+
+	# Congela la escena actual durante la transición.
+	get_tree().paused = true
+
+	# 1) Fundido a negro.
 	var t := create_tween()
-	t.tween_property(_rect, "modulate:a", 1.0, DURACION)
+	t.tween_property(_rect, "modulate:a", 1.0, maxf(duracion, 0.0))
 	await t.finished
 
-	# 2) Monólogo sobre negro
+	# 2) Monólogo sobre la pantalla negra.
 	for linea in lineas:
 		await _decir(str(linea))
+
 	_label.text = ""
 
-	# 3) Cambio de escena
+	# 3) Detiene los efectos de sonido antes del cambio.
+	Estado.detener_todos_los_efectos()
+
+	# Descongela el árbol para cambiar la escena.
 	get_tree().paused = false
+
 	get_tree().change_scene_to_file(ruta)
+
+	# Espera a que la nueva escena termine de cargarse.
 	await get_tree().process_frame
 	await get_tree().process_frame
+
+	# Mantiene la pantalla negra un momento.
 	await get_tree().create_timer(PAUSA_FINAL).timeout
 
-	# 4) Fundido de vuelta
+	# 4) Fundido de vuelta.
 	var t2 := create_tween()
 	t2.tween_property(_rect, "modulate:a", 0.0, DURACION)
 	await t2.finished
 
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ocupado = false
+	_saltar = false
 
+
+# ---------------------------------------------------------
+# SISTEMA DE MONÓLOGOS
+# ---------------------------------------------------------
 
 func _decir(linea: String) -> void:
 	_label.text = linea
 	_label.visible_ratio = 0.0
 	_saltar = false
 
-	# Escritura letra a letra (E la completa de golpe)
+	# Escritura letra por letra.
 	var tween := create_tween()
-	tween.tween_property(_label, "visible_ratio", 1.0, maxf(linea.length() / VELOCIDAD_TEXTO, 0.2))
+	tween.tween_property(
+		_label,
+		"visible_ratio",
+		1.0,
+		maxf(linea.length() / VELOCIDAD_TEXTO, 0.2)
+	)
+
+	# E completa la escritura.
 	while tween.is_running():
 		if _saltar:
 			tween.kill()
 			_label.visible_ratio = 1.0
 			break
+
 		await get_tree().process_frame
 
-	# Pausa de lectura (E pasa a la siguiente línea)
+	# Pausa para leer el monólogo.
 	_saltar = false
 	_aviso.show()
+
 	var espera := LECTURA_BASE + linea.length() * LECTURA_POR_LETRA
 	var inicio := Time.get_ticks_msec()
-	while (Time.get_ticks_msec() - inicio) / 1000.0 < espera and not _saltar:
+
+	while (
+		(Time.get_ticks_msec() - inicio) / 1000.0 < espera
+		and not _saltar
+	):
 		await get_tree().process_frame
+
 	_saltar = false
 	_aviso.hide()
