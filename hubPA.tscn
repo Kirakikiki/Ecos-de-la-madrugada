@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bk46ebup5tp44"]
+
+[ext_resource type="Script" uid="uid://dbwsyw4h32l0r" path="res://hub.gd" id="1_hjueh"]
+[ext_resource type="Shader" uid="uid://bse6k6rgrjj2r" path="res://radio.gdshader" id="2_w7r13"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6jp68"]
+shader = ExtResource("2_w7r13")
+
+[sub_resource type="Theme" id="Theme_23p2w"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3at27"]
+shader = ExtResource("2_w7r13")
+
+[sub_resource type="Theme" id="Theme_nksgg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v33u1"]
+shader = ExtResource("2_w7r13")
+
+[sub_resource type="Theme" id="Theme_rf078"]
+
+[node name="HUB" type="Control" unique_id=1295654822]
+layout_mode = 3
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hjueh")
+
+[node name="BarraPuntosAccion" type="PanelContainer" parent="." unique_id=794502235]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = -105.0
+offset_right = 79.0
+offset_bottom = -65.0
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BarraPuntosAccion" unique_id=1200098830]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BarraPuntosAccion/VBoxContainer" unique_id=2082042921]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BarraPuntosAccion/VBoxContainer" unique_id=1522804098]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Punto1" type="ColorRect" parent="BarraPuntosAccion/VBoxContainer/HBoxContainer" unique_id=1901579992]
+material = SubResource("ShaderMaterial_6jp68")
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+theme = SubResource("Theme_23p2w")
+
+[node name="Punto2" type="ColorRect" parent="BarraPuntosAccion/VBoxContainer/HBoxContainer" unique_id=1310892152]
+material = SubResource("ShaderMaterial_3at27")
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+theme = SubResource("Theme_nksgg")
+
+[node name="Punto3" type="ColorRect" parent="BarraPuntosAccion/VBoxContainer/HBoxContainer" unique_id=1911913190]
+material = SubResource("ShaderMaterial_v33u1")
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_rf078")

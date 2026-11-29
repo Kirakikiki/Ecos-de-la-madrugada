@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cgatovxxmpvev"
+path="res://.godot/imported/final_apagon.dialogue-3c057762d112ea7e255cccd3c0bec5b6.tres"
+
+[deps]
+
+source_file="res://dialogos/final_apagon.dialogue"
+dest_files=["res://.godot/imported/final_apagon.dialogue-3c057762d112ea7e255cccd3c0bec5b6.tres"]
+
+[params]
+
+defaults=true
