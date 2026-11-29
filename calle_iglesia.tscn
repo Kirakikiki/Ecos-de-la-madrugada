@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://cvnlhhx362e41"]
+
+[ext_resource type="Script" path="res://calle_iglesia.gd" id="1_main"]
+[ext_resource type="Script" path="res://calle_iglesia_escenario.gd" id="2_escenario"]
+[ext_resource type="PackedScene" uid="uid://cfoqk0webhs3l" path="res://Personajes/Aurelio.tscn" id="3_aurelio"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/lamparas/streetlight-ornate-on.png" id="4_lamp_on"]
+[ext_resource type="Script" uid="uid://l0i8mf3ikwuh" path="res://farola.gd" id="5_farola"]
+
+[sub_resource type="Gradient" id="Gradient_luz"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_luz"]
+gradient = SubResource("Gradient_luz")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(16, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(740, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+size = Vector2(36, 70)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.05, 0.06, 0.1, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.45, 0.25, 0.9)
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+
+[node name="CalleIglesia" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Escenario" type="Node2D" parent="."]
+script = ExtResource("2_escenario")
+
+[node name="LuzReloj" type="PointLight2D" parent="Escenario"]
+position = Vector2(450, 50)
+color = Color(0.95, 0.9, 0.72, 1)
+energy = 1.75
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 1.4
+
+[node name="LuzVitralIzq" type="PointLight2D" parent="Escenario"]
+position = Vector2(375, 102)
+color = Color(0.85, 0.3, 0.25, 1)
+energy = 0.85
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 0.7
+
+[node name="LuzVitralDer" type="PointLight2D" parent="Escenario"]
+position = Vector2(523, 102)
+color = Color(0.85, 0.3, 0.25, 1)
+energy = 0.85
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 0.7
+
+[node name="Farolas" type="Node2D" parent="."]
+
+[node name="Farola1" type="Sprite2D" parent="Farolas"]
+position = Vector2(140, 128)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("4_lamp_on")
+
+[node name="Luz" type="PointLight2D" parent="Farolas/Farola1"]
+position = Vector2(0, -40)
+color = Color(0.89, 0.61, 0.23, 1)
+energy = 1.35
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 2.0
+script = ExtResource("5_farola")
+
+[node name="Farola2" type="Sprite2D" parent="Farolas"]
+position = Vector2(315, 128)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("4_lamp_on")
+
+[node name="Luz" type="PointLight2D" parent="Farolas/Farola2"]
+position = Vector2(0, -40)
+color = Color(0.89, 0.61, 0.23, 1)
+energy = 1.35
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 2.0
+script = ExtResource("5_farola")
+
+[node name="Farola3" type="Sprite2D" parent="Farolas"]
+position = Vector2(585, 128)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("4_lamp_on")
+
+[node name="Luz" type="PointLight2D" parent="Farolas/Farola3"]
+position = Vector2(0, -40)
+color = Color(0.89, 0.61, 0.23, 1)
+energy = 1.35
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 2.0
+script = ExtResource("5_farola")
+
+[node name="Niebla" type="CPUParticles2D" parent="."]
+position = Vector2(360, 145)
+amount = 36
+lifetime = 7.0
+preprocess = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(360, 35)
+direction = Vector2(1, -0.1)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 10.0
+scale_amount_min = 1.5
+scale_amount_max = 3.5
+color = Color(0.65, 0.72, 0.88, 0.16)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.2, 0.22, 0.34, 1)
+
+[node name="Limites" type="StaticBody2D" parent="."]
+
+[node name="Izquierda" type="CollisionShape2D" parent="Limites"]
+position = Vector2(-4, 96)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Derecha" type="CollisionShape2D" parent="Limites"]
+position = Vector2(724, 96)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Arriba" type="CollisionShape2D" parent="Limites"]
+position = Vector2(360, 126)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Abajo" type="CollisionShape2D" parent="Limites"]
+position = Vector2(360, 194)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="RegresarCalle" type="Area2D" parent="."]
+position = Vector2(22, 162)
+
+[node name="Colision" type="CollisionShape2D" parent="RegresarCalle"]
+shape = SubResource("RectangleShape2D_area")
+
+[node name="Aviso" type="Label" parent="RegresarCalle"]
+visible = false
+z_index = 20
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_left = -20.0
+offset_top = -36.0
+offset_right = 200.0
+offset_bottom = -12.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Volver"
+horizontal_alignment = 1
+
+[node name="PuertaIglesia" type="Area2D" parent="."]
+position = Vector2(450, 150)
+
+[node name="Colision" type="CollisionShape2D" parent="PuertaIglesia"]
+shape = SubResource("RectangleShape2D_area")
+
+[node name="Aviso" type="Label" parent="PuertaIglesia"]
+visible = false
+z_index = 20
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_left = -64.0
+offset_top = -42.0
+offset_right = 192.0
+offset_bottom = -18.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Entrar a la iglesia"
+horizontal_alignment = 1
+
+[node name="Aurelio" parent="." instance=ExtResource("3_aurelio")]
+position = Vector2(56, 166)
+scale = Vector2(0.3, 0.3)
+
+[node name="Interfaz" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Pensamiento" type="PanelContainer" parent="Interfaz"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -36.0
+offset_right = 140.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Texto" type="Label" parent="Interfaz/Pensamiento"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.88, 0.76, 1)
+theme_override_font_sizes/font_size = 7
+text = "..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

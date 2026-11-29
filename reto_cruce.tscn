@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://crucelacalle01"]
+
+[ext_resource type="Script" path="res://reto_cruce.gd" id="1_script"]
+[ext_resource type="Script" path="res://reto_cruce_escenario.gd" id="2_escenario"]
+[ext_resource type="PackedScene" uid="uid://cfoqk0webhs3l" path="res://Personajes/Aurelio.tscn" id="3_aurelio"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(16, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(360, 16)
+
+[node name="RetoCruce" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Escenario" type="Node2D" parent="."]
+script = ExtResource("2_escenario")
+
+[node name="SemaforoIzq" type="Node2D" parent="Escenario"]
+position = Vector2(38, 28)
+
+[node name="LuzFalla" type="PointLight2D" parent="Escenario/SemaforoIzq"]
+color = Color(1, 0.25, 0.15, 1)
+energy = 1.6
+texture_scale = 1.1
+
+[node name="SemaforoDer" type="Node2D" parent="Escenario"]
+position = Vector2(306, 28)
+
+[node name="LuzFalla" type="PointLight2D" parent="Escenario/SemaforoDer"]
+color = Color(1, 0.25, 0.15, 1)
+energy = 1.6
+texture_scale = 1.1
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.32, 0.34, 0.48, 1)
+
+[node name="Limites" type="StaticBody2D" parent="."]
+
+[node name="Izquierda" type="CollisionShape2D" parent="Limites"]
+position = Vector2(-4, 96)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Derecha" type="CollisionShape2D" parent="Limites"]
+position = Vector2(348, 96)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Arriba" type="CollisionShape2D" parent="Limites"]
+position = Vector2(172, 16)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Abajo" type="CollisionShape2D" parent="Limites"]
+position = Vector2(172, 194)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Autos" type="Node2D" parent="."]
+
+[node name="Aurelio" parent="." instance=ExtResource("3_aurelio")]
+position = Vector2(24, 104)
+scale = Vector2(0.28, 0.28)
+
+[node name="Interfaz" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Banner" type="ColorRect" parent="Interfaz"]
+offset_right = 344.0
+offset_bottom = 16.0
+color = Color(0.05, 0.05, 0.08, 0.8)
+
+[node name="TextoEstado" type="Label" parent="Interfaz/Banner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.86, 0.65, 1)
+theme_override_font_sizes/font_size = 7
+text = "Semáforo dañado — Cruza a la derecha sin ser atropellado (0 golpes)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MensajeFinal" type="Label" parent="Interfaz"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -22.0
+offset_right = 130.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 11
+text = "¡Cruzaste al otro lado!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FlashRojo" type="ColorRect" parent="Interfaz"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.75, 0.05, 0.05, 1)

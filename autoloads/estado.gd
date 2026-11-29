@@ -36,6 +36,9 @@ var pa = PA_MAXIMO
 var hallazgos: Array[String] = []    # pistas ya examinadas en la calle
 var interactuo_en_calle: bool = false
 var regresando_de_calle: bool = false
+var regresando_de_iglesia: bool = false
+var regresando_de_interior_iglesia: bool = false
+var cruce_superado: bool = false
 
 # VARIABLES PARA EL RETO 
 var reto_actual : String = "" # id de la pista que se intenta conseguir
@@ -61,6 +64,9 @@ func reiniciar_partida() -> void:
 	hallazgos.clear()
 	interactuo_en_calle = false
 	regresando_de_calle = false
+	regresando_de_iglesia = false
+	regresando_de_interior_iglesia = false
+	cruce_superado = false
 	acusado_elegido = ""
 	reiniciar_pa()
 	detener_todos_los_efectos()
