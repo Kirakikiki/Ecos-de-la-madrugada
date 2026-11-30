@@ -2,9 +2,15 @@
 extends Area2D
 
 @export var id: String = ""  # Debe coincidir con una clave de Catalogo.PISTAS
+@export var costo = 1
 
 var cerca: bool = false
-
+var peligrosa: bool:
+	get:
+		var datos = Catalogo.PISTAS.get(id)
+		if datos == null:
+			return false
+		return int(datos.get("costo", 1)) >= 2
 
 func _ready() -> void:
 	body_entered.connect(_on_entra)
