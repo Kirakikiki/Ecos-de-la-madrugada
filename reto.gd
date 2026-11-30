@@ -5,8 +5,8 @@ extends Node2D
 @export var vidas = 3                       # golpes que aguanta el jugador
 @export var distancia = 140.0               # distancia en X del villano al jugador
 
-
-@onready var encapuchado: Node2D = $Encapuchado    # el villano
+@onready var encapuchado: CharacterBody2D = $Encapuchado
+@onready var anim: AnimationPlayer = $Encapuchado/AnimationPlayer    # el villano
 @onready var boca: Marker2D = $Encapuchado/Boca    # punto de salida para las piedras
 @onready var lanzar: Timer = $Lanzar               # temporizador entre lanzamientos
 @onready var etiqueta: Label = %Etiqueta           # texto de vidas y tiempo
@@ -43,7 +43,7 @@ func _ready():
 		push_warning("Aurelio no tiene un nodo 'Linterna'") # Avisa en caso de que falle
 	
 	encapuchado.global_position.x = jugador.global_position.x + distancia  # villano a la derecha de aurelio
-	
+	anim.play("idle")
 	lanzar.timeout.connect(_lanzar_piedra) #cada ciclo del timer tira una piedra
 	lanzar.start() # arranca el timer
 	Estado.reproducir_efecto("amenaza", -14.0) # ambiente tenso
@@ -66,11 +66,23 @@ func _process(delta):
 func _lanzar_piedra():
 	if terminado:   # no lanza si se acabo
 		return
+	
+	if ESCENA_PROYECTIL == null :
+		push_error("Reto: falta asignar ESCENA_PROYECTIL")
+		return
+	anim.play("atack")
+	await  get_tree().create_timer(0.25).timeout
+	if terminado:
+		return
+	
 	var p = ESCENA_PROYECTIL.instantiate() # crea una piedra
 	p.global_position = boca.global_position # nace en la boca del villano
 	p.golpeo.connect(_on_golpe) # al golpear, llama la funcion _on_golpe
 	p.velocidad = velocidadPiedra # aplica la velocidad de esta pista a la piedra
 	add_child(p) # la añade al reto
+	await anim.animation_finished
+	if not terminado:
+		anim.play("idle")
 
 func _on_golpe():
 	if terminado:
