@@ -7,7 +7,8 @@ const PISTAS = {
 		"imagen": "res://imagenes/pistas/canasta_pan.png",
 		"texto": "Junto a la puerta, con un paño limpio. Las migas son de hoy.",
 		"requisitos": ["panes", "panes_desaparecidos"],
-		"costo" : 2
+		"costo" : 2,
+		"reto": {"duracion": 10, "vidas": 3, "intervalo": 1.2, "velocidad": 70}
 	},
 	"soga_campana": {
 		"titulo": "Soga de la campana",
@@ -28,7 +29,8 @@ const PISTAS = {
 		"imagen": "res://imagenes/pistas/poste_farola_7.png",
 		"texto": "Una marca de metal en la pistura, a la altura de una mano. Debajo, una lampara de aceite con la inscripcion 'G'. Aun huele a humo",
 		"requisitos": ["farola"],
-		"costo" : 2
+		"costo" : 2,
+		"reto": {"duracion": 12, "vidas": 3, "intervalo": 1.0, "velocidad": 80}
 	},
 	# Noche 3
 	"zapato_barro": {
@@ -36,7 +38,8 @@ const PISTAS = {
 		"imagen": "res://imagenes/pistas/zapato_barro.png",
 		"texto": "Solo uno, con los cordones desatados. El barro rojizo es el mismo del camino viejo.",
 		"requisitos": ["barro"],
-		"costo" : 2
+		"costo" : 2,
+		"reto": {"duracion": 11, "vidas": 3, "intervalo": 0.9, "velocidad": 85}
 	},
 	"foto_apagon": {
 		"titulo": "Fotografía del apagón",
@@ -70,7 +73,8 @@ const PISTAS = {
 		"imagen": "res://imagenes/pistas/carta_marta.png",
 		"texto": "Sin sello ni destinatario. 'No me preguntes por qué, solo no salgas esta noche'. La tinta está corrida",
 		"requisitos":["errores"],
-		"costo" : 2
+		"costo" : 2,
+		"reto": {"duracion": 15, "vidas": 3, "intervalo": 0.8, "velocidad": 90}
 	},
 	"foto_rota":{
 		"titulo": "Fotografía rota",
@@ -83,7 +87,8 @@ const PISTAS = {
 		"imagen": "res://imagenes/pistas/llave_sotano.png",
 		"texto": "Llegó en el buzón de la emisora. La nota dice: 'Atrás, por la puerta baja'. No está firmada.",
 		"requisitos":["casa"],
-		"costo" : 2
+		"costo" : 2,
+		"reto": {"duracion": 20, "vidas": 3, "intervalo": 0.7, "velocidad": 100}
 	},
 		"libreta_gaspar": {
 		"hilo": "farolas",

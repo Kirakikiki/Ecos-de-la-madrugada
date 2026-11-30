@@ -134,10 +134,14 @@ var hallazgos: Array[String] = []
 var introduccion_calle_mostrada: bool = false
 var interactuo_en_calle: bool = false
 var regresando_de_calle: bool = false
+var regresando_de_iglesia: bool = false
+var regresando_de_interior_iglesia: bool = false
+var cruce_superado: bool = false
 
 # VARIABLES PARA EL RETO
 var reto_actual: String = ""
 var retos_superados: Array[String] = []
+var posicionPista: Vector2 = Vector2.ZERO
 
 # Reproductores de efectos de sonido
 var reproductores_efectos: Dictionary = {}
@@ -150,6 +154,7 @@ var final_actual: String = ""
 # ---------------------------------------------------------
 
 func reiniciar_partida() -> void:
+	posicionPista = Vector2.ZERO
 	introduccion_calle_mostrada = false
 	interactuo_en_calle = false
 	regresando_de_calle = false
@@ -170,6 +175,9 @@ func reiniciar_partida() -> void:
 	marta_confrontada = false
 
 	hallazgos.clear()
+	regresando_de_iglesia = false
+	regresando_de_interior_iglesia = false
+	cruce_superado = false
 	acusado_elegido = ""
 
 	reiniciar_pa()
@@ -494,16 +502,14 @@ func ir_a_reto() -> void:
 
 
 func terminar_reto(superado: bool) -> void:
-	# Guarda el reto si fue superado y todavía no estaba registrado.
-	if superado and reto_actual not in retos_superados:
-		retos_superados.append(reto_actual)
-
-	# Limpia el reto actual.
-	reto_actual = ""
-
-	# Indica que el jugador ya interactuó en la calle.
-	interactuo_en_calle = true
-
-	# Regresa a la calle sin reiniciar la interacción
-	# y sin repetir la introducción de la noche.
-	ir_a_exploracion(0.6, false)
+	if superado:  # si ganó el reto...
+		if reto_actual not in retos_superados:  # y no estaba guardado
+			retos_superados.append(reto_actual)  # guarda que lo superó
+		var costo := int(Catalogo.PISTAS[reto_actual].get("costo", 1))  # costo de la pista
+		gastar_pa(clampi(costo, 1, maxi(pa, 1)))  # cobra sin pasarse de los PA disponibles
+		registrar_hallazgo(reto_actual)  # la pista pasa directo al diario
+	reto_actual = ""  # limpia el reto actual
+	if superado and pa <= 0:  # si era la última acción...
+		terminar_investigacion()  # termina la noche
+	else:
+		ir_a_exploracion(0.6, false)  # vuelve a la calle sin reiniciar la interacción
