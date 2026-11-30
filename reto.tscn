@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://47tqgkuraqbn" path="res://assets/investigacion/lamparas/streetlight-ornate-off.png" id="5_rpo84"]
 [ext_resource type="Script" uid="uid://l0i8mf3ikwuh" path="res://farola.gd" id="6_ubgbf"]
 [ext_resource type="PackedScene" uid="uid://cfoqk0webhs3l" path="res://Personajes/Aurelio.tscn" id="7_r71ic"]
+[ext_resource type="PackedScene" uid="uid://dvri64ik2d2ii" path="res://Personajes/Villano1.tscn" id="8_su0l1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hjaj5"]
 texture = ExtResource("2_juvbb")
@@ -1920,15 +1921,6 @@ size = Vector2(1034, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m5pbc"]
 size = Vector2(42, 207)
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_gs08a"]
-size = Vector2(16, 24)
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_as8tl"]
-light_mode = 1
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_qwhbl"]
-size = Vector2(4, 2)
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t5r4f"]
 texture = ExtResource("5_rpo84")
 texture_region_size = Vector2i(16, 19)
@@ -2639,24 +2631,12 @@ shape = SubResource("RectangleShape2D_m5pbc")
 [node name="Puertas" type="Node2D" parent="." unique_id=834349643]
 
 [node name="Aurelio" parent="." unique_id=634055156 instance=ExtResource("7_r71ic")]
-position = Vector2(74, 135)
+position = Vector2(124, 147)
 scale = Vector2(0.3, 0.3)
 
-[node name="Encapuchado" type="Node2D" parent="." unique_id=1188037287]
-position = Vector2(59, 169)
-
-[node name="Sprite2D" type="Sprite2D" parent="Encapuchado" unique_id=1785499046]
-modulate = Color(0.22745098, 0.16470589, 0.2901961, 1)
-texture = SubResource("PlaceholderTexture2D_gs08a")
-
-[node name="Boca" type="Marker2D" parent="Encapuchado" unique_id=1290493422]
-position = Vector2(8, 0)
-
-[node name="Ojos" type="Sprite2D" parent="Encapuchado" unique_id=376426655]
-modulate = Color(0.45490196, 0.0627451, 0.105882354, 1)
-material = SubResource("CanvasItemMaterial_as8tl")
-position = Vector2(0, -3)
-texture = SubResource("PlaceholderTexture2D_qwhbl")
+[node name="Encapuchado" parent="." unique_id=1274542932 instance=ExtResource("8_su0l1")]
+position = Vector2(68.99999, 162.99998)
+scale = Vector2(0.12, 0.12)
 
 [node name="Lampara" type="TileMapLayer" parent="." unique_id=147840492]
 position = Vector2(-267, -142)
