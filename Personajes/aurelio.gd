@@ -21,7 +21,7 @@ func _ready():
 	add_to_group("jugador") #esto es para que las pistas decten al personaje
 	animationPlayer.play("abajo")
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var dir = Input.get_vector("move_left", "move_right", "move_up","move_down")
 	var corriendo = Input.is_action_pressed("correr")
 	

@@ -1,6 +1,6 @@
 extends Node2D
 
-@export_file("*.tscn") var escena_calle = "res://escenas/calle.tscn"
+@export_file("*.tscn") var escena_calle = "res://calle.tscn"
 
 var cerca_de_salida = false
 

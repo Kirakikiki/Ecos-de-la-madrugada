@@ -134,6 +134,9 @@ var hallazgos: Array[String] = []
 var introduccion_calle_mostrada: bool = false
 var interactuo_en_calle: bool = false
 var regresando_de_calle: bool = false
+var regresando_de_iglesia: bool = false
+var regresando_de_interior_iglesia: bool = false
+var cruce_superado: bool = false
 
 # VARIABLES PARA EL RETO
 var reto_actual: String = ""
@@ -170,6 +173,9 @@ func reiniciar_partida() -> void:
 	marta_confrontada = false
 
 	hallazgos.clear()
+	regresando_de_iglesia = false
+	regresando_de_interior_iglesia = false
+	cruce_superado = false
 	acusado_elegido = ""
 
 	reiniciar_pa()
