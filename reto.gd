@@ -16,9 +16,18 @@ var jugador : CharacterBody2D  # Aurelio se busca por grupo
 var linterna : PointLight2D    # luz dentro de Aurelio
 var tiempo = 0.0               # segundos trancuridos
 var terminado = false          # evita terminar dos veces3
+var velocidadPiedra = 90.0
 
 func _ready():
 	get_tree().paused = false   # por si nos redirige desde una pausa como diario o visor
+	
+	# DATOS DEL RETO SEGUN LA PISTA
+	var datos = Catalogo.PISTAS.get(Estado.reto_actual, {}) # datos de la pista
+	var confReto : Dictionary = datos.get("reto", {}) #configuracion del reto
+	duracion = confReto.get("duracion", duracion)
+	vidas = confReto.get("vidas", vidas)
+	lanzar.wait_time = confReto.get("intervalo", lanzar.wait_time)
+	velocidadPiedra = confReto.get("velocidad", velocidadPiedra)
 	
 	jugador = get_tree().get_first_node_in_group("jugador") as CharacterBody2D   # Busca a Aurelio por el grupo
 	if jugador == null:  # si no lo encuentra
@@ -60,6 +69,7 @@ func _lanzar_piedra():
 	var p = ESCENA_PROYECTIL.instantiate() # crea una piedra
 	p.global_position = boca.global_position # nace en la boca del villano
 	p.golpeo.connect(_on_golpe) # al golpear, llama la funcion _on_golpe
+	p.velocidad = velocidadPiedra # aplica la velocidad de esta pista a la piedra
 	add_child(p) # la añade al reto
 
 func _on_golpe():
