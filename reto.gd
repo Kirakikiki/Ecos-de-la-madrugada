@@ -24,6 +24,8 @@ func _ready():
 	if jugador == null:  # si no lo encuentra
 		push_error("Reto: no hay ningun nodo en el grupo'jugador'") # avisa en la consola
 		return # no sigue para evitar mas errores
+		
+	jugador.global_position = Estado.posicionPista 
 	
 	linterna = jugador.get_node_or_null("Linterna") as PointLight2D # busca la linterna dentro de Aurelio
 	if linterna: # si existe

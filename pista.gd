@@ -33,7 +33,9 @@ func _ready() -> void:
 
 	# Si ya la examinó, el brillo se apaga.
 	if Estado.tiene_hallazgo(id):
-		$Brillo.hide()
+		hide()
+		monitoring = false
+		return
 
 
 # ---------------------------------------------------------
@@ -78,6 +80,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if costo_catalogo >= 2 and id not in Estado.retos_superados:
 			Estado.interactuo_en_calle = true
 			Estado.reto_actual = id
+			Estado.posicionPista = global_position  # dónde estaba la pista
 			Estado.ir_a_reto()
 			return
 
