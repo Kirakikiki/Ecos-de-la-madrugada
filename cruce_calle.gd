@@ -29,6 +29,7 @@ func _on_entra(body: Node2D) -> void:
 	if body.is_in_group("jugador"):
 		jugador_cerca = true
 		aviso.text = "[E] Cruzar la calle"
+		aviso.global_position = Vector2(886.0, clampf(body.global_position.y - 26.0, 126.0, 356.0))
 		aviso.show()
 
 

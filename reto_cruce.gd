@@ -2,23 +2,22 @@ extends Node2D
 
 const ANCHO_PANTALLA := 344.0
 const ALTO_PANTALLA := 192.0
-const X_META := 306.0
+const X_META := 284.0
 
-# 4 carriles verticales: los autos bajan y suben a buena velocidad
+# Misma avenida de 12 tiles (192 px: x=80..272) y 4 carriles que el final de calle.tscn
 const CARRILES := [
-	{"x": 79.0,  "dir": 1.0,  "vel_min": 125.0, "vel_max": 155.0, "intervalo_min": 0.95, "intervalo_max": 1.55},
-	{"x": 141.0, "dir": -1.0, "vel_min": 145.0, "vel_max": 175.0, "intervalo_min": 0.85, "intervalo_max": 1.4},
-	{"x": 203.0, "dir": 1.0,  "vel_min": 155.0, "vel_max": 185.0, "intervalo_min": 0.85, "intervalo_max": 1.35},
-	{"x": 265.0, "dir": -1.0, "vel_min": 130.0, "vel_max": 160.0, "intervalo_min": 0.95, "intervalo_max": 1.5},
+	{"x": 104.0, "dir": 1.0,  "vel_min": 125.0, "vel_max": 155.0, "intervalo_min": 0.95, "intervalo_max": 1.55},
+	{"x": 152.0, "dir": -1.0, "vel_min": 145.0, "vel_max": 175.0, "intervalo_min": 0.85, "intervalo_max": 1.4},
+	{"x": 200.0, "dir": 1.0,  "vel_min": 155.0, "vel_max": 185.0, "intervalo_min": 0.85, "intervalo_max": 1.35},
+	{"x": 248.0, "dir": -1.0, "vel_min": 130.0, "vel_max": 160.0, "intervalo_min": 0.95, "intervalo_max": 1.5},
 ]
 
 const COLORES_AUTOS := [
-	Color("8f2d2d"),
-	Color("2e4a70"),
-	Color("b3882a"),
-	Color("3d5a45"),
-	Color("5c4b6e"),
-	Color("6a6e75"),
+	Color("5d6b4d"),
+	Color("3c4f6b"),
+	Color("823838"),
+	Color("8c6f32"),
+	Color("4f4363"),
 ]
 
 @onready var jugador: CharacterBody2D = $Aurelio
@@ -57,7 +56,6 @@ func _ready() -> void:
 
 	for i in CARRILES.size():
 		_temporizadores.append(randf_range(0.25, 0.8))
-		# Precarga un auto por carril para tráfico inmediato
 		_spawnear_auto(i, randf_range(28.0, 165.0))
 
 	Estado.reproducir_efecto("viento", -14.0)
@@ -69,10 +67,10 @@ func _ajustar_hitbox_jugador() -> void:
 	if col == null:
 		return
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(130.0, 210.0)
+	rect.size = Vector2(120.0, 180.0)
 	col.shape = rect
-	col.scale = Vector2(0.22, 0.22)
-	col.position = Vector2(0.0, 10.0)
+	col.scale = Vector2(0.2, 0.2)
+	col.position = Vector2(0.0, 14.0)
 
 
 func _process(delta: float) -> void:
@@ -143,11 +141,10 @@ func _spawnear_auto(indice_carril: int, y_inicial: float = -999.0) -> void:
 	var vel: float = randf_range(carril["vel_min"], carril["vel_max"]) * dir
 	var spawn_y: float = y_inicial
 	if spawn_y < -500.0:
-		spawn_y = -36.0 if dir > 0.0 else ALTO_PANTALLA + 36.0
+		spawn_y = -38.0 if dir > 0.0 else ALTO_PANTALLA + 38.0
 
-	# Evita encimar autos recién creados en el mismo carril
 	for otro in autos_contenedor.get_children():
-		if absf(otro.position.x - carril["x"]) < 8.0 and absf(otro.position.y - spawn_y) < 58.0:
+		if absf(otro.position.x - carril["x"]) < 8.0 and absf(otro.position.y - spawn_y) < 60.0:
 			return
 
 	var auto := Area2D.new()
@@ -156,17 +153,15 @@ func _spawnear_auto(indice_carril: int, y_inicial: float = -999.0) -> void:
 	auto.collision_layer = 0
 	auto.collision_mask = 1
 
-	var ancho: float = 16.0
-	var largo: float = randf_range(26.0, 34.0)
+	var ancho: float = 20.0
+	var largo: float = 34.0
 	var col := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(ancho - 3.0, largo - 4.0)
+	rect.size = Vector2(ancho - 4.0, largo - 5.0)
 	col.shape = rect
 	auto.add_child(col)
 
 	var cuerpo := _AutoVerticalVisual.new()
-	cuerpo.ancho = ancho
-	cuerpo.largo = largo
 	cuerpo.dir = dir
 	cuerpo.color_auto = COLORES_AUTOS.pick_random()
 	auto.add_child(cuerpo)
@@ -244,32 +239,35 @@ func _crear_textura_luz() -> GradientTexture2D:
 
 
 class _AutoVerticalVisual extends Node2D:
-	var ancho: float = 16.0
-	var largo: float = 30.0
 	var dir: float = 1.0
-	var color_auto: Color = Color("8f2d2d")
+	var color_auto: Color = Color("5d6b4d")
 
 	func _draw() -> void:
+		var ancho := 20.0
+		var largo := 34.0
 		var hw := ancho * 0.5
 		var hl := largo * 0.5
-		# Sombra
-		draw_rect(Rect2(-hw + 1.5, -hl + 1.5, ancho, largo), Color(0, 0, 0, 0.45))
-		# Ruedas laterales
-		draw_rect(Rect2(-hw - 1.5, -hl + 4.0, 2.0, 5.0), Color("111216"))
-		draw_rect(Rect2(-hw - 1.5, hl - 9.0, 2.0, 5.0), Color("111216"))
-		draw_rect(Rect2(hw - 0.5, -hl + 4.0, 2.0, 5.0), Color("111216"))
-		draw_rect(Rect2(hw - 0.5, hl - 9.0, 2.0, 5.0), Color("111216"))
-		# Carrocería
+		draw_rect(Rect2(-hw + 2.0, -hl + 2.0, ancho, largo), Color(0, 0, 0, 0.42))
+		draw_rect(Rect2(-hw - 1.5, -hl + 5.0, 2.0, 6.0), Color("0d0f14"))
+		draw_rect(Rect2(-hw - 1.5, hl - 11.0, 2.0, 6.0), Color("0d0f14"))
+		draw_rect(Rect2(hw - 0.5, -hl + 5.0, 2.0, 6.0), Color("0d0f14"))
+		draw_rect(Rect2(hw - 0.5, hl - 11.0, 2.0, 6.0), Color("0d0f14"))
+		var esp_y := (hl - 12.0) if dir > 0 else (-hl + 10.0)
+		draw_rect(Rect2(-hw - 2.0, esp_y, 2.0, 2.5), Color("161820"))
+		draw_rect(Rect2(hw, esp_y, 2.0, 2.5), Color("161820"))
+		draw_rect(Rect2(-hw - 1.0, -hl - 1.0, ancho + 2.0, largo + 2.0), Color("111318"))
 		draw_rect(Rect2(-hw, -hl, ancho, largo), color_auto)
-		# Techo y parabrisas
-		var cabina_y := -hl + (6.0 if dir > 0 else 8.0)
-		draw_rect(Rect2(-hw + 2.0, cabina_y, ancho - 4.0, largo - 14.0), color_auto.lightened(0.18))
-		var vidrio_y := (hl - 8.0) if dir > 0 else (-hl + 4.0)
-		draw_rect(Rect2(-hw + 2.5, vidrio_y, ancho - 5.0, 4.0), Color("223042"))
-		# Faros delanteros y traseros
-		var frente_y := (hl - 2.0) if dir > 0 else -hl
-		var atras_y := -hl if dir > 0 else (hl - 2.0)
-		draw_rect(Rect2(-hw + 2.0, frente_y, 3.0, 2.0), Color("fff3b0"))
-		draw_rect(Rect2(hw - 5.0, frente_y, 3.0, 2.0), Color("fff3b0"))
-		draw_rect(Rect2(-hw + 2.0, atras_y, 3.0, 2.0), Color("ff3b30"))
-		draw_rect(Rect2(hw - 5.0, atras_y, 3.0, 2.0), Color("ff3b30"))
+		draw_rect(Rect2(-hw + 1.0, -hl + 1.0, ancho - 2.0, largo - 2.0), color_auto.darkened(0.08))
+		var techo_y := -hl + (6.0 if dir > 0 else 9.0)
+		draw_rect(Rect2(-hw + 2.0, techo_y - 1.0, ancho - 4.0, 19.0), Color("14171f"))
+		draw_rect(Rect2(-hw + 3.0, techo_y + (0.0 if dir > 0 else 4.0), ancho - 6.0, 13.0), color_auto.lightened(0.18))
+		var parabrisas_y := (techo_y + 13.0) if dir > 0 else techo_y
+		var medallon_y := techo_y if dir > 0 else (techo_y + 15.0)
+		draw_rect(Rect2(-hw + 3.0, parabrisas_y, ancho - 6.0, 4.5), Color("263547"))
+		draw_rect(Rect2(-hw + 3.5, medallon_y, ancho - 7.0, 2.5), Color("1e2a38"))
+		var frente_y := (hl - 2.5) if dir > 0 else (-hl + 0.5)
+		var atras_y := (-hl + 0.5) if dir > 0 else (hl - 2.5)
+		draw_rect(Rect2(-hw + 1.5, frente_y, 4.0, 2.0), Color("fff2a6"))
+		draw_rect(Rect2(hw - 5.5, frente_y, 4.0, 2.0), Color("fff2a6"))
+		draw_rect(Rect2(-hw + 2.0, atras_y, 3.5, 2.0), Color("e03228"))
+		draw_rect(Rect2(hw - 5.5, atras_y, 3.5, 2.0), Color("e03228"))

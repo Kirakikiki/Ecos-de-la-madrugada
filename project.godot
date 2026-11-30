@@ -46,10 +46,6 @@ project/assembly_name="Juego del equipo (3D)"
 
 enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 
-[gui]
-
-theme/custom="Mystery Quest"
-
 [input]
 
 move_left={

@@ -11,7 +11,7 @@ func _draw() -> void:
 	# Piso de losas de piedra (ajedrezado tenue)
 	for gx in range(36, 404, 16):
 		for gy in range(48, 226, 16):
-			var par := ((gx / 16) + (gy / 16)) % 2 == 0
+			var par := (floori(gx / 16.0) + floori(gy / 16.0)) % 2 == 0
 			var col := Color("1f2330") if par else Color("191d28")
 			draw_rect(Rect2(gx, gy, 16, 16), col)
 			draw_rect(Rect2(gx, gy, 16, 16), Color("12151f"), false, 1.0)

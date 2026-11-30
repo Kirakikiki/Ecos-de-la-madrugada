@@ -24,13 +24,16 @@ func _ready() -> void:
 	if cam != null:
 		cam.limit_left = 0
 		cam.limit_right = 720
-		cam.limit_top = 0
-		cam.limit_bottom = 192
+		cam.limit_top = -10
+		cam.limit_bottom = 358
+		cam.offset = Vector2(0.0, -34.0)
 
 	var linterna := jugador.get_node_or_null("Linterna") as PointLight2D
 	if linterna != null:
 		linterna.enabled = true
 		linterna.energy = 0.65
+
+	call_deferred("_ajustar_colision_pies_jugador")
 
 	aviso_volver.hide()
 	aviso_iglesia.hide()
@@ -75,6 +78,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif _cerca_iglesia:
 			get_viewport().set_input_as_handled()
 			_entrar_a_iglesia()
+
+
+func _ajustar_colision_pies_jugador() -> void:
+	var col := jugador.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if col == null:
+		return
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(120.0, 85.0)
+	col.shape = rect
+	col.scale = Vector2(0.2, 0.2)
+	col.position = Vector2(0.0, 36.0)
 
 
 func _iniciar_ambiente() -> void:
