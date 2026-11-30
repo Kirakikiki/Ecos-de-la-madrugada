@@ -2,9 +2,15 @@
 extends Area2D
 
 @export var id: String = ""  # Debe coincidir con una clave de Catalogo.PISTAS
+@export var costo = 1
 
 var cerca: bool = false
-
+var peligrosa: bool:
+	get:
+		var datos = Catalogo.PISTAS.get(id)
+		if datos == null:
+			return false
+		return int(datos.get("costo", 1)) >= 2
 
 func _ready() -> void:
 	body_entered.connect(_on_entra)
@@ -27,7 +33,9 @@ func _ready() -> void:
 
 	# Si ya la examinó, el brillo se apaga.
 	if Estado.tiene_hallazgo(id):
-		$Brillo.hide()
+		hide()
+		monitoring = false
+		return
 
 
 # ---------------------------------------------------------
@@ -72,6 +80,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if costo_catalogo >= 2 and id not in Estado.retos_superados:
 			Estado.interactuo_en_calle = true
 			Estado.reto_actual = id
+			Estado.posicionPista = global_position  # dónde estaba la pista
 			Estado.ir_a_reto()
 			return
 
