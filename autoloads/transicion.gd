@@ -1,18 +1,26 @@
+
 extends CanvasLayer
 
 # Autoload: Transicion
-# Fundido a negro al cambiar de escena.
+# Fundido a negro con un monólogo opcional del locutor mientras se cambia de escena.
 
-const DURACION := 0.6        # segundos del fundido (entrada y salida)
-const TEXTO_PAUSA := 0.3     # tiempo que se queda en negro
+const DURACION := 0.6
+const PAUSA_FINAL := 0.4
+const VELOCIDAD_TEXTO := 38.0
+const LECTURA_BASE := 1.2
+const LECTURA_POR_LETRA := 0.03
+const TAMANO_TEXTO := 10
+const RUTA_FUENTE := ""
 
 var _rect: ColorRect
 var _label: Label
+var _aviso: Label
 var _ocupado := false
+var _saltar := false
 
 
 func _ready() -> void:
-	layer = 100                                  # por encima de todo
+	layer = 100
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	_rect = ColorRect.new()
@@ -24,36 +32,150 @@ func _ready() -> void:
 
 	_label = Label.new()
 	_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_label.offset_left = 28
+	_label.offset_top = 0
+	_label.offset_right = -28
+	_label.offset_bottom = 0
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_label.add_theme_font_size_override("font_size", 32)
+	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_label.add_theme_font_size_override("font_size", TAMANO_TEXTO)
+	_label.add_theme_color_override("font_color", Color("#E9E4D8"))
 	_rect.add_child(_label)
 
+	_aviso = Label.new()
+	_aviso.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_aviso.offset_left = 0
+	_aviso.offset_top = -16
+	_aviso.offset_right = -8
+	_aviso.offset_bottom = -4
+	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_aviso.text = "E  continuar"
+	_aviso.add_theme_font_size_override("font_size", 7)
+	_aviso.add_theme_color_override("font_color", Color(0.91, 0.89, 0.85, 0.4))
+	_aviso.hide()
+	_rect.add_child(_aviso)
 
-# texto: mensaje opcional mientras la pantalla esta en negro
-func cambiar_escena(ruta: String, texto: String = "") -> void:
+	# Carga de fuente personalizada si existe.
+	if RUTA_FUENTE != "" and ResourceLoader.exists(RUTA_FUENTE):
+		var f = load(RUTA_FUENTE)
+		_label.add_theme_font_override("font", f)
+		_aviso.add_theme_font_override("font", f)
+
+
+func _input(event: InputEvent) -> void:
+	if _ocupado and (
+		event.is_action_pressed("interactuar")
+		or event.is_action_pressed("ui_accept")
+	):
+		_saltar = true
+
+
+# texto: un String o una lista de líneas del monólogo.
+# duracion: tiempo configurable del fundido a negro.
+func cambiar_escena(
+	ruta: String,
+	texto: Variant = "",
+	duracion: float = DURACION
+) -> void:
+
 	if _ocupado:
 		return
+
 	_ocupado = true
+	_saltar = false
 
-	_label.text = texto
-	_rect.mouse_filter = Control.MOUSE_FILTER_STOP   # bloquea clics durante el fundido
+	var lineas: Array = []
 
-	# Fundido a negro
+	if texto is Array:
+		lineas = texto
+	elif texto is String and texto != "":
+		lineas = [texto]
+
+	_label.text = ""
+	_label.visible_ratio = 1.0
+	_aviso.hide()
+
+	_rect.mouse_filter = Control.MOUSE_FILTER_STOP
+
+	# Congela la escena actual durante la transición.
+	get_tree().paused = true
+
+	# 1) Fundido a negro.
 	var t := create_tween()
-	t.tween_property(_rect, "modulate:a", 1.0, DURACION)
+	t.tween_property(_rect, "modulate:a", 1.0, maxf(duracion, 0.0))
 	await t.finished
 
-	get_tree().change_scene_to_file(ruta)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await get_tree().create_timer(TEXTO_PAUSA).timeout
+	# 2) Monólogo sobre la pantalla negra.
+	for linea in lineas:
+		await _decir(str(linea))
 
-	# Fundido de vuelta
+	_label.text = ""
+
+	# 3) Detiene los efectos de sonido antes del cambio.
+	Estado.detener_todos_los_efectos()
+
+	# Descongela el árbol para cambiar la escena.
+	get_tree().paused = false
+
+	get_tree().change_scene_to_file(ruta)
+
+	# Espera a que la nueva escena termine de cargarse.
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+	# Mantiene la pantalla negra un momento.
+	await get_tree().create_timer(PAUSA_FINAL).timeout
+
+	# 4) Fundido de vuelta.
 	var t2 := create_tween()
 	t2.tween_property(_rect, "modulate:a", 0.0, DURACION)
 	await t2.finished
 
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_label.text = ""
 	_ocupado = false
+	_saltar = false
+
+
+# ---------------------------------------------------------
+# SISTEMA DE MONÓLOGOS
+# ---------------------------------------------------------
+
+func _decir(linea: String) -> void:
+	_label.text = linea
+	_label.visible_ratio = 0.0
+	_saltar = false
+
+	# Escritura letra por letra.
+	var tween := create_tween()
+	tween.tween_property(
+		_label,
+		"visible_ratio",
+		1.0,
+		maxf(linea.length() / VELOCIDAD_TEXTO, 0.2)
+	)
+
+	# E completa la escritura.
+	while tween.is_running():
+		if _saltar:
+			tween.kill()
+			_label.visible_ratio = 1.0
+			break
+
+		await get_tree().process_frame
+
+	# Pausa para leer el monólogo.
+	_saltar = false
+	_aviso.show()
+
+	var espera := LECTURA_BASE + linea.length() * LECTURA_POR_LETRA
+	var inicio := Time.get_ticks_msec()
+
+	while (
+		(Time.get_ticks_msec() - inicio) / 1000.0 < espera
+		and not _saltar
+	):
+		await get_tree().process_frame
+
+	_saltar = false
+	_aviso.hide()

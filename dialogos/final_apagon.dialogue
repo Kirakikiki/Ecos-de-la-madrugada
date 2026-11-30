@@ -1,0 +1,8 @@
+~ apagon
+Locutor: Treinta y un nombres. Una página arrancada. Una hora que nunca avanza.
+do! cruzar_a_ciudad()
+Locutor: [wait=2.9]El niño no era el único que faltaba. Esta ciudad lleva años llamando, y nadie contestaba.
+Locutor: [wait=1.2]Al niño no lo encontré. Eso me va a pesar más que cualquier hora.
+do! cruzar_a_torre()
+Locutor: [wait=3.6]Pero esta noche, por primera vez, el reloj de la torre se movió un minuto.
+=> END

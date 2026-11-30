@@ -38,9 +38,12 @@ func mostrar(id: String):
 	else:
 		push_warning("Estado no tiene registrar_hallazgo()")
 
+func cerrar():
+	hide()
+	get_tree().paused = false
+	cerrado.emit()
+
 func _unhandled_input(event):
 	if visible and (event.is_action_pressed("interactuar") or event.is_action_pressed("ui_cancel")):
 		get_viewport().set_input_as_handled()
-		hide()
-		get_tree().paused = false
-		cerrado.emit()
+		cerrar()

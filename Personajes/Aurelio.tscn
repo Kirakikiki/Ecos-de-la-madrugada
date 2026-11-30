@@ -829,20 +829,6 @@ _data = {
 &"up": SubResource("Animation_cifek")
 }
 
-[sub_resource type="GDScript" id="GDScript_ueqjc"]
-script/source = "extends AnimationPlayer
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
 [sub_resource type="Gradient" id="Gradient_as8tl"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
@@ -873,7 +859,6 @@ shape = SubResource("RectangleShape2D_gs08a")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=850709894]
 libraries/ = SubResource("AnimationLibrary_0hol4")
 autoplay = &"idle"
-script = SubResource("GDScript_ueqjc")
 
 [node name="Linterna" type="PointLight2D" parent="." unique_id=693978644]
 enabled = false
