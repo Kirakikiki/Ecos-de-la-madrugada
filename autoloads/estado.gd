@@ -142,6 +142,7 @@ var cruce_superado: bool = false
 var reto_actual: String = ""
 var retos_superados: Array[String] = []
 var posicionPista: Vector2 = Vector2.ZERO
+var pista_recien_guardada : String = ""  #ID de la pista recien ganada para mostrar la nota en la calle
 
 # Reproductores de efectos de sonido
 var reproductores_efectos: Dictionary = {}
@@ -179,6 +180,10 @@ func reiniciar_partida() -> void:
 	regresando_de_interior_iglesia = false
 	cruce_superado = false
 	acusado_elegido = ""
+	
+	retos_superados.clear()  #Borra el historial de retos ganados
+	reto_actual = ""         #Limpia cualquier reto activo
+	pista_recien_guardada = ""  #Evita que aparezca una nota pendiente al reiniciar
 
 	reiniciar_pa()
 	detener_todos_los_efectos()
@@ -502,14 +507,20 @@ func ir_a_reto() -> void:
 
 
 func terminar_reto(superado: bool) -> void:
+	var pista_ganada = "" # Guardar temporalmente el ID de la pista si gano el reto
+	
 	if superado:  # si ganó el reto...
 		if reto_actual not in retos_superados:  # y no estaba guardado
 			retos_superados.append(reto_actual)  # guarda que lo superó
 		var costo := int(Catalogo.PISTAS[reto_actual].get("costo", 1))  # costo de la pista
 		gastar_pa(clampi(costo, 1, maxi(pa, 1)))  # cobra sin pasarse de los PA disponibles
 		registrar_hallazgo(reto_actual)  # la pista pasa directo al diario
+		pista_ganada = reto_actual
 	reto_actual = ""  # limpia el reto actual
+	print("RETO FIN | superado=", superado, " | reto=", reto_actual, " | pa=", pa, " | ganada=", pista_ganada)
 	if superado and pa <= 0:  # si era la última acción...
+		pista_recien_guardada = "" # No deja nota pendiente para noches futuras
 		terminar_investigacion()  # termina la noche
 	else:
+		pista_recien_guardada = pista_ganada # Guarda el ID para avisar al llegar a la calle
 		ir_a_exploracion(0.6, false)  # vuelve a la calle sin reiniciar la interacción
