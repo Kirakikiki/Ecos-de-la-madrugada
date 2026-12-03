@@ -46,7 +46,7 @@ size = Vector2(1600, 16)
 size = Vector2(42, 600)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pradio"]
-size = Vector2(26, 22)
+size = Vector2(56, 44)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pradio"]
 light_mode = 1
@@ -182,7 +182,7 @@ scale = Vector2(0.3, 0.3)
 [node name="Puertas" type="Node2D" parent="." unique_id=2104499015]
 
 [node name="PuertaRadio" type="Area2D" parent="Puertas" unique_id=1948273615]
-position = Vector2(127, 142)
+position = Vector2(138, 158)
 script = ExtResource("12_pradio")
 
 [node name="Colision" type="CollisionShape2D" parent="Puertas/PuertaRadio" unique_id=1948273616]
@@ -193,15 +193,15 @@ visible = false
 z_index = 20
 material = SubResource("CanvasItemMaterial_pradio")
 offset_left = -56.0
-offset_top = -28.0
+offset_top = -46.0
 offset_right = 168.0
-offset_bottom = -2.0
+offset_bottom = -20.0
 scale = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
-text = "[E] Entrar"
+text = "[E] Entrar a la cabina"
 horizontal_alignment = 1
 vertical_alignment = 1
 
