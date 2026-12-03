@@ -51,12 +51,36 @@ func _physics_process(delta: float) -> void:
 
 	_tiempo_escena += delta
 
+	if jugador == null:
+		jugador = get_tree().get_first_node_in_group("jugador") as CharacterBody2D
+
+	# Sincroniza presencia del jugador (tanto por Area2D como por proximidad real a la puerta)
+	var cerca_ahora: bool = false
+	for body in get_overlapping_bodies():
+		if body.is_in_group("jugador"):
+			jugador = body as CharacterBody2D
+			cerca_ahora = true
+			break
+	if not cerca_ahora and jugador != null:
+		var dx: float = absf(jugador.global_position.x - global_position.x)
+		var dy: float = absf(jugador.global_position.y - (global_position.y - 10.0))
+		if dx <= 30.0 and dy <= 24.0:
+			cerca_ahora = true
+
+	if cerca_ahora != jugador_cerca:
+		jugador_cerca = cerca_ahora
+		if not jugador_cerca:
+			_salio_inicial = true
+			if _aviso_tween != null and _aviso_tween.is_running():
+				_aviso_tween.kill()
+			aviso.hide()
+
 	if jugador != null and not _salio_inicial:
 		if jugador.global_position.distance_to(Vector2(127.0, 146.0)) > 9.0:
 			_salio_inicial = true
 
-	if jugador_cerca and jugador != null and _tiempo_escena > 0.45:
-		if _puede_volver() and _salio_inicial and not aviso.visible:
+	if jugador_cerca and jugador != null and _tiempo_escena > 0.35:
+		if not aviso.visible:
 			_mostrar_prompt_entrar()
 
 
@@ -83,17 +107,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("interactuar"):
 		get_viewport().set_input_as_handled()
-		if _puede_volver():
-			_abrir_confirmacion()
-		else:
-			_mostrar_aviso_temporal("Investiga la calle primero")
+		_abrir_confirmacion()
 
 
 func _on_entra(body: Node2D) -> void:
 	if body.is_in_group("jugador"):
 		jugador = body as CharacterBody2D
 		jugador_cerca = true
-		if _puede_volver() and (_salio_inicial or _tiempo_escena > 0.6):
+		if _tiempo_escena > 0.35:
 			_mostrar_prompt_entrar()
 
 
@@ -286,7 +307,7 @@ func _cerrar_confirmacion() -> void:
 	_confirmando = false
 	_modal_capa.hide()
 	get_tree().paused = false
-	if jugador_cerca and _puede_volver():
+	if jugador_cerca:
 		_mostrar_prompt_entrar()
 
 
