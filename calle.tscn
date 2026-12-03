@@ -301,7 +301,7 @@ position = Vector2(787, 262)
 id = "foto_rota"
 
 [node name="Pista13" parent="." unique_id=2143974010 instance=ExtResource("5_obptw")]
-position = Vector2(40, 234)
+position = Vector2(197, 246)
 id = "llave_sotano"
 
 [node name="Visor" parent="." unique_id=895786614 instance=ExtResource("6_of1hf")]

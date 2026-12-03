@@ -88,7 +88,7 @@ const PISTAS = {
 		"texto": "Llegó en el buzón de la emisora. La nota dice: 'Atrás, por la puerta baja'. No está firmada.",
 		"requisitos":["casa"],
 		"costo" : 2,
-		"reto": {"duracion": 20, "vidas": 3, "intervalo": 0.4, "velocidad": 420}
+		"reto": {"duracion": 18, "vidas": 3, "intervalo": 0.55, "velocidad": 340}
 	},
 		"libreta_gaspar": {
 		"hilo": "farolas",
