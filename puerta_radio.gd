@@ -1,25 +1,55 @@
 extends Area2D
 
+const C_AMBAR := Color("c8933a")
+const C_AMBAR_CLARO := Color("e8b86a")
+const C_AMBAR_OSCURO := Color("5a3a0a")
+const C_FONDO_MODAL := Color("0c0a06")
+const C_HEADER := Color("24190c")
+const C_BOTON_SI := Color("6e1212")
+const C_BOTON_SI_HOVER := Color("941e1e")
+const C_BOTON_NO := Color("1a1510")
+const C_BOTON_NO_HOVER := Color("2b231b")
+const C_TEXTO := Color("e9e4d8")
+const C_TENUE := Color("9e9278")
+const C_BORDE_NO := Color("3a2a10")
+
 var jugador: CharacterBody2D = null
 var jugador_cerca: bool = false
 var entrando: bool = false
+var _confirmando: bool = false
 var _salio_inicial: bool = false
 var _tiempo_escena: float = 0.0
 var _aviso_tween: Tween = null
+
+var _modal_capa: CanvasLayer = null
+var _lbl_confirmacion: Label = null
+var _btn_si: Button = null
+var _btn_no: Button = null
 
 @onready var aviso: Label = $Aviso
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	body_entered.connect(_on_entra)
 	body_exited.connect(_on_sale)
 	aviso.hide()
+	_construir_modal_confirmacion()
+
+
+func _exit_tree() -> void:
+	if _confirmando:
+		_confirmando = false
+		var arbol := get_tree()
+		if arbol != null:
+			arbol.paused = false
 
 
 func _physics_process(delta: float) -> void:
-	_tiempo_escena += delta
-	if entrando:
+	if entrando or _confirmando or get_tree().paused:
 		return
+
+	_tiempo_escena += delta
 
 	if jugador != null and not _salio_inicial:
 		if jugador.global_position.distance_to(Vector2(127.0, 146.0)) > 9.0:
@@ -29,26 +59,32 @@ func _physics_process(delta: float) -> void:
 		if _puede_volver() and _salio_inicial and not aviso.visible:
 			_mostrar_prompt_entrar()
 
-		# Permite entrar caminando directo hacia la puerta (arriba) o con la tecla E
-		var caminando_hacia_puerta: bool = (
-			Input.is_action_pressed("move_up")
-			and jugador.global_position.y <= 141.0
-			and absf(jugador.global_position.x - global_position.x) <= 10.5
-		)
-		if caminando_hacia_puerta:
-			if _puede_volver():
-				_entrar_a_radio()
-			elif _salio_inicial:
-				_mostrar_aviso_temporal("Investiga la calle primero")
-
 
 func _unhandled_input(event: InputEvent) -> void:
-	if entrando or not jugador_cerca or _tiempo_escena <= 0.35:
+	if entrando:
 		return
+
+	if _confirmando:
+		if event.is_action_pressed("ui_cancel"):
+			get_viewport().set_input_as_handled()
+			_cerrar_confirmacion()
+		elif event.is_action_pressed("move_left") or event.is_action_pressed("ui_left"):
+			get_viewport().set_input_as_handled()
+			if _btn_si != null:
+				_btn_si.grab_focus()
+		elif event.is_action_pressed("move_right") or event.is_action_pressed("ui_right"):
+			get_viewport().set_input_as_handled()
+			if _btn_no != null:
+				_btn_no.grab_focus()
+		return
+
+	if get_tree().paused or not jugador_cerca or _tiempo_escena <= 0.35:
+		return
+
 	if event.is_action_pressed("interactuar"):
 		get_viewport().set_input_as_handled()
 		if _puede_volver():
-			_entrar_a_radio()
+			_abrir_confirmacion()
 		else:
 			_mostrar_aviso_temporal("Investiga la calle primero")
 
@@ -96,7 +132,7 @@ func _hay_pistas_disponibles() -> bool:
 func _mostrar_prompt_entrar() -> void:
 	if _aviso_tween != null and _aviso_tween.is_running():
 		return
-	aviso.text = "[E] Entrar"
+	aviso.text = "[E] Entrar a la cabina"
 	aviso.modulate.a = 1.0
 	aviso.show()
 
@@ -113,6 +149,154 @@ func _mostrar_aviso_temporal(mensaje: String) -> void:
 	_aviso_tween.tween_interval(1.1)
 	_aviso_tween.tween_property(aviso, "modulate:a", 0.0, 0.35)
 	_aviso_tween.tween_callback(aviso.hide)
+
+
+func _construir_modal_confirmacion() -> void:
+	_modal_capa = CanvasLayer.new()
+	_modal_capa.name = "ConfirmacionCabina"
+	_modal_capa.layer = 95
+	_modal_capa.process_mode = Node.PROCESS_MODE_ALWAYS
+	_modal_capa.visible = false
+	add_child(_modal_capa)
+
+	var overlay := ColorRect.new()
+	overlay.color = Color(0.02, 0.03, 0.05, 0.74)
+	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	_modal_capa.add_child(overlay)
+
+	var modal := Panel.new()
+	modal.set_anchors_preset(Control.PRESET_CENTER)
+	modal.offset_left = -108
+	modal.offset_top = -48
+	modal.offset_right = 108
+	modal.offset_bottom = 48
+
+	var estilo_modal := StyleBoxFlat.new()
+	estilo_modal.bg_color = C_FONDO_MODAL
+	estilo_modal.border_color = C_AMBAR
+	estilo_modal.set_border_width_all(1)
+	estilo_modal.border_width_top = 2
+	modal.add_theme_stylebox_override("panel", estilo_modal)
+	overlay.add_child(modal)
+
+	var header := ColorRect.new()
+	header.color = C_HEADER
+	header.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	header.offset_bottom = 15
+	modal.add_child(header)
+
+	var header_lbl := Label.new()
+	header_lbl.text = "CABINA DE RADIO"
+	header_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
+	header_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	header_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	header_lbl.add_theme_color_override("font_color", C_AMBAR_CLARO)
+	header_lbl.add_theme_font_size_override("font_size", 7)
+	header.add_child(header_lbl)
+
+	var vbox := VBoxContainer.new()
+	vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vbox.offset_top = 18
+	vbox.offset_left = 10
+	vbox.offset_right = -10
+	vbox.offset_bottom = -8
+	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	vbox.add_theme_constant_override("separation", 9)
+	modal.add_child(vbox)
+
+	_lbl_confirmacion = Label.new()
+	_lbl_confirmacion.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lbl_confirmacion.add_theme_color_override("font_color", C_TEXTO)
+	_lbl_confirmacion.add_theme_font_size_override("font_size", 8)
+	_lbl_confirmacion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(_lbl_confirmacion)
+
+	var hbox := HBoxContainer.new()
+	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	hbox.add_theme_constant_override("separation", 12)
+	vbox.add_child(hbox)
+
+	_btn_si = Button.new()
+	_btn_si.text = "Sí, entrar"
+	_btn_si.custom_minimum_size = Vector2(68, 18)
+	_btn_si.add_theme_color_override("font_color", C_AMBAR_CLARO)
+	_btn_si.add_theme_color_override("font_hover_color", Color.WHITE)
+	_btn_si.add_theme_color_override("font_focus_color", Color.WHITE)
+	_btn_si.add_theme_font_size_override("font_size", 8)
+	var estilo_si := StyleBoxFlat.new()
+	estilo_si.bg_color = C_BOTON_SI
+	estilo_si.border_color = C_AMBAR_OSCURO
+	estilo_si.set_border_width_all(1)
+	var estilo_si_hover := estilo_si.duplicate() as StyleBoxFlat
+	estilo_si_hover.bg_color = C_BOTON_SI_HOVER
+	estilo_si_hover.border_color = C_AMBAR_CLARO
+	_btn_si.add_theme_stylebox_override("normal", estilo_si)
+	_btn_si.add_theme_stylebox_override("hover", estilo_si_hover)
+	_btn_si.add_theme_stylebox_override("pressed", estilo_si_hover)
+	_btn_si.add_theme_stylebox_override("focus", estilo_si_hover)
+	_btn_si.pressed.connect(_on_confirmar_entrada)
+	hbox.add_child(_btn_si)
+
+	_btn_no = Button.new()
+	_btn_no.text = "Cancelar"
+	_btn_no.custom_minimum_size = Vector2(58, 18)
+	_btn_no.add_theme_color_override("font_color", C_TENUE)
+	_btn_no.add_theme_color_override("font_hover_color", C_TEXTO)
+	_btn_no.add_theme_color_override("font_focus_color", C_TEXTO)
+	_btn_no.add_theme_font_size_override("font_size", 8)
+	var estilo_no := StyleBoxFlat.new()
+	estilo_no.bg_color = C_BOTON_NO
+	estilo_no.border_color = C_BORDE_NO
+	estilo_no.set_border_width_all(1)
+	var estilo_no_hover := estilo_no.duplicate() as StyleBoxFlat
+	estilo_no_hover.bg_color = C_BOTON_NO_HOVER
+	estilo_no_hover.border_color = C_AMBAR
+	_btn_no.add_theme_stylebox_override("normal", estilo_no)
+	_btn_no.add_theme_stylebox_override("hover", estilo_no_hover)
+	_btn_no.add_theme_stylebox_override("pressed", estilo_no_hover)
+	_btn_no.add_theme_stylebox_override("focus", estilo_no_hover)
+	_btn_no.pressed.connect(_cerrar_confirmacion)
+	hbox.add_child(_btn_no)
+
+
+func _abrir_confirmacion() -> void:
+	if _confirmando or entrando:
+		return
+	_confirmando = true
+	if _aviso_tween != null and _aviso_tween.is_running():
+		_aviso_tween.kill()
+	aviso.hide()
+
+	if Estado.pa == 1:
+		_lbl_confirmacion.text = "¿Seguro que quieres entrar a la cabina?\nAún te queda 1 PA y terminará la noche."
+	elif Estado.pa > 1:
+		_lbl_confirmacion.text = "¿Seguro que quieres entrar a la cabina?\nAún te quedan %d PA y terminará la noche." % Estado.pa
+	else:
+		_lbl_confirmacion.text = "¿Seguro que quieres entrar a la cabina?\nTerminará la investigación de esta noche."
+
+	get_tree().paused = true
+	_modal_capa.show()
+	_btn_si.call_deferred("grab_focus")
+
+
+func _cerrar_confirmacion() -> void:
+	if not _confirmando:
+		return
+	_confirmando = false
+	_modal_capa.hide()
+	get_tree().paused = false
+	if jugador_cerca and _puede_volver():
+		_mostrar_prompt_entrar()
+
+
+func _on_confirmar_entrada() -> void:
+	if not _confirmando:
+		return
+	_confirmando = false
+	_modal_capa.hide()
+	get_tree().paused = false
+	_entrar_a_radio()
 
 
 func _entrar_a_radio() -> void:
