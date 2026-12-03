@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b0407ci5trgy"]
 
-[ext_resource type="Script" path="res://iglesia_interior.gd" id="1_main"]
-[ext_resource type="Script" path="res://iglesia_interior_escenario.gd" id="2_escenario"]
+[ext_resource type="Script" uid="uid://cu6lfj0mshncs" path="res://iglesia_interior.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://nslsp3og81gy" path="res://iglesia_interior_escenario.gd" id="2_escenario"]
 [ext_resource type="PackedScene" uid="uid://cfoqk0webhs3l" path="res://Personajes/Aurelio.tscn" id="3_aurelio"]
 [ext_resource type="Script" uid="uid://l0i8mf3ikwuh" path="res://farola.gd" id="4_flicker"]
 
@@ -16,12 +16,6 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_banca"]
-size = Vector2(64, 12)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pilar"]
-size = Vector2(12, 20)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_muro_v"]
 size = Vector2(36, 250)
 
@@ -31,6 +25,12 @@ size = Vector2(440, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_altar"]
 size = Vector2(132, 26)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_banca"]
+size = Vector2(64, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pilar"]
+size = Vector2(12, 20)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
 size = Vector2(44, 34)
 
@@ -38,26 +38,26 @@ size = Vector2(44, 34)
 light_mode = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
 bg_color = Color(0.05, 0.06, 0.1, 0.9)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.55, 0.45, 0.25, 0.9)
-content_margin_left = 8.0
-content_margin_top = 5.0
-content_margin_right = 8.0
-content_margin_bottom = 5.0
 
-[node name="IglesiaInterior" type="Node2D"]
+[node name="IglesiaInterior" type="Node2D" unique_id=72400703]
 script = ExtResource("1_main")
 
-[node name="Escenario" type="Node2D" parent="."]
+[node name="Escenario" type="Node2D" parent="." unique_id=285054264]
 script = ExtResource("2_escenario")
 
-[node name="Luces" type="Node2D" parent="."]
+[node name="Luces" type="Node2D" parent="." unique_id=1209882796]
 
-[node name="VelaAltarIzq" type="PointLight2D" parent="Luces"]
+[node name="VelaAltarIzq" type="PointLight2D" parent="Luces" unique_id=502256437]
 position = Vector2(198, 38)
 color = Color(1, 0.72, 0.34, 1)
 energy = 1.35
@@ -65,7 +65,7 @@ texture = SubResource("GradientTexture2D_luz")
 texture_scale = 1.15
 script = ExtResource("4_flicker")
 
-[node name="VelaAltarDer" type="PointLight2D" parent="Luces"]
+[node name="VelaAltarDer" type="PointLight2D" parent="Luces" unique_id=1882006974]
 position = Vector2(242, 38)
 color = Color(1, 0.72, 0.34, 1)
 energy = 1.35
@@ -73,42 +73,42 @@ texture = SubResource("GradientTexture2D_luz")
 texture_scale = 1.15
 script = ExtResource("4_flicker")
 
-[node name="LuzRoseton" type="PointLight2D" parent="Luces"]
+[node name="LuzRoseton" type="PointLight2D" parent="Luces" unique_id=402158911]
 position = Vector2(220, 30)
 color = Color(0.52, 0.62, 0.95, 1)
 energy = 0.95
 texture = SubResource("GradientTexture2D_luz")
 texture_scale = 1.25
 
-[node name="LuzVitral1" type="PointLight2D" parent="Luces"]
+[node name="LuzVitral1" type="PointLight2D" parent="Luces" unique_id=1264816034]
 position = Vector2(74, 48)
 color = Color(0.85, 0.28, 0.32, 1)
 energy = 0.75
 texture = SubResource("GradientTexture2D_luz")
 texture_scale = 0.9
 
-[node name="LuzVitral2" type="PointLight2D" parent="Luces"]
+[node name="LuzVitral2" type="PointLight2D" parent="Luces" unique_id=832365010]
 position = Vector2(134, 48)
 color = Color(0.85, 0.28, 0.32, 1)
 energy = 0.75
 texture = SubResource("GradientTexture2D_luz")
 texture_scale = 0.9
 
-[node name="LuzVitral3" type="PointLight2D" parent="Luces"]
+[node name="LuzVitral3" type="PointLight2D" parent="Luces" unique_id=24713380]
 position = Vector2(306, 48)
 color = Color(0.32, 0.52, 0.88, 1)
 energy = 0.75
 texture = SubResource("GradientTexture2D_luz")
 texture_scale = 0.9
 
-[node name="LuzVitral4" type="PointLight2D" parent="Luces"]
+[node name="LuzVitral4" type="PointLight2D" parent="Luces" unique_id=144934491]
 position = Vector2(366, 48)
 color = Color(0.32, 0.52, 0.88, 1)
 energy = 0.75
 texture = SubResource("GradientTexture2D_luz")
 texture_scale = 0.9
 
-[node name="Polvo" type="CPUParticles2D" parent="."]
+[node name="Polvo" type="CPUParticles2D" parent="." unique_id=1307420347]
 position = Vector2(220, 125)
 amount = 40
 lifetime = 6.5
@@ -120,90 +120,89 @@ spread = 25.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 2.0
 initial_velocity_max = 6.0
-scale_amount_min = 1.0
 scale_amount_max = 2.2
 color = Color(0.88, 0.84, 0.72, 0.18)
 
-[node name="CanvasModulate" type="CanvasModulate" parent="."]
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2060580209]
 color = Color(0.2, 0.21, 0.32, 1)
 
-[node name="Colisiones" type="StaticBody2D" parent="."]
+[node name="Colisiones" type="StaticBody2D" parent="." unique_id=791188445]
 
-[node name="MuroIzq" type="CollisionShape2D" parent="Colisiones"]
+[node name="MuroIzq" type="CollisionShape2D" parent="Colisiones" unique_id=1670698771]
 position = Vector2(18, 120)
 shape = SubResource("RectangleShape2D_muro_v")
 
-[node name="MuroDer" type="CollisionShape2D" parent="Colisiones"]
+[node name="MuroDer" type="CollisionShape2D" parent="Colisiones" unique_id=1999220943]
 position = Vector2(422, 120)
 shape = SubResource("RectangleShape2D_muro_v")
 
-[node name="MuroNorte" type="CollisionShape2D" parent="Colisiones"]
+[node name="MuroNorte" type="CollisionShape2D" parent="Colisiones" unique_id=278803294]
 position = Vector2(220, 40)
 shape = SubResource("RectangleShape2D_muro_h")
 
-[node name="MuroSur" type="CollisionShape2D" parent="Colisiones"]
+[node name="MuroSur" type="CollisionShape2D" parent="Colisiones" unique_id=2021422226]
 position = Vector2(220, 236)
 shape = SubResource("RectangleShape2D_muro_h")
 
-[node name="Altar" type="CollisionShape2D" parent="Colisiones"]
+[node name="Altar" type="CollisionShape2D" parent="Colisiones" unique_id=384089745]
 position = Vector2(220, 61)
 shape = SubResource("RectangleShape2D_altar")
 
-[node name="BancaIzq1" type="CollisionShape2D" parent="Colisiones"]
+[node name="BancaIzq1" type="CollisionShape2D" parent="Colisiones" unique_id=1497700961]
 position = Vector2(146, 102)
 shape = SubResource("RectangleShape2D_banca")
 
-[node name="BancaIzq2" type="CollisionShape2D" parent="Colisiones"]
+[node name="BancaIzq2" type="CollisionShape2D" parent="Colisiones" unique_id=1307461505]
 position = Vector2(146, 130)
 shape = SubResource("RectangleShape2D_banca")
 
-[node name="BancaIzq3" type="CollisionShape2D" parent="Colisiones"]
+[node name="BancaIzq3" type="CollisionShape2D" parent="Colisiones" unique_id=990439530]
 position = Vector2(146, 158)
 shape = SubResource("RectangleShape2D_banca")
 
-[node name="BancaIzq4" type="CollisionShape2D" parent="Colisiones"]
+[node name="BancaIzq4" type="CollisionShape2D" parent="Colisiones" unique_id=218660619]
 position = Vector2(146, 186)
 shape = SubResource("RectangleShape2D_banca")
 
-[node name="BancaDer1" type="CollisionShape2D" parent="Colisiones"]
+[node name="BancaDer1" type="CollisionShape2D" parent="Colisiones" unique_id=1466914272]
 position = Vector2(294, 102)
 shape = SubResource("RectangleShape2D_banca")
 
-[node name="BancaDer2" type="CollisionShape2D" parent="Colisiones"]
+[node name="BancaDer2" type="CollisionShape2D" parent="Colisiones" unique_id=536653462]
 position = Vector2(294, 130)
 shape = SubResource("RectangleShape2D_banca")
 
-[node name="BancaDer3" type="CollisionShape2D" parent="Colisiones"]
+[node name="BancaDer3" type="CollisionShape2D" parent="Colisiones" unique_id=41322172]
 position = Vector2(294, 158)
 shape = SubResource("RectangleShape2D_banca")
 
-[node name="BancaDer4" type="CollisionShape2D" parent="Colisiones"]
+[node name="BancaDer4" type="CollisionShape2D" parent="Colisiones" unique_id=545530991]
 position = Vector2(294, 186)
 shape = SubResource("RectangleShape2D_banca")
 
-[node name="Pilar1" type="CollisionShape2D" parent="Colisiones"]
+[node name="Pilar1" type="CollisionShape2D" parent="Colisiones" unique_id=1886732654]
 position = Vector2(76, 112)
 shape = SubResource("RectangleShape2D_pilar")
 
-[node name="Pilar2" type="CollisionShape2D" parent="Colisiones"]
+[node name="Pilar2" type="CollisionShape2D" parent="Colisiones" unique_id=2042330743]
 position = Vector2(76, 174)
 shape = SubResource("RectangleShape2D_pilar")
 
-[node name="Pilar3" type="CollisionShape2D" parent="Colisiones"]
+[node name="Pilar3" type="CollisionShape2D" parent="Colisiones" unique_id=353711068]
 position = Vector2(364, 112)
 shape = SubResource("RectangleShape2D_pilar")
 
-[node name="Pilar4" type="CollisionShape2D" parent="Colisiones"]
+[node name="Pilar4" type="CollisionShape2D" parent="Colisiones" unique_id=739403758]
 position = Vector2(364, 174)
 shape = SubResource("RectangleShape2D_pilar")
 
-[node name="ZonaAltar" type="Area2D" parent="."]
+[node name="ZonaAltar" type="Area2D" parent="." unique_id=1256622739]
 position = Vector2(220, 82)
 
-[node name="Colision" type="CollisionShape2D" parent="ZonaAltar"]
+[node name="Colision" type="CollisionShape2D" parent="ZonaAltar" unique_id=1953386916]
 shape = SubResource("RectangleShape2D_area")
 
-[node name="Aviso" type="Label" parent="ZonaAltar"]
+[node name="Aviso" type="Label" parent="ZonaAltar" unique_id=998991663]
 visible = false
 z_index = 20
 material = SubResource("CanvasItemMaterial_unshaded")
@@ -219,13 +218,13 @@ theme_override_font_sizes/font_size = 10
 text = "[E] Examinar altar"
 horizontal_alignment = 1
 
-[node name="PuertaSalida" type="Area2D" parent="."]
+[node name="PuertaSalida" type="Area2D" parent="." unique_id=114729104]
 position = Vector2(220, 218)
 
-[node name="Colision" type="CollisionShape2D" parent="PuertaSalida"]
+[node name="Colision" type="CollisionShape2D" parent="PuertaSalida" unique_id=1085260135]
 shape = SubResource("RectangleShape2D_area")
 
-[node name="Aviso" type="Label" parent="PuertaSalida"]
+[node name="Aviso" type="Label" parent="PuertaSalida" unique_id=1575671805]
 visible = false
 z_index = 20
 material = SubResource("CanvasItemMaterial_unshaded")
@@ -241,14 +240,14 @@ theme_override_font_sizes/font_size = 10
 text = "[E] Salir de la iglesia"
 horizontal_alignment = 1
 
-[node name="Aurelio" parent="." instance=ExtResource("3_aurelio")]
+[node name="Aurelio" parent="." unique_id=1674151436 instance=ExtResource("3_aurelio")]
 position = Vector2(220, 206)
 scale = Vector2(0.3, 0.3)
 
-[node name="Interfaz" type="CanvasLayer" parent="."]
+[node name="Interfaz" type="CanvasLayer" parent="." unique_id=1815371003]
 layer = 20
 
-[node name="Pensamiento" type="PanelContainer" parent="Interfaz"]
+[node name="Pensamiento" type="PanelContainer" parent="Interfaz" unique_id=206892951]
 visible = false
 anchors_preset = 7
 anchor_left = 0.5
@@ -263,7 +262,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="Texto" type="Label" parent="Interfaz/Pensamiento"]
+[node name="Texto" type="Label" parent="Interfaz/Pensamiento" unique_id=1663969443]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.88, 0.76, 1)
 theme_override_font_sizes/font_size = 7
