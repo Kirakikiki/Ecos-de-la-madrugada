@@ -33,6 +33,7 @@ func _ready() -> void:
 			jugador.global_position = Vector2(875.0, 170.0)
 	call_deferred("_ajustar_colision_pies_jugador")
 	_iniciar_trafico_cruce_ambiente()
+	_mostrar_nota_pista_guardada() # si acaba de ganar un reto, muestra la nota del diario
 
 
 func _process(delta: float) -> void:
@@ -239,3 +240,70 @@ class _AutoPixelVisual extends Node2D:
 		draw_rect(Rect2(hw - 5.5, frente_y, 4.0, 2.0), Color("fff2a6"))
 		draw_rect(Rect2(-hw + 2.0, atras_y, 3.5, 2.0), Color("e03228"))
 		draw_rect(Rect2(hw - 5.5, atras_y, 3.5, 2.0), Color("e03228"))
+
+func _mostrar_nota_pista_guardada() -> void:
+	print("CALLE NOTA | pista_recien_guardada=", Estado.pista_recien_guardada)
+	# Si no hay ninguna pista recién ganada, no hace nada 
+	if Estado.pista_recien_guardada == "":
+		return
+	
+	# Copia el ID de la pista y limpia la variable para que la nota salga solo una vez
+	var id_pista = Estado.pista_recien_guardada
+	Estado.pista_recien_guardada = ""
+	
+	# Busca el titulo legible de la pista dentro del catalogo 
+	var titulo: String = Catalogo.PISTAS.get(id_pista, {}).get("titulo", "Nueva Pista")
+	
+	# Crea una capa de interfaz encima de la escena 
+	var capa = CanvasLayer.new()
+	capa.layer = 20 # capa alta para quedar sobre luces, autos y personas
+	add_child(capa)
+	
+	# contenedor con margen superior para seprar la nota del borde de la pantalla
+	var margen = MarginContainer.new()
+	margen.set_anchors_preset(Control.PRESET_TOP_WIDE) 
+	margen.add_theme_constant_override("margin_top", 6)
+	margen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	capa.add_child(margen)
+	
+	# Centra horizontalmente la tarjeta de la nota
+	var centro = CenterContainer.new()
+	centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margen.add_child(centro)
+	
+	# Panel de fondo de la nota
+	var panel = PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.modulate.a = 0.0
+	
+	# Estilo visual del recuadro
+	var estilo = StyleBoxFlat.new()
+	estilo.bg_color = Color(0.11, 0.09, 0.08, 0.94)
+	estilo.border_color = Color(0.76, 0.65, 0.44, 0.9)
+	estilo.set_border_width_all(1)
+	estilo.set_corner_radius_all(3)
+	estilo.content_margin_left = 8
+	estilo.content_margin_right = 8
+	estilo.content_margin_top = 4
+	estilo.content_margin_bottom = 4
+	panel.add_theme_stylebox_override("panel", estilo)
+	centro.add_child(panel)
+	
+	#Texto que vera el jugador dentro de la nota
+	var texto = Label.new()
+	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	texto.custom_minimum_size.x = minf(210.0, get_viewport().get_visible_rect().size.x * 0.75)
+	texto.text = "Nota del diario \nLA Pista \"%s\" fue guardada en el diario." % titulo
+	texto.add_theme_color_override("font_color", Color(0.95, 0.9, 0.78))
+	texto.add_theme_font_size_override("font_size", 8)
+	texto.add_theme_constant_override("line_spacing", 2)
+	panel.add_child(texto)
+	
+	# Animacion automatica
+	var tween = create_tween()
+	tween.tween_interval(0.5)
+	tween.tween_property(panel, "modulate:a", 1.0, 0.35)
+	tween.tween_interval(3.2)
+	tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+	tween.tween_callback(capa.queue_free)
