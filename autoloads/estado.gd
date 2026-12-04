@@ -15,6 +15,13 @@ const ESCENA_RETO = "res://reto.tscn"
 const PA_MAXIMO = 3
 const CONFIANZA_INICIAL = 2
 
+const MUSICAS_CONTINUAS: Array[String] = ["calma"]
+const RUTAS_MUSICA: Dictionary = {
+	"calma": "res://audio/calma.mp3",
+	"tension": "res://audio/tension.mp3",
+	"amenaza": "res://audio/amenaza.mp3",
+}
+
 const ORDEN = {
 	1: ["ernesto", "rosa", "gaspar", "marta", "nino"],
 	2: ["nino", "gaspar"],
@@ -143,10 +150,26 @@ var reto_actual: String = ""
 var retos_superados: Array[String] = []
 var posicionPista: Vector2 = Vector2.ZERO
 
-# Reproductores de efectos de sonido
+# Reproductores de efectos de sonido y música persistente
 var reproductores_efectos: Dictionary = {}
+var _reproductor_musica: AudioStreamPlayer = null
+var musica_actual: String = ""
 var acusado_elegido: String = ""
 var final_actual: String = ""
+var saltar_intro_menu: bool = false
+
+
+func _ready() -> void:
+	_asegurar_reproductor_musica()
+
+
+func _asegurar_reproductor_musica() -> void:
+	if _reproductor_musica != null and is_instance_valid(_reproductor_musica):
+		return
+	_reproductor_musica = AudioStreamPlayer.new()
+	_reproductor_musica.name = "MusicaJuego"
+	_reproductor_musica.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_reproductor_musica)
 
 
 # ---------------------------------------------------------
@@ -181,6 +204,7 @@ func reiniciar_partida() -> void:
 	acusado_elegido = ""
 
 	reiniciar_pa()
+	detener_musica()
 	detener_todos_los_efectos()
 
 
@@ -240,6 +264,13 @@ func ir_a_exploracion(
 
 func terminar_investigacion() -> void:
 	interactuo_en_calle = false
+
+	var alt := final_alternativo()
+	if (noche == 4 and alt == "final_apagon") or (noche >= 5 and alt != ""):
+		reiniciar_pa()
+		ir_a_final()
+		return
+
 	regresando_de_calle = true
 
 	reiniciar_pa()
@@ -379,6 +410,7 @@ func final_alternativo() -> String:
 
 
 func ir_a_final() -> void:
+	detener_musica()
 	detener_todos_los_efectos()
 
 	var alt := final_alternativo()
@@ -419,7 +451,48 @@ func avisar_autoridades() -> void:
 
 
 func cambiar_musica(nombre) -> void:
-	musica_cambio.emit(nombre)
+	_asegurar_reproductor_musica()
+
+	var nombre_str: String = str(nombre)
+	if not RUTAS_MUSICA.has(nombre_str):
+		push_warning("No existe una música para: " + nombre_str)
+		return
+
+	if (
+		nombre_str in MUSICAS_CONTINUAS
+		and musica_actual == nombre_str
+		and _reproductor_musica.playing
+	):
+		return
+
+	var ruta: String = str(RUTAS_MUSICA[nombre_str])
+	if not ResourceLoader.exists(ruta):
+		push_warning("No se encontró el archivo de música: " + ruta)
+		return
+
+	var recurso: Resource = load(ruta)
+	var audio: AudioStream = recurso as AudioStream
+	if audio == null:
+		push_warning("No se pudo cargar la música: " + ruta)
+		return
+
+	var mp3: AudioStreamMP3 = audio as AudioStreamMP3
+	if mp3 != null:
+		mp3.loop = true
+	var ogg: AudioStreamOggVorbis = audio as AudioStreamOggVorbis
+	if ogg != null:
+		ogg.loop = true
+
+	musica_actual = nombre_str
+	_reproductor_musica.stream = audio
+	_reproductor_musica.play()
+	musica_cambio.emit(nombre_str)
+
+
+func detener_musica() -> void:
+	if _reproductor_musica != null and is_instance_valid(_reproductor_musica) and _reproductor_musica.playing:
+		_reproductor_musica.stop()
+	musica_actual = ""
 
 
 func estatica(intensidad: float) -> void:

@@ -63,6 +63,10 @@ func _ready() -> void:
 		_aviso.add_theme_font_override("font", f)
 
 
+func esta_ocupado() -> bool:
+	return _ocupado
+
+
 func _input(event: InputEvent) -> void:
 	if _ocupado and (
 		event.is_action_pressed("interactuar")
