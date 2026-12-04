@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Juego del equipo (3D)"
-run/main_scene="uid://dltjcct5cc4im"
+run/main_scene="res://pantalla_inicio.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -24,6 +24,8 @@ AvisoPalabra="*uid://dhyn3yqytkp0a"
 Catalogo="*uid://w8op8p0mjbvc"
 Transicion="*uid://byh4ixkn4y5mn"
 HudPa="*uid://06d317oed4g"
+Guardado="*res://autoloads/guardado.gd"
+MenuPausa="*res://menu_pausa.tscn"
 
 [dialogue_manager]
 

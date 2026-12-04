@@ -212,7 +212,7 @@ tile_map_data = PackedByteArray("AAB2ABwAAwABAAEAAAAgABsAAwABAAAAAAAgABwAAwABAAE
 tile_set = ExtResource("9_2smnh")
 
 [node name="Farola2" type="PointLight2D" parent="Lampara" unique_id=1597434908]
-position = Vector2(530, 649.6598)
+position = Vector2(523.3333, 651.36053)
 scale = Vector2(1.190538, 1.0328772)
 color = Color(0.8901961, 0.60784316, 0.23137255, 1)
 energy = 1.5
@@ -257,7 +257,7 @@ position = Vector2(3, 0)
 color = Color(0.2901961, 0.32156864, 0.4392157, 1)
 
 [node name="Pista" parent="." unique_id=1276313390 instance=ExtResource("5_obptw")]
-position = Vector2(192, 159)
+position = Vector2(192, 154)
 id = "canasta_pan"
 
 [node name="Pista3" parent="." unique_id=2039576620 instance=ExtResource("5_obptw")]
@@ -303,6 +303,34 @@ id = "foto_rota"
 [node name="Pista13" parent="." unique_id=2143974010 instance=ExtResource("5_obptw")]
 position = Vector2(197, 246)
 id = "llave_sotano"
+
+[node name="Pista14" parent="." unique_id=2143974011 instance=ExtResource("5_obptw")]
+position = Vector2(605, 165)
+id = "libreta_torre"
+
+[node name="Pista15" parent="." unique_id=2143974012 instance=ExtResource("5_obptw")]
+position = Vector2(215, 255)
+id = "lista_nombres"
+
+[node name="Pista16" parent="." unique_id=2143974013 instance=ExtResource("5_obptw")]
+position = Vector2(825, 225)
+id = "libreta_gaspar"
+
+[node name="Pista17" parent="." unique_id=2143974014 instance=ExtResource("5_obptw")]
+position = Vector2(705, 248)
+id = "caja_electrica"
+
+[node name="Pista18" parent="." unique_id=2143974015 instance=ExtResource("5_obptw")]
+position = Vector2(860, 152)
+id = "llaves_farolero"
+
+[node name="Pista19" parent="." unique_id=2143974016 instance=ExtResource("5_obptw")]
+position = Vector2(345, 212)
+id = "migas_sendero"
+
+[node name="Pista20" parent="." unique_id=2143974017 instance=ExtResource("5_obptw")]
+position = Vector2(75, 265)
+id = "pan_puerta_baja"
 
 [node name="Visor" parent="." unique_id=895786614 instance=ExtResource("6_of1hf")]
 visible = false
