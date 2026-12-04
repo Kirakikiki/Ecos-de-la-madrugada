@@ -22,28 +22,35 @@ var _luz_semaforo: PointLight2D = null
 var _timers_autos: Array[float] = [0.2, 0.6, 1.0, 0.45]
 var _timer_semaforo: float = 0.0
 var _tex_luz: Texture2D = null
+var _jugador_ref: Node2D = null
+var _postes_farola: Array[Node2D] = []
 
 
 func _ready() -> void:
 	_iniciar_viento_ambiente()
+	_jugador_ref = get_tree().get_first_node_in_group("jugador") as Node2D
 	if Estado.regresando_de_iglesia:
 		Estado.regresando_de_iglesia = false
-		var jugador := get_tree().get_first_node_in_group("jugador") as Node2D
-		if jugador != null:
-			jugador.global_position = Vector2(875.0, 170.0)
+		if _jugador_ref != null:
+			_jugador_ref.global_position = Vector2(852.0, 170.0)
 	call_deferred("_ajustar_colision_pies_jugador")
+	_separar_postes_farola()
 	_iniciar_trafico_cruce_ambiente()
+	_actualizar_profundidad_postes()
 	_mostrar_nota_pista_guardada() # si acaba de ganar un reto, muestra la nota del diario
 
 
 func _process(delta: float) -> void:
 	_actualizar_trafico_ambiente(delta)
+	_actualizar_profundidad_postes()
 
 
 func _ajustar_colision_pies_jugador() -> void:
 	var jugador := get_tree().get_first_node_in_group("jugador") as Node2D
 	if jugador == null:
 		return
+	_jugador_ref = jugador
+	jugador.z_index = 2
 	var cam := jugador.get_node_or_null("Camera2D") as Camera2D
 	if cam != null:
 		cam.limit_left = 0
@@ -53,10 +60,63 @@ func _ajustar_colision_pies_jugador() -> void:
 	if col == null:
 		return
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(120.0, 85.0)
+	rect.size = Vector2(140.0, 65.0)
 	col.shape = rect
 	col.scale = Vector2(0.2, 0.2)
-	col.position = Vector2(0.0, 36.0)
+	col.position = Vector2(0.0, 56.0)
+	_actualizar_profundidad_postes()
+
+
+func _separar_postes_farola() -> void:
+	var lampara := get_node_or_null("Lampara") as TileMapLayer
+	if lampara == null or lampara.tile_set == null:
+		return
+	var celdas := lampara.get_used_cells()
+	if celdas.is_empty():
+		return
+
+	# Agrupa las columnas de cada farola individual para ordenar su profundidad (Y-Sort) respecto a los pies de Aurelio
+	var grupos: Dictionary = {}
+	for celda in celdas:
+		var clave_poste: int = int(floor(float(celda.x) / 10.0))
+		if not grupos.has(clave_poste):
+			grupos[clave_poste] = []
+		grupos[clave_poste].append(celda)
+
+	var indice := 0
+	for clave in grupos.keys():
+		var capa_poste := TileMapLayer.new()
+		capa_poste.name = "PosteFarola_%d" % indice
+		capa_poste.position = lampara.position
+		capa_poste.scale = lampara.scale
+		capa_poste.tile_set = lampara.tile_set
+		capa_poste.z_index = 4
+		for c in grupos[clave]:
+			var celda_pos: Vector2i = c
+			var src_id := lampara.get_cell_source_id(celda_pos)
+			var atlas := lampara.get_cell_atlas_coords(celda_pos)
+			var alt := lampara.get_cell_alternative_tile(celda_pos)
+			capa_poste.set_cell(celda_pos, src_id, atlas, alt)
+		add_child(capa_poste)
+		_postes_farola.append(capa_poste)
+		indice += 1
+
+	# Limpia solo los tiles del contenedor original para conservar intactas las luces PointLight2D hijas
+	lampara.clear()
+
+
+func _actualizar_profundidad_postes() -> void:
+	if _jugador_ref == null:
+		_jugador_ref = get_tree().get_first_node_in_group("jugador") as Node2D
+		if _jugador_ref == null:
+			return
+	# Posición Y real de la suela de los zapatos de Aurelio en coordenadas globales
+	var y_pies: float = _jugador_ref.global_position.y + 18.0
+	for poste in _postes_farola:
+		if is_instance_valid(poste):
+			poste.z_index = 4 if y_pies < 193.0 else 1
+	if _semaforo_ambiente != null and is_instance_valid(_semaforo_ambiente):
+		_semaforo_ambiente.z_index = 4 if y_pies < 188.0 else 1
 
 
 func _iniciar_viento_ambiente() -> void:
@@ -93,8 +153,17 @@ func _iniciar_trafico_cruce_ambiente() -> void:
 	# Semáforo dañado en la esquina redondeada del andén superior, junto al paso peatonal real
 	_semaforo_ambiente = _SemaforoAmbiente.new()
 	_semaforo_ambiente.position = Vector2(924.0, 188.0)
-	_semaforo_ambiente.z_index = 3
+	_semaforo_ambiente.z_index = 4
 	add_child(_semaforo_ambiente)
+
+	var cuerpo_sem := StaticBody2D.new()
+	cuerpo_sem.position = Vector2(924.0, 188.0)
+	var col_sem := CollisionShape2D.new()
+	var rect_sem := RectangleShape2D.new()
+	rect_sem.size = Vector2(10.0, 6.0)
+	col_sem.shape = rect_sem
+	cuerpo_sem.add_child(col_sem)
+	add_child(cuerpo_sem)
 
 	_luz_semaforo = PointLight2D.new()
 	_luz_semaforo.position = Vector2(926.0, 142.0)
