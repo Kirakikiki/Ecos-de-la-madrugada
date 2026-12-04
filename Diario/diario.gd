@@ -79,6 +79,12 @@ func cerrar():
 	hide()
 	get_tree().paused = false
 
+func reiniciar() -> void:
+	seleccionada = ""
+	indice = 0
+	hide()
+	actualizar()
+
 func enfocar():
 	for slot in grid.get_children():
 		if slot.has_method("estaVacio") and not slot.estaVacio():

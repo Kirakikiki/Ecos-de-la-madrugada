@@ -30,6 +30,7 @@ var murmullos = load("res://dialogos/murmullos.dialogue")
 func _ready() -> void:
 	var viene_de_calle: bool = Estado.regresando_de_calle
 	Estado.regresando_de_calle = false
+	Guardado.tomar_instantanea()
 
 	$Interfaz/NubePensamiento.hide()
 	$LocutorVentana.hide()
@@ -39,7 +40,6 @@ func _ready() -> void:
 
 	$Timbre.stream = load("res://audio/sonido_llamada.mp3")
 
-	Estado.musica_cambio.connect(_on_musica)
 	Estado.estatica_cambio.connect(_on_estatica)
 	Estado.llamada_cortada.connect(_on_llamada_cortada)
 
@@ -389,7 +389,8 @@ func terminar_noche() -> void:
 	Estado.detener_efecto("estatica")
 
 	$Timbre.stop()
-	$Musica.stop()
+	if Estado.musica_actual not in Estado.MUSICAS_CONTINUAS:
+		Estado.detener_musica()
 
 	# Efecto de apagado de la radio.
 	Estado.reproducir_efecto("apagado", -8.0)
@@ -397,15 +398,10 @@ func terminar_noche() -> void:
 	# Muestra el pensamiento del locutor.
 	await mostrar_pensamiento_noche()
 
-	# Si terminó la última noche, pasa a la acusación.
+	# Si terminó la última noche, resuelve el final correspondiente.
 	if Estado.noche >= 6:
 		await get_tree().create_timer(0.9).timeout
-
-		Transicion.cambiar_escena(
-			"res://pantalla_acusacion.tscn",
-			"",
-			1.5
-		)
+		Estado.ir_a_final()
 
 	else:
 		# El locutor pasa caminando detrás de la ventana.
@@ -429,27 +425,3 @@ func _on_estatica(intensidad: float) -> void:
 func _on_llamada_cortada() -> void:
 	$Timbre.stop()
 	Estado.detener_efecto("estatica")
-
-
-func _on_musica(nombre: String) -> void:
-	var ruta := ""
-
-	match nombre:
-		"calma":
-			ruta = "res://audio/calma.mp3"
-
-		"tension":
-			ruta = "res://audio/tension.mp3"
-
-		_:
-			push_warning("No existe una música para: " + nombre)
-			return
-
-	var audio = load(ruta)
-
-	if audio == null:
-		push_error("No se pudo cargar el audio: " + ruta)
-		return
-
-	$Musica.stream = audio
-	$Musica.play()
