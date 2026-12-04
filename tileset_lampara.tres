@@ -24,9 +24,9 @@ texture_region_size = Vector2i(18, 19)
 2:7/0 = 0
 2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8.992937, -9.532512, 8.992937, -9.532512, 8.992937, 9.712372, -8.633219, 9.892231)
 1:8/0 = 0
-1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -5, 8, -5, 8, 8, -6, 8)
 2:8/0 = 0
-2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 6, -5, 6, 8, -8, 8)
 
 [resource]
 physics_layer_0/collision_layer = 1
