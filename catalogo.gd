@@ -72,7 +72,7 @@ const PISTAS = {
 		"hilo": "caso",
 		"titulo": "Tabla con una estrella",
 		"imagen": "res://imagenes/pistas/tabla_estrella.png",
-		"texto": "Tallada a mano, torcida a propósito. Por detrás, con letra de adulto: 'no abrir'. La madera está más fresca de lo que debería",
+		"texto": "Tallada a mano, torcida a propósito. Por detráso, 'no abrir'. La madera está más fresca de lo que debería",
 		"requisitos":["rendija"]
 	},
 	# Noche 5
