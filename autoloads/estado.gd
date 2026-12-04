@@ -136,6 +136,7 @@ var interactuo_en_calle: bool = false
 var regresando_de_calle: bool = false
 var regresando_de_iglesia: bool = false
 var regresando_de_interior_iglesia: bool = false
+var regresando_de_parque: bool = false
 var cruce_superado: bool = false
 
 # VARIABLES PARA EL RETO
@@ -178,6 +179,7 @@ func reiniciar_partida() -> void:
 	hallazgos.clear()
 	regresando_de_iglesia = false
 	regresando_de_interior_iglesia = false
+	regresando_de_parque = false
 	cruce_superado = false
 	acusado_elegido = ""
 	
