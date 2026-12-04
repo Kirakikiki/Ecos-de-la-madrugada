@@ -130,6 +130,8 @@ func _cerrar() -> void:
 		t.tween_property(_musica, "volume_db", -60.0, 1.5)
 		await t.finished
 	if escena_cierre != "":
+		if escena_cierre.ends_with("pantalla_inicio.tscn"):
+			Estado.saltar_intro_menu = true
 		Transicion.cambiar_escena(escena_cierre)
 	else:
 		Estado.reiniciar_partida()
