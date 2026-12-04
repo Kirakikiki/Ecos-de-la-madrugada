@@ -2,9 +2,11 @@ extends CharacterBody2D
 
 
 @export var velocidad = 50.0
-@export var velocidad_correr = 90.0
+@export var velocidad_correr = 130.0
 
 @onready var animationPlayer = $AnimationPlayer
+@onready var sprite = $Sprite2D
+
 
 
 # Nombre de las animaciones
@@ -14,6 +16,8 @@ const CAMINAR={
 	"derecha" : "rigth",
 	"izquierda" : "left"
 }
+
+const ANIM_CORRER = "run"
 
 var mirando = "abajo"
 
@@ -39,5 +43,16 @@ func _physics_process(_delta: float) -> void:
 		mirando = "derecha" if dir.x > 0 else "izquierda"
 	else:
 		mirando= "abajo" if dir.y > 0 else "arriba"
-	animationPlayer.speed_scale = 1.6 if corriendo else 1.0
-	animationPlayer.play(CAMINAR[mirando])
+	
+	var es_horizontal = mirando == "derecha" or mirando == "izquierda"
+	
+	if corriendo and es_horizontal:
+		# Animacion de correr
+		sprite.flip_h = (mirando == "izquierda")
+		animationPlayer.speed_scale = 1.0
+		animationPlayer.play(ANIM_CORRER)
+	else:
+		# Caminar o correr vertical con la animacion acelerada
+		sprite.flip_h = false
+		animationPlayer.speed_scale = 1.6 if corriendo else 1.0
+		animationPlayer.play(CAMINAR[mirando])
