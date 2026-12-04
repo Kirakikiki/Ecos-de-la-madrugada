@@ -9,7 +9,7 @@ const PISTAS = {
 		"texto": "Junto a la puerta, con un paño limpio. Las migas son de hoy.",
 		"requisitos": ["panes", "panes_desaparecidos"],
 		"costo" : 2,
-		"reto": {"duracion": 10, "vidas": 3, "intervalo": 1.2, "velocidad": 70}
+		"reto": {"duracion": 10, "vidas": 3, "intervalo": 1.3, "velocidad": 150}
 	},
 	"soga_campana": {
 		"titulo": "Soga de la campana",
@@ -33,7 +33,7 @@ const PISTAS = {
 		"texto": "Una marca de metal en la pistura, a la altura de una mano. Debajo, una lampara de aceite con la inscripcion 'G'. Aun huele a humo",
 		"requisitos": ["farola"],
 		"costo" : 2,
-		"reto": {"duracion": 12, "vidas": 3, "intervalo": 1.0, "velocidad": 80}
+		"reto": {"duracion": 12, "vidas": 3, "intervalo": 1.0, "velocidad": 210}
 	},
 	# Noche 3
 	"zapato_barro": {
@@ -43,7 +43,7 @@ const PISTAS = {
 		"texto": "Solo uno, con los cordones desatados. El barro rojizo es el mismo del camino viejo.",
 		"requisitos": ["barro"],
 		"costo" : 2,
-		"reto": {"duracion": 11, "vidas": 3, "intervalo": 0.9, "velocidad": 85}
+		"reto": {"duracion": 11, "vidas": 3, "intervalo": 0.75, "velocidad": 270}
 	},
 	"foto_apagon": {
 		"hilo": "apagon",
@@ -83,7 +83,7 @@ const PISTAS = {
 		"texto": "Sin sello ni destinatario. 'No me preguntes por qué, solo no salgas esta noche'. La tinta está corrida",
 		"requisitos":["errores"],
 		"costo" : 2,
-		"reto": {"duracion": 15, "vidas": 3, "intervalo": 0.8, "velocidad": 90}
+		"reto": {"duracion": 15, "vidas": 3, "intervalo": 0.55, "velocidad": 340}
 	},
 	"foto_rota":{
 		"hilo": "caso",
@@ -99,7 +99,7 @@ const PISTAS = {
 		"texto": "Llegó en el buzón de la emisora. La nota dice: 'Atrás, por la puerta baja'. No está firmada.",
 		"requisitos":["casa"],
 		"costo" : 2,
-		"reto": {"duracion": 20, "vidas": 3, "intervalo": 0.7, "velocidad": 100}
+		"reto": {"duracion": 18, "vidas": 3, "intervalo": 0.55, "velocidad": 340}
 	},
 		"libreta_gaspar": {
 		"hilo": "farolas",
