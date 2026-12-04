@@ -104,7 +104,7 @@ const PISTAS = {
 		"libreta_gaspar": {
 		"hilo": "farolas",
 		"titulo": "Libreta de Gaspar",
-		"imagen": "",
+		"imagen": "res://imagenes/pistas/libreta_gaspar.png",
 		"texto": "Cada farola apagada, con su número y la hora. Unidas en orden, forman una línea recta hacia el camino viejo.",
 		"requisitos": ["farola_7", "marca_poste"],
 		"costo": 1,
@@ -112,7 +112,7 @@ const PISTAS = {
 	"caja_electrica": {
 		"hilo": "farolas",
 		"titulo": "Caja de las farolas",
-		"imagen": "",
+		"imagen": "res://imagenes/pistas/caja_electrica.png",
 		"texto": "Una palanca sin polvo. Alguien apaga las farolas a mano, de una en una.",
 		"requisitos": ["farola", "marca_poste"],
 		"costo": 1,
@@ -120,7 +120,7 @@ const PISTAS = {
 	"llaves_farolero": {
 		"hilo": "farolas",
 		"titulo": "Llaves del farolero",
-		"imagen": "",
+		"imagen": "res://imagenes/pistas/llaves_farolero.png",
 		"texto": "Abren cada caja del pueblo. Falta una: la del camino viejo.",
 		"requisitos": ["torre", "hombre_alto_farola"],
 		"costo": 2,
@@ -128,7 +128,7 @@ const PISTAS = {
 	"libreta_torre": {
 		"hilo": "apagon",
 		"titulo": "Libreta de la torre",
-		"imagen": "",
+		"imagen": "res://imagenes/pistas/libreta_torre.png",
 		"texto": "Falta la página del 3:12. Quien la arrancó no quería que nadie recordara.",
 		"requisitos": ["gente", "reloj_3_12"],
 		"costo": 1,
@@ -136,7 +136,7 @@ const PISTAS = {
 	"lista_nombres": {
 		"hilo": "apagon",
 		"titulo": "Lista de nombres",
-		"imagen": "",
+		"imagen": "res://imagenes/pistas/lista_nombres.png",
 		"texto": "Treinta y un nombres. Uno tachado cada año. El último, hace una semana.",
 		"requisitos": ["gente", "fotografia"],
 		"costo": 2,
@@ -144,7 +144,7 @@ const PISTAS = {
 	"migas_sendero": {
 		"hilo": "migas",
 		"titulo": "Migas en el camino",
-		"imagen": "",
+		"imagen": "res://imagenes/pistas/migas_sendero.png",
 		"texto": "Salen de la plaza y siguen por el camino viejo. Alguien las deja a propósito.",
 		"requisitos": ["panes_desaparecidos", "barro", "camino_viejo"],
 		"costo": 1,
@@ -152,7 +152,7 @@ const PISTAS = {
 	"pan_puerta_baja": {
 		"hilo": "migas",
 		"titulo": "Pan tibio",
-		"imagen": "",
+		"imagen": "res://imagenes/pistas/pan_puerta_baja.png",
 		"texto": "Envuelto en un paño, frente a la puerta baja de la casa vieja. Aún está tibio.",
 		"requisitos": ["bolsa_grande", "casa_vieja"],
 		"costo": 2,
