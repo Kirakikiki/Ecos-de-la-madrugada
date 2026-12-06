@@ -273,7 +273,7 @@ position = Vector2(863, 202)
 id = "poste_farola_7"
 
 [node name="Pista6" parent="." unique_id=69544928 instance=ExtResource("5_obptw")]
-position = Vector2(510, 251)
+position = Vector2(536, 199)
 id = "dibujo_nino"
 
 [node name="Pista7" parent="." unique_id=998415443 instance=ExtResource("5_obptw")]

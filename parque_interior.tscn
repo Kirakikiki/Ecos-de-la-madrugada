@@ -7,6 +7,21 @@
 [ext_resource type="Texture2D" path="res://assets/investigacion/lamparas/streetlight-ornate-off.png" id="4b_lamp_off"]
 [ext_resource type="Script" uid="uid://l0i8mf3ikwuh" path="res://farola.gd" id="5_farola"]
 [ext_resource type="Script" path="res://banca_iglesia.gd" id="6_banca"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/parque_suelo.png" id="7_suelo"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/fuente.png" id="8_fuente"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/glorieta_base.png" id="9_glorieta_base"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/glorieta_techo.png" id="10_glorieta_techo"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/cobertizo.png" id="11_cobertizo"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/columpios.png" id="12_columpios"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/tobogan_torre.png" id="13_tobogan_torre"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/tobogan_chico.png" id="14_tobogan_chico"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/parterre.png" id="15_parterre"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/papelera.png" id="16_papelera"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/banca_diag_nw.png" id="17_banca_nw"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/banca_diag_ne.png" id="18_banca_ne"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/arbol_seco_1.png" id="19_arbol1"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/arbol_seco_2.png" id="20_arbol2"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/parque/matorral.png" id="21_matorral"]
 
 [sub_resource type="Gradient" id="Gradient_luz"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -20,31 +35,46 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_muro_v"]
-size = Vector2(28, 420)
+size = Vector2(26, 440)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_muro_h"]
-size = Vector2(640, 24)
+size = Vector2(720, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_muro_sur_tramo"]
-size = Vector2(276, 20)
+size = Vector2(326, 20)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fuente"]
-radius = 33.0
+radius = 38.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_arbol"]
-radius = 13.0
+radius = 12.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_columpios"]
-size = Vector2(68, 22)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tablon"]
-size = Vector2(32, 14)
+[sub_resource type="CircleShape2D" id="CircleShape2D_papelera"]
+radius = 8.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cobertizo"]
-size = Vector2(54, 34)
+size = Vector2(62, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_columpios"]
+size = Vector2(72, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tobogan_torre"]
+size = Vector2(76, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tobogan_chico"]
+size = Vector2(58, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_parterre"]
-size = Vector2(40, 24)
+size = Vector2(60, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glorieta_baranda_v"]
+size = Vector2(10, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glorieta_baranda_h"]
+size = Vector2(72, 10)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_banca_diag"]
+radius = 13.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_banca_col"]
 size = Vector2(34, 10)
@@ -53,10 +83,10 @@ size = Vector2(34, 10)
 size = Vector2(46, 30)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
-size = Vector2(54, 38)
+size = Vector2(56, 38)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_area_fuente"]
-radius = 48.0
+radius = 54.0
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
 light_mode = 1
@@ -66,7 +96,7 @@ content_margin_left = 8.0
 content_margin_top = 5.0
 content_margin_right = 8.0
 content_margin_bottom = 5.0
-bg_color = Color(0.05, 0.06, 0.1, 0.9)
+bg_color = Color(0.05, 0.06, 0.1, 0.92)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -76,273 +106,473 @@ border_color = Color(0.55, 0.45, 0.25, 0.9)
 [node name="ParqueInterior" type="Node2D"]
 script = ExtResource("1_main")
 
-[node name="Escenario" type="Node2D" parent="."]
-script = ExtResource("2_escenario")
+[node name="SueloParque" type="Sprite2D" parent="."]
+texture = ExtResource("7_suelo")
+centered = false
 
-[node name="Farolas" type="Node2D" parent="."]
+[node name="GlorietaBase" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(97, 150)
+texture = ExtResource("9_glorieta_base")
+
+[node name="ParterreSup" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(198, 204)
+texture = ExtResource("15_parterre")
+
+[node name="ParterreInf" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(198, 290)
+texture = ExtResource("15_parterre")
+
+[node name="Mundo" type="Node2D" parent="."]
 z_index = 2
+y_sort_enabled = true
 
-[node name="FarolaEntradaIzq" type="Sprite2D" parent="Farolas"]
-position = Vector2(268, 352)
+[node name="FuenteCentral" type="Sprite2D" parent="Mundo"]
+position = Vector2(360, 254)
+texture = ExtResource("8_fuente")
+offset = Vector2(0, -8)
+
+[node name="Cobertizo" type="Sprite2D" parent="Mundo"]
+position = Vector2(244, 146)
+texture = ExtResource("11_cobertizo")
+offset = Vector2(0, -31)
+
+[node name="Columpios" type="Sprite2D" parent="Mundo"]
+position = Vector2(546, 166)
+texture = ExtResource("12_columpios")
+offset = Vector2(0, -27)
+
+[node name="ToboganTorre" type="Sprite2D" parent="Mundo"]
+position = Vector2(644, 190)
+texture = ExtResource("13_tobogan_torre")
+offset = Vector2(0, -37)
+
+[node name="ToboganChico" type="Sprite2D" parent="Mundo"]
+position = Vector2(620, 366)
+texture = ExtResource("14_tobogan_chico")
+offset = Vector2(0, -22)
+
+[node name="BancaDiagNW" type="Sprite2D" parent="Mundo"]
+position = Vector2(272, 180)
+texture = ExtResource("17_banca_nw")
+offset = Vector2(0, -8)
+
+[node name="BancaDiagNE" type="Sprite2D" parent="Mundo"]
+position = Vector2(448, 180)
+texture = ExtResource("18_banca_ne")
+offset = Vector2(0, -8)
+
+[node name="BancaDiagSW" type="Sprite2D" parent="Mundo"]
+position = Vector2(272, 322)
+texture = ExtResource("18_banca_ne")
+offset = Vector2(0, -8)
+
+[node name="BancaDiagSE" type="Sprite2D" parent="Mundo"]
+position = Vector2(448, 322)
+texture = ExtResource("17_banca_nw")
+offset = Vector2(0, -8)
+
+[node name="BancaParqueIzq" type="Node2D" parent="Mundo"]
+position = Vector2(118, 286)
+script = ExtResource("6_banca")
+offset_camara_sentado = Vector2(95, -45)
+zoom_sentado = 0.82
+
+[node name="Cuerpo" type="StaticBody2D" parent="Mundo/BancaParqueIzq"]
+
+[node name="Colision" type="CollisionShape2D" parent="Mundo/BancaParqueIzq/Cuerpo"]
+shape = SubResource("RectangleShape2D_banca_col")
+
+[node name="AreaInteraccion" type="Area2D" parent="Mundo/BancaParqueIzq"]
+
+[node name="Colision" type="CollisionShape2D" parent="Mundo/BancaParqueIzq/AreaInteraccion"]
+shape = SubResource("RectangleShape2D_banca_area")
+
+[node name="Aviso" type="Label" parent="Mundo/BancaParqueIzq"]
+visible = false
+z_index = 20
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_left = -56.0
+offset_top = -34.0
+offset_right = 168.0
+offset_bottom = -12.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Sentarse"
+horizontal_alignment = 1
+
+[node name="BancaParqueDer" type="Node2D" parent="Mundo"]
+position = Vector2(548, 286)
+script = ExtResource("6_banca")
+offset_camara_sentado = Vector2(-95, -45)
+zoom_sentado = 0.82
+
+[node name="Cuerpo" type="StaticBody2D" parent="Mundo/BancaParqueDer"]
+
+[node name="Colision" type="CollisionShape2D" parent="Mundo/BancaParqueDer/Cuerpo"]
+shape = SubResource("RectangleShape2D_banca_col")
+
+[node name="AreaInteraccion" type="Area2D" parent="Mundo/BancaParqueDer"]
+
+[node name="Colision" type="CollisionShape2D" parent="Mundo/BancaParqueDer/AreaInteraccion"]
+shape = SubResource("RectangleShape2D_banca_area")
+
+[node name="Aviso" type="Label" parent="Mundo/BancaParqueDer"]
+visible = false
+z_index = 20
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_left = -56.0
+offset_top = -34.0
+offset_right = 168.0
+offset_bottom = -12.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Sentarse"
+horizontal_alignment = 1
+
+[node name="Papelera1" type="Sprite2D" parent="Mundo"]
+position = Vector2(314, 156)
+texture = ExtResource("16_papelera")
+offset = Vector2(0, -10)
+
+[node name="Papelera2" type="Sprite2D" parent="Mundo"]
+position = Vector2(246, 284)
+texture = ExtResource("16_papelera")
+offset = Vector2(0, -10)
+
+[node name="Papelera3" type="Sprite2D" parent="Mundo"]
+position = Vector2(474, 284)
+texture = ExtResource("16_papelera")
+offset = Vector2(0, -10)
+
+[node name="Papelera4" type="Sprite2D" parent="Mundo"]
+position = Vector2(290, 368)
+texture = ExtResource("16_papelera")
+offset = Vector2(0, -10)
+
+[node name="FarolaGlorieta" type="Sprite2D" parent="Mundo"]
+position = Vector2(58, 222)
 scale = Vector2(0.48, 0.48)
 texture = ExtResource("4_lamp_on")
+offset = Vector2(0, -76)
 
-[node name="Luz" type="PointLight2D" parent="Farolas/FarolaEntradaIzq"]
-position = Vector2(0, -40)
-color = Color(0.92, 0.66, 0.28, 1)
-energy = 1.25
+[node name="Luz" type="PointLight2D" parent="Mundo/FarolaGlorieta"]
+position = Vector2(0, -118)
+color = Color(0.95, 0.68, 0.3, 1)
+energy = 1.35
 texture = SubResource("GradientTexture2D_luz")
-texture_scale = 1.85
+texture_scale = 2.0
 script = ExtResource("5_farola")
 
-[node name="FarolaEntradaDer" type="Sprite2D" parent="Farolas"]
-position = Vector2(372, 352)
+[node name="FarolaNorte" type="Sprite2D" parent="Mundo"]
+position = Vector2(404, 152)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("4_lamp_on")
+offset = Vector2(0, -76)
+
+[node name="Luz" type="PointLight2D" parent="Mundo/FarolaNorte"]
+position = Vector2(0, -118)
+color = Color(0.95, 0.68, 0.3, 1)
+energy = 1.35
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 2.0
+script = ExtResource("5_farola")
+
+[node name="FarolaJuegos" type="Sprite2D" parent="Mundo"]
+position = Vector2(492, 222)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("4_lamp_on")
+offset = Vector2(0, -76)
+
+[node name="Luz" type="PointLight2D" parent="Mundo/FarolaJuegos"]
+position = Vector2(0, -118)
+color = Color(0.95, 0.68, 0.3, 1)
+energy = 1.4
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 2.1
+script = ExtResource("5_farola")
+
+[node name="FarolaSurDer" type="Sprite2D" parent="Mundo"]
+position = Vector2(404, 396)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("4_lamp_on")
+offset = Vector2(0, -76)
+
+[node name="Luz" type="PointLight2D" parent="Mundo/FarolaSurDer"]
+position = Vector2(0, -118)
+color = Color(0.95, 0.68, 0.3, 1)
+energy = 1.35
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 2.0
+script = ExtResource("5_farola")
+
+[node name="FarolaSurIzqApagada" type="Sprite2D" parent="Mundo"]
+position = Vector2(316, 396)
 scale = Vector2(0.48, 0.48)
 texture = ExtResource("4b_lamp_off")
+offset = Vector2(0, -76)
 
-[node name="FarolaPlazaIzq" type="Sprite2D" parent="Farolas"]
-position = Vector2(236, 178)
-scale = Vector2(0.48, 0.48)
-texture = ExtResource("4_lamp_on")
+[node name="ArbolSeco1" type="Sprite2D" parent="Mundo"]
+position = Vector2(34, 158)
+texture = ExtResource("19_arbol1")
+offset = Vector2(0, -40)
 
-[node name="Luz" type="PointLight2D" parent="Farolas/FarolaPlazaIzq"]
-position = Vector2(0, -40)
-color = Color(0.92, 0.66, 0.28, 1)
-energy = 1.3
-texture = SubResource("GradientTexture2D_luz")
-texture_scale = 1.95
-script = ExtResource("5_farola")
+[node name="ArbolSeco2" type="Sprite2D" parent="Mundo"]
+position = Vector2(36, 326)
+texture = ExtResource("20_arbol2")
+offset = Vector2(0, -40)
 
-[node name="FarolaPlazaDer" type="Sprite2D" parent="Farolas"]
-position = Vector2(404, 178)
-scale = Vector2(0.48, 0.48)
-texture = ExtResource("4_lamp_on")
+[node name="ArbolSeco3" type="Sprite2D" parent="Mundo"]
+position = Vector2(166, 404)
+texture = ExtResource("19_arbol1")
+offset = Vector2(0, -40)
 
-[node name="Luz" type="PointLight2D" parent="Farolas/FarolaPlazaDer"]
-position = Vector2(0, -40)
-color = Color(0.92, 0.66, 0.28, 1)
-energy = 1.3
-texture = SubResource("GradientTexture2D_luz")
-texture_scale = 1.95
-script = ExtResource("5_farola")
+[node name="ArbolSeco4" type="Sprite2D" parent="Mundo"]
+position = Vector2(534, 408)
+texture = ExtResource("20_arbol2")
+offset = Vector2(0, -40)
 
-[node name="FarolaNorte" type="Sprite2D" parent="Farolas"]
-position = Vector2(268, 108)
-scale = Vector2(0.48, 0.48)
-texture = ExtResource("4_lamp_on")
+[node name="ArbolSeco5" type="Sprite2D" parent="Mundo"]
+position = Vector2(686, 128)
+texture = ExtResource("20_arbol2")
+offset = Vector2(0, -40)
 
-[node name="Luz" type="PointLight2D" parent="Farolas/FarolaNorte"]
-position = Vector2(0, -40)
-color = Color(0.92, 0.66, 0.28, 1)
-energy = 1.05
-texture = SubResource("GradientTexture2D_luz")
-texture_scale = 1.65
-script = ExtResource("5_farola")
+[node name="ArbolSeco6" type="Sprite2D" parent="Mundo"]
+position = Vector2(690, 344)
+texture = ExtResource("19_arbol1")
+offset = Vector2(0, -40)
 
-[node name="LuzGlorieta" type="PointLight2D" parent="Farolas"]
-position = Vector2(128, 210)
-color = Color(0.95, 0.74, 0.38, 1)
-energy = 1.05
-texture = SubResource("GradientTexture2D_luz")
-texture_scale = 1.35
-script = ExtResource("5_farola")
+[node name="ArbolSeco7" type="Sprite2D" parent="Mundo"]
+position = Vector2(452, 102)
+texture = ExtResource("19_arbol1")
+offset = Vector2(0, -40)
 
-[node name="LuzFuenteLuna" type="PointLight2D" parent="Farolas"]
-position = Vector2(320, 215)
-color = Color(0.48, 0.66, 0.96, 1)
-energy = 0.75
-texture = SubResource("GradientTexture2D_luz")
-texture_scale = 1.15
+[node name="Matorral1" type="Sprite2D" parent="Mundo"]
+position = Vector2(34, 212)
+texture = ExtResource("21_matorral")
+offset = Vector2(0, -12)
 
-[node name="Luciernagas" type="CPUParticles2D" parent="."]
+[node name="Matorral2" type="Sprite2D" parent="Mundo"]
+position = Vector2(92, 378)
+texture = ExtResource("21_matorral")
+offset = Vector2(0, -12)
+
+[node name="Matorral3" type="Sprite2D" parent="Mundo"]
+position = Vector2(182, 134)
+texture = ExtResource("21_matorral")
+offset = Vector2(0, -12)
+
+[node name="Matorral4" type="Sprite2D" parent="Mundo"]
+position = Vector2(304, 112)
+texture = ExtResource("21_matorral")
+offset = Vector2(0, -12)
+
+[node name="Matorral5" type="Sprite2D" parent="Mundo"]
+position = Vector2(476, 132)
+texture = ExtResource("21_matorral")
+offset = Vector2(0, -12)
+
+[node name="Matorral6" type="Sprite2D" parent="Mundo"]
+position = Vector2(684, 204)
+texture = ExtResource("21_matorral")
+offset = Vector2(0, -12)
+
+[node name="Matorral7" type="Sprite2D" parent="Mundo"]
+position = Vector2(496, 368)
+texture = ExtResource("21_matorral")
+offset = Vector2(0, -12)
+
+[node name="Matorral8" type="Sprite2D" parent="Mundo"]
+position = Vector2(674, 398)
+texture = ExtResource("21_matorral")
+offset = Vector2(0, -12)
+
+[node name="Aurelio" parent="Mundo" instance=ExtResource("3_aurelio")]
+position = Vector2(360, 384)
+scale = Vector2(0.3, 0.3)
+
+[node name="GlorietaTechoCapa" type="Node2D" parent="."]
 z_index = 4
-position = Vector2(320, 210)
-amount = 34
-lifetime = 5.5
-preprocess = 3.0
+
+[node name="GlorietaTecho" type="Sprite2D" parent="GlorietaTechoCapa"]
+position = Vector2(97, 124)
+texture = ExtResource("10_glorieta_techo")
+
+[node name="LuzFarolGlorieta" type="PointLight2D" parent="GlorietaTechoCapa"]
+position = Vector2(97, 136)
+color = Color(0.98, 0.72, 0.34, 1)
+energy = 1.25
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 1.45
+script = ExtResource("5_farola")
+
+[node name="LuzFuenteLuna" type="PointLight2D" parent="."]
+position = Vector2(360, 248)
+color = Color(0.42, 0.58, 0.78, 1)
+energy = 0.65
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 1.45
+
+[node name="EscenarioNieblaFija" type="Node2D" parent="."]
+z_index = 3
+script = ExtResource("2_escenario")
+
+[node name="Niebla" type="CPUParticles2D" parent="."]
+z_index = 5
+position = Vector2(360, 230)
+amount = 75
+lifetime = 6.5
+preprocess = 3.5
 emission_shape = 3
-emission_rect_extents = Vector2(280, 165)
-direction = Vector2(0.3, -1)
-spread = 60.0
+emission_rect_extents = Vector2(340, 185)
+direction = Vector2(1, -0.05)
+spread = 45.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 2.0
-initial_velocity_max = 7.0
-scale_amount_min = 1.2
-scale_amount_max = 2.4
-color = Color(0.76, 0.9, 0.62, 0.24)
+initial_velocity_max = 6.5
+scale_amount_min = 3.0
+scale_amount_max = 6.5
+color = Color(0.6, 0.68, 0.76, 0.16)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-color = Color(0.22, 0.25, 0.36, 1)
+color = Color(0.35, 0.38, 0.47, 1)
 
 [node name="Colisiones" type="StaticBody2D" parent="."]
 
 [node name="MuroIzq" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(12, 210)
+position = Vector2(10, 220)
 shape = SubResource("RectangleShape2D_muro_v")
 
 [node name="MuroDer" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(628, 210)
+position = Vector2(710, 220)
 shape = SubResource("RectangleShape2D_muro_v")
 
 [node name="MuroNorte" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(320, 38)
+position = Vector2(360, 72)
 shape = SubResource("RectangleShape2D_muro_h")
 
 [node name="MuroSurIzq" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(150, 408)
+position = Vector2(163, 430)
 shape = SubResource("RectangleShape2D_muro_sur_tramo")
 
 [node name="MuroSurDer" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(490, 408)
+position = Vector2(557, 430)
 shape = SubResource("RectangleShape2D_muro_sur_tramo")
 
 [node name="SalidaTope" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(320, 424)
+position = Vector2(360, 446)
 shape = SubResource("RectangleShape2D_muro_h")
 
 [node name="FuenteCol" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(320, 215)
+position = Vector2(360, 250)
 shape = SubResource("CircleShape2D_fuente")
 
+[node name="GlorietaIzq" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(58, 148)
+shape = SubResource("RectangleShape2D_glorieta_baranda_v")
+
+[node name="GlorietaDer" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(136, 148)
+shape = SubResource("RectangleShape2D_glorieta_baranda_v")
+
+[node name="GlorietaNorte" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(97, 124)
+shape = SubResource("RectangleShape2D_glorieta_baranda_h")
+
 [node name="CobertizoCol" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(141, 93)
+position = Vector2(244, 134)
 shape = SubResource("RectangleShape2D_cobertizo")
 
 [node name="ColumpiosCol" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(512, 162)
+position = Vector2(546, 158)
 shape = SubResource("RectangleShape2D_columpios")
 
-[node name="TablonCol" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(458, 292)
-shape = SubResource("RectangleShape2D_tablon")
+[node name="ToboganTorreCol" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(648, 176)
+shape = SubResource("RectangleShape2D_tobogan_torre")
 
-[node name="Parterre1" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(233, 143)
+[node name="ToboganChicoCol" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(620, 358)
+shape = SubResource("RectangleShape2D_tobogan_chico")
+
+[node name="ParterreSupCol" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(198, 206)
 shape = SubResource("RectangleShape2D_parterre")
 
-[node name="Parterre2" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(407, 143)
+[node name="ParterreInfCol" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(198, 292)
 shape = SubResource("RectangleShape2D_parterre")
 
-[node name="Parterre3" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(233, 287)
-shape = SubResource("RectangleShape2D_parterre")
+[node name="BancaNWCol" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(272, 176)
+shape = SubResource("CircleShape2D_banca_diag")
 
-[node name="Parterre4" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(407, 287)
-shape = SubResource("RectangleShape2D_parterre")
+[node name="BancaNECol" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(448, 176)
+shape = SubResource("CircleShape2D_banca_diag")
 
-[node name="Arbol1" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(66, 86)
+[node name="BancaSWCol" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(272, 318)
+shape = SubResource("CircleShape2D_banca_diag")
+
+[node name="BancaSECol" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(448, 318)
+shape = SubResource("CircleShape2D_banca_diag")
+
+[node name="Papelera1Col" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(314, 152)
+shape = SubResource("CircleShape2D_papelera")
+
+[node name="Papelera2Col" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(246, 280)
+shape = SubResource("CircleShape2D_papelera")
+
+[node name="Papelera3Col" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(474, 280)
+shape = SubResource("CircleShape2D_papelera")
+
+[node name="Papelera4Col" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(290, 364)
+shape = SubResource("CircleShape2D_papelera")
+
+[node name="Arbol1Col" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(34, 154)
 shape = SubResource("CircleShape2D_arbol")
 
-[node name="Arbol2" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(218, 82)
+[node name="Arbol2Col" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(36, 322)
 shape = SubResource("CircleShape2D_arbol")
 
-[node name="Arbol3" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(448, 82)
+[node name="Arbol3Col" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(166, 400)
 shape = SubResource("CircleShape2D_arbol")
 
-[node name="Arbol4" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(564, 92)
+[node name="Arbol4Col" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(534, 404)
 shape = SubResource("CircleShape2D_arbol")
 
-[node name="Arbol5" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(66, 326)
+[node name="Arbol5Col" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(686, 124)
 shape = SubResource("CircleShape2D_arbol")
 
-[node name="Arbol6" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(182, 342)
+[node name="Arbol6Col" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(690, 340)
 shape = SubResource("CircleShape2D_arbol")
 
-[node name="Arbol7" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(562, 332)
+[node name="Arbol7Col" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(452, 98)
 shape = SubResource("CircleShape2D_arbol")
-
-[node name="Arbol8" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(68, 152)
-shape = SubResource("CircleShape2D_arbol")
-
-[node name="Arbol9" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(566, 250)
-shape = SubResource("CircleShape2D_arbol")
-
-[node name="Arbol10" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(216, 368)
-shape = SubResource("CircleShape2D_arbol")
-
-[node name="Arbol11" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(428, 368)
-shape = SubResource("CircleShape2D_arbol")
-
-[node name="Bancas" type="Node2D" parent="."]
-z_index = 2
-
-[node name="BancaParque1" type="Node2D" parent="Bancas"]
-position = Vector2(272, 278)
-script = ExtResource("6_banca")
-offset_camara_sentado = Vector2(0, -75)
-
-[node name="Cuerpo" type="StaticBody2D" parent="Bancas/BancaParque1"]
-
-[node name="Colision" type="CollisionShape2D" parent="Bancas/BancaParque1/Cuerpo"]
-shape = SubResource("RectangleShape2D_banca_col")
-
-[node name="AreaInteraccion" type="Area2D" parent="Bancas/BancaParque1"]
-
-[node name="Colision" type="CollisionShape2D" parent="Bancas/BancaParque1/AreaInteraccion"]
-shape = SubResource("RectangleShape2D_banca_area")
-
-[node name="Aviso" type="Label" parent="Bancas/BancaParque1"]
-visible = false
-z_index = 20
-material = SubResource("CanvasItemMaterial_unshaded")
-offset_left = -56.0
-offset_top = -34.0
-offset_right = 168.0
-offset_bottom = -12.0
-scale = Vector2(0.5, 0.5)
-theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
-theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 10
-text = "[E] Sentarse"
-horizontal_alignment = 1
-
-[node name="BancaParque2" type="Node2D" parent="Bancas"]
-position = Vector2(368, 278)
-script = ExtResource("6_banca")
-offset_camara_sentado = Vector2(0, -75)
-
-[node name="Cuerpo" type="StaticBody2D" parent="Bancas/BancaParque2"]
-
-[node name="Colision" type="CollisionShape2D" parent="Bancas/BancaParque2/Cuerpo"]
-shape = SubResource("RectangleShape2D_banca_col")
-
-[node name="AreaInteraccion" type="Area2D" parent="Bancas/BancaParque2"]
-
-[node name="Colision" type="CollisionShape2D" parent="Bancas/BancaParque2/AreaInteraccion"]
-shape = SubResource("RectangleShape2D_banca_area")
-
-[node name="Aviso" type="Label" parent="Bancas/BancaParque2"]
-visible = false
-z_index = 20
-material = SubResource("CanvasItemMaterial_unshaded")
-offset_left = -56.0
-offset_top = -34.0
-offset_right = 168.0
-offset_bottom = -12.0
-scale = Vector2(0.5, 0.5)
-theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
-theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 10
-text = "[E] Sentarse"
-horizontal_alignment = 1
 
 [node name="ZonaFuente" type="Area2D" parent="."]
-position = Vector2(320, 215)
+position = Vector2(360, 250)
 
 [node name="Colision" type="CollisionShape2D" parent="ZonaFuente"]
 shape = SubResource("CircleShape2D_area_fuente")
@@ -352,9 +582,9 @@ visible = false
 z_index = 20
 material = SubResource("CanvasItemMaterial_unshaded")
 offset_left = -64.0
-offset_top = -52.0
+offset_top = -54.0
 offset_right = 192.0
-offset_bottom = -30.0
+offset_bottom = -32.0
 scale = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
@@ -364,7 +594,7 @@ text = "[E] Examinar fuente"
 horizontal_alignment = 1
 
 [node name="ZonaGlorieta" type="Area2D" parent="."]
-position = Vector2(128, 215)
+position = Vector2(97, 152)
 
 [node name="Colision" type="CollisionShape2D" parent="ZonaGlorieta"]
 shape = SubResource("RectangleShape2D_area")
@@ -374,9 +604,9 @@ visible = false
 z_index = 20
 material = SubResource("CanvasItemMaterial_unshaded")
 offset_left = -64.0
-offset_top = -46.0
+offset_top = -48.0
 offset_right = 192.0
-offset_bottom = -24.0
+offset_bottom = -26.0
 scale = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
@@ -386,7 +616,7 @@ text = "[E] Examinar glorieta"
 horizontal_alignment = 1
 
 [node name="ZonaCobertizo" type="Area2D" parent="."]
-position = Vector2(141, 122)
+position = Vector2(244, 156)
 
 [node name="Colision" type="CollisionShape2D" parent="ZonaCobertizo"]
 shape = SubResource("RectangleShape2D_area")
@@ -408,7 +638,7 @@ text = "[E] Examinar cobertizo"
 horizontal_alignment = 1
 
 [node name="ZonaColumpios" type="Area2D" parent="."]
-position = Vector2(512, 190)
+position = Vector2(546, 174)
 
 [node name="Colision" type="CollisionShape2D" parent="ZonaColumpios"]
 shape = SubResource("RectangleShape2D_area")
@@ -429,30 +659,52 @@ theme_override_font_sizes/font_size = 10
 text = "[E] Examinar columpios"
 horizontal_alignment = 1
 
-[node name="ZonaTablon" type="Area2D" parent="."]
-position = Vector2(458, 308)
+[node name="ZonaTobogan" type="Area2D" parent="."]
+position = Vector2(636, 198)
 
-[node name="Colision" type="CollisionShape2D" parent="ZonaTablon"]
+[node name="Colision" type="CollisionShape2D" parent="ZonaTobogan"]
 shape = SubResource("RectangleShape2D_area")
 
-[node name="Aviso" type="Label" parent="ZonaTablon"]
+[node name="Aviso" type="Label" parent="ZonaTobogan"]
 visible = false
 z_index = 20
 material = SubResource("CanvasItemMaterial_unshaded")
-offset_left = -64.0
+offset_left = -72.0
 offset_top = -44.0
-offset_right = 192.0
+offset_right = 208.0
 offset_bottom = -22.0
 scale = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
-text = "[E] Leer tablón"
+text = "[E] Examinar torre de juegos"
+horizontal_alignment = 1
+
+[node name="ZonaPapelera" type="Area2D" parent="."]
+position = Vector2(290, 366)
+
+[node name="Colision" type="CollisionShape2D" parent="ZonaPapelera"]
+shape = SubResource("RectangleShape2D_area")
+
+[node name="Aviso" type="Label" parent="ZonaPapelera"]
+visible = false
+z_index = 20
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_left = -64.0
+offset_top = -40.0
+offset_right = 192.0
+offset_bottom = -18.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Revisar cesto oxidado"
 horizontal_alignment = 1
 
 [node name="ZonaFarolaApagada" type="Area2D" parent="."]
-position = Vector2(372, 356)
+position = Vector2(316, 396)
 
 [node name="Colision" type="CollisionShape2D" parent="ZonaFarolaApagada"]
 shape = SubResource("RectangleShape2D_area")
@@ -474,7 +726,7 @@ text = "[E] Examinar farola apagada"
 horizontal_alignment = 1
 
 [node name="ZonaRejaNorte" type="Area2D" parent="."]
-position = Vector2(320, 68)
+position = Vector2(360, 92)
 
 [node name="Colision" type="CollisionShape2D" parent="ZonaRejaNorte"]
 shape = SubResource("RectangleShape2D_area")
@@ -496,7 +748,7 @@ text = "[E] Examinar portón norte"
 horizontal_alignment = 1
 
 [node name="PuertaSalida" type="Area2D" parent="."]
-position = Vector2(320, 396)
+position = Vector2(360, 424)
 
 [node name="Colision" type="CollisionShape2D" parent="PuertaSalida"]
 shape = SubResource("RectangleShape2D_area")
@@ -516,11 +768,6 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
 text = "[E] Salir del parque"
 horizontal_alignment = 1
-
-[node name="Aurelio" parent="." instance=ExtResource("3_aurelio")]
-z_index = 3
-position = Vector2(320, 356)
-scale = Vector2(0.3, 0.3)
 
 [node name="Interfaz" type="CanvasLayer" parent="."]
 layer = 20

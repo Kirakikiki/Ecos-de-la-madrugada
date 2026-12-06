@@ -35,6 +35,8 @@ func _ready() -> void:
 		linterna.enabled = true
 		linterna.energy = 0.8
 
+	call_deferred("_ajustar_colision_pies_jugador")
+
 	aviso_altar.hide()
 	aviso_salida.hide()
 	panel_pensamiento.hide()
@@ -66,6 +68,17 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_tiempo_escena += delta
+
+
+func _ajustar_colision_pies_jugador() -> void:
+	var col := jugador.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if col == null:
+		return
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(140.0, 65.0)
+	col.shape = rect
+	col.scale = Vector2(0.2, 0.2)
+	col.position = Vector2(0.0, 56.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -39,8 +39,8 @@ func _draw() -> void:
 	_dibujar_reja_atrio(0.0, 98.0, 128.0)
 	_dibujar_reja_atrio(422.0, 596.0, 128.0)
 
-	# --- ZONA DEL PARQUE (x = 596..856, entrada en x = 726) ---
-	_dibujar_fondo_parque(596.0, 856.0, 726.0)
+	# --- ZONA DEL PARQUE (x = 596..856): la entrada es un sprite (entrada_parque.png) ---
+	draw_rect(Rect2(596, 70, 260, 62), Color("07090d"))
 
 	# --- TRAMO SOLITARIO Y TÉTRICO HACIA LA CASA ABANDONADA (x = 856..1360) ---
 	# Suelo terroso oscuro y maleza detrás de la acera para dar sensación de lejanía
