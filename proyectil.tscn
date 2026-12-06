@@ -1,21 +1,35 @@
 [gd_scene format=3 uid="uid://2ccsh0hflypr"]
 
 [ext_resource type="Script" uid="uid://bvknvldwy2buk" path="res://proyectil.gd" id="1_bg2bl"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_lanon"]
-size = Vector2(8, 8)
+[ext_resource type="Texture2D" uid="uid://lpb8s5epesbp" path="res://imagenes/reto/pngtree-purple-circle-png-image_13591001.png" id="2_etydj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gs08a"]
 radius = 4.0
+
+[sub_resource type="Gradient" id="Gradient_bg2bl"]
+offsets = PackedFloat32Array(0.25625002, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kfvy6"]
+gradient = SubResource("Gradient_bg2bl")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.3)
+metadata/_snap_enabled = true
 
 [node name="Proyectil" type="Area2D" unique_id=988754897]
 script = ExtResource("1_bg2bl")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=628171424]
-texture = SubResource("PlaceholderTexture2D_lanon")
+scale = Vector2(-0.03, -0.03)
+texture = ExtResource("2_etydj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1122057424]
 shape = SubResource("CircleShape2D_gs08a")
+
+[node name="PointLight2D" type="PointLight2D" parent="CollisionShape2D" unique_id=561072766]
+color = Color(0.9254902, 0.5254902, 0.9254902, 0.827451)
+texture = SubResource("GradientTexture2D_kfvy6")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1180029777]
 
