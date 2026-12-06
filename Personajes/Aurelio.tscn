@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://blc3jif6n37t4" path="res://Personajes/Sprits/Aurelio/idle.png" id="1_wtcfe"]
 [ext_resource type="Texture2D" uid="uid://b3rwgmiphkq8" path="res://Personajes/Sprits/Aurelio/run.png" id="2_0e48y"]
 [ext_resource type="Texture2D" uid="uid://3mq65ihpqc7a" path="res://Personajes/Sprits/Aurelio/jonping.png" id="2_epypp"]
-[ext_resource type="Texture2D" uid="uid://w128v2ovj448" path="res://Personajes/Sprits/Aurelio/left.png" id="3_0hol4"]
+[ext_resource type="Texture2D" uid="uid://cp307pe76dfw1" path="res://Personajes/Sprits/Aurelio/left.png" id="3_0hol4"]
 [ext_resource type="Texture2D" uid="uid://bkc36ayu3qi4n" path="res://Personajes/Sprits/Aurelio/abajo.png" id="3_kcjtx"]
 [ext_resource type="Texture2D" uid="uid://d0b57hrou5qia" path="res://Personajes/Sprits/Aurelio/arriba.png" id="4_httr3"]
 [ext_resource type="Texture2D" uid="uid://bj0rxhc1yysx0" path="res://Personajes/Sprits/Aurelio/right.png" id="4_q6r6c"]
@@ -648,15 +648,15 @@ tracks/3/path = NodePath("Sprite2D:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
 }
 
 [sub_resource type="Animation" id="Animation_d21ai"]
 resource_name = "rigth"
-length = 0.76
+length = 0.8099999999999999
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -665,7 +665,7 @@ tracks/0/path = NodePath("Sprite2D:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(0.16395949),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [ExtResource("4_q6r6c")]
@@ -677,7 +677,7 @@ tracks/1/path = NodePath("Sprite2D:hframes")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(0.16395949),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [3]
@@ -689,10 +689,10 @@ tracks/2/path = NodePath("Sprite2D:vframes")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(0.16395949),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [4]
+"values": [3]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -701,10 +701,10 @@ tracks/3/path = NodePath("Sprite2D:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.124999985, 0.24999999, 0.375, 0.5, 0.625, 0.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [2, 3, 4, 5, 6, 7, 8]
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
 }
 
 [sub_resource type="Animation" id="Animation_0hol4"]
