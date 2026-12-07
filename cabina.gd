@@ -11,7 +11,11 @@ const PENSAMIENTOS_NOCHE := {
 
 const VELOCIDAD_VENTANA := 54.0
 const VELOCIDAD_ENTRADA_VENTANA := 68.0
-const PASO_FRAME_VENTANA := 0.095
+const PASO_FRAME_DERECHA = 0.09
+const PASO_FRAME_IZQUIERDA = 0.128
+const HFRAMES = 3
+const VFRAMES = 3
+const TOTAL_FRAMES = 9
 
 const TEX_LOCUTOR_DERECHA = preload("res://Personajes/Sprits/Aurelio/right.png")
 const TEX_LOCUTOR_IZQUIERDA = preload("res://Personajes/Sprits/Aurelio/left.png")
@@ -85,37 +89,45 @@ func _secuencia_regreso_cabina() -> void:
 # MOVIMIENTO DEL LOCUTOR EN LA VENTANA
 # ---------------------------------------------------------
 
+func _preparar_locutor(textura: Texture2D, pos: Vector2) -> Sprite2D:
+	var locutor: Sprite2D = $LocutorVentana
+	locutor.texture = textura
+	locutor.hframes = HFRAMES
+	locutor.vframes = VFRAMES
+	locutor.frame = 0
+	locutor.position = pos
+	_tiempo_paso_ventana = 0.0
+	locutor.show()
+	caminando_ventana = true
+	Estado.reproducir_efecto("pasos", -11.0)
+	return locutor
+
 func _process(delta: float) -> void:
 	if not caminando_ventana:
 		return
 
 	var locutor: Sprite2D = $LocutorVentana
+	var derecha = _direccion_ventana > 0
 
-	var velocidad: float = (
-		VELOCIDAD_VENTANA
-		if _direccion_ventana > 0
-		else VELOCIDAD_ENTRADA_VENTANA
-	)
+	var velocidad: float = VELOCIDAD_VENTANA if derecha else VELOCIDAD_ENTRADA_VENTANA
+	var paso: float = PASO_FRAME_DERECHA if  derecha else PASO_FRAME_IZQUIERDA
+	
 
 	locutor.position.x += float(_direccion_ventana) * velocidad * delta
 
 	_tiempo_paso_ventana += delta
 
-	if _tiempo_paso_ventana >= PASO_FRAME_VENTANA:
-		_tiempo_paso_ventana -= PASO_FRAME_VENTANA
-
-		if _direccion_ventana > 0:
-			locutor.frame = 1 + (locutor.frame % 10)
-		else:
-			locutor.frame = (locutor.frame + 1) % 10
+	if _tiempo_paso_ventana >= paso:
+		_tiempo_paso_ventana -= paso
+		locutor.frame = (locutor.frame + 1) % TOTAL_FRAMES
 
 	if (
-		(_direccion_ventana > 0 and locutor.position.x >= 268.0)
-		or
-		(_direccion_ventana < 0 and locutor.position.x <= 77.5)
+		(derecha and locutor.position.x >= 268.0)
+		or (not derecha and locutor.position.x <= 77.5)
 	):
 		caminando_ventana = false
 		locutor.hide()
+		Estado.detener_efecto("pasos")
 		caminata_ventana_terminada.emit()
 
 
@@ -344,37 +356,15 @@ func mostrar_pensamiento_noche() -> void:
 # ---------------------------------------------------------
 
 func iniciar_caminata_ventana() -> void:
-	var locutor: Sprite2D = $LocutorVentana
 
 	_direccion_ventana = 1
-
-	locutor.texture = TEX_LOCUTOR_DERECHA
-	locutor.position = Vector2(77.5, 53.6)
-	locutor.frame = 1
-
-	_tiempo_paso_ventana = 0.0
-
-	locutor.show()
-	caminando_ventana = true
-
-	Estado.reproducir_efecto("pasos", -11.0)
+	_preparar_locutor(TEX_LOCUTOR_DERECHA, Vector2(77.5, 53.6))
 
 
 func iniciar_entrada_ventana() -> void:
-	var locutor: Sprite2D = $LocutorVentana
 
 	_direccion_ventana = -1
-
-	locutor.texture = TEX_LOCUTOR_IZQUIERDA
-	locutor.position = Vector2(262.0, 53.6)
-	locutor.frame = 0
-
-	_tiempo_paso_ventana = 0.0
-
-	locutor.show()
-	caminando_ventana = true
-
-	Estado.reproducir_efecto("pasos", -11.0)
+	_preparar_locutor(TEX_LOCUTOR_IZQUIERDA, Vector2(262.0, 53.6))
 
 
 # ---------------------------------------------------------
@@ -406,9 +396,10 @@ func terminar_noche() -> void:
 	else:
 		# El locutor pasa caminando detrás de la ventana.
 		iniciar_caminata_ventana()
+		await caminata_ventana_terminada
 
 		# Espera para permitir que se vea la caminata.
-		await get_tree().create_timer(1.3).timeout
+		await get_tree().create_timer(0.3).timeout
 
 		# Pasa a la calle para comenzar la investigación.
 		Estado.ir_a_exploracion(1.6)

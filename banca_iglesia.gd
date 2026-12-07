@@ -1,4 +1,8 @@
+@tool
 extends Node2D
+
+@export var offset_camara_sentado: Vector2 = Vector2(0.0, -205.0)
+@export var zoom_sentado: float = 1.0
 
 var _jugador: CharacterBody2D = null
 var _cerca: bool = false
@@ -13,6 +17,8 @@ var _tween_cam: Tween = null
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	aviso.hide()
 	area.body_entered.connect(_on_entra)
 	area.body_exited.connect(_on_sale)
@@ -52,6 +58,8 @@ func _on_sale(body: Node2D) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if Engine.is_editor_hint():
+		return
 	if not _cerca and not _sentado:
 		return
 	if _jugador == null:
@@ -87,7 +95,9 @@ func _sentarse() -> void:
 		if _tween_cam != null and _tween_cam.is_running():
 			_tween_cam.kill()
 		_tween_cam = create_tween()
-		_tween_cam.tween_property(cam, "offset", Vector2(0.0, -145.0), 0.75).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		_tween_cam.set_parallel(true)
+		_tween_cam.tween_property(cam, "offset", offset_camara_sentado, 0.75).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		_tween_cam.tween_property(cam, "zoom", Vector2(zoom_sentado, zoom_sentado), 0.75).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 	aviso.text = "[E] Levantarse"
 	aviso.show()
@@ -106,7 +116,7 @@ func _levantarse() -> void:
 	colision_fisica.set_deferred("disabled", false)
 	var col_jug := _jugador.get_node_or_null("CollisionShape2D") as CollisionShape2D
 	if col_jug != null:
-		col_jug.position = Vector2(0.0, 36.0)
+		col_jug.position = Vector2(0.0, 56.0)
 	_jugador.set_physics_process(true)
 
 	var cam := _jugador.get_node_or_null("Camera2D") as Camera2D

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://b32vfivb7bnje"]
+
+[ext_resource type="Texture2D" uid="uid://c4l4yepqxnmhf" path="res://assets/Panaderia.png" id="1_mpkab"]
+[ext_resource type="Script" uid="uid://bkdex6ykywsnf" path="res://puerta_panaderia.gd" id="2_vdid6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_as8tl"]
+size = Vector2(155, 289.99997)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vdid6"]
+light_mode = 1
+
+[node name="Panaderia" type="StaticBody2D" unique_id=620103345]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=718443201]
+texture = ExtResource("1_mpkab")
+
+[node name="Muros" type="StaticBody2D" parent="." unique_id=1089653359]
+position = Vector2(0, -9)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Muros" unique_id=375733117]
+polygon = PackedVector2Array(-442, 195, -85, 192, -39, 186, 84, 186, 133, 196, 349, 88, 349, 100, 133, 208, 84, 198, -39, 198, -85, 204, -442, 207)
+
+[node name="Puerta" type="Area2D" parent="." unique_id=1848181636]
+position = Vector2(0, 41)
+script = ExtResource("2_vdid6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta" unique_id=68947258]
+position = Vector2(9, 102)
+scale = Vector2(0.6, 0.6)
+shape = SubResource("RectangleShape2D_as8tl")
+
+[node name="Aviso" type="Label" parent="Puerta" unique_id=555449653]
+visible = false
+z_index = 20
+material = SubResource("CanvasItemMaterial_vdid6")
+offset_left = -125.0
+offset_top = -29.0
+offset_right = 399.0
+offset_bottom = 34.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 45
+text = "[E] Entrar a la panaderia"
+horizontal_alignment = 1
+vertical_alignment = 1

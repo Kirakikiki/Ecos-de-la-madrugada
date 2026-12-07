@@ -76,7 +76,7 @@ func _construir_ui() -> void:
 	_video = VideoStreamPlayer.new()
 	_video.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_video.expand = true
-	_video.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_video.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_video.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_video.stream = load("res://video/intro_menu.ogv")
 	_video.finished.connect(_mostrar_menu)
@@ -90,7 +90,7 @@ func _construir_ui() -> void:
 
 	_fondo_fijo = TextureRect.new()
 	_fondo_fijo.texture = preload("res://imagenes/menu/fondo_fijo.png")
-	_fondo_fijo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_fondo_fijo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_fondo_fijo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_fondo_fijo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_fondo_fijo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
