@@ -22,6 +22,8 @@
 [ext_resource type="Texture2D" path="res://assets/investigacion/parque/arbol_seco_1.png" id="19_arbol1"]
 [ext_resource type="Texture2D" path="res://assets/investigacion/parque/arbol_seco_2.png" id="20_arbol2"]
 [ext_resource type="Texture2D" path="res://assets/investigacion/parque/matorral.png" id="21_matorral"]
+[ext_resource type="PackedScene" path="res://Personajes/Andres.tscn" id="22_andres"]
+[ext_resource type="PackedScene" path="res://Personajes/NpcMateo.tscn" id="23_mateo"]
 
 [sub_resource type="Gradient" id="Gradient_luz"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -398,6 +400,20 @@ offset = Vector2(0, -12)
 [node name="Aurelio" parent="Mundo" instance=ExtResource("3_aurelio")]
 position = Vector2(360, 384)
 scale = Vector2(0.3, 0.3)
+
+[node name="Andres" parent="Mundo" instance=ExtResource("22_andres")]
+position = Vector2(126, 224)
+direccion_inicial = "abajo"
+patrulla_offset = Vector2(0, -34)
+velocidad_patrulla = 17.0
+usar_z_dinamico = false
+
+[node name="Mateo" parent="Mundo" instance=ExtResource("23_mateo")]
+position = Vector2(468, 238)
+direccion_inicial = "izquierda"
+patrulla_offset = Vector2(52, 0)
+velocidad_patrulla = 16.0
+usar_z_dinamico = false
 
 [node name="GlorietaTechoCapa" type="Node2D" parent="."]
 z_index = 4

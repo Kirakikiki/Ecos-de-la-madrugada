@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://nslsp3og81gy" path="res://iglesia_interior_escenario.gd" id="2_escenario"]
 [ext_resource type="PackedScene" uid="uid://cfoqk0webhs3l" path="res://Personajes/Aurelio.tscn" id="3_aurelio"]
 [ext_resource type="Script" uid="uid://l0i8mf3ikwuh" path="res://farola.gd" id="4_flicker"]
+[ext_resource type="PackedScene" path="res://Personajes/Marta.tscn" id="5_marta"]
+[ext_resource type="PackedScene" path="res://Personajes/NpcInes.tscn" id="6_ines"]
 
 [sub_resource type="Gradient" id="Gradient_luz"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -243,6 +245,17 @@ horizontal_alignment = 1
 [node name="Aurelio" parent="." unique_id=1674151436 instance=ExtResource("3_aurelio")]
 position = Vector2(220, 206)
 scale = Vector2(0.3, 0.3)
+
+[node name="Marta" parent="." instance=ExtResource("5_marta")]
+position = Vector2(184, 114)
+direccion_inicial = "arriba"
+
+[node name="DonaInes" parent="." instance=ExtResource("6_ines")]
+position = Vector2(340, 92)
+direccion_inicial = "abajo"
+patrulla_offset = Vector2(0, 56)
+velocidad_patrulla = 14.0
+energia_farol = 0.65
 
 [node name="Interfaz" type="CanvasLayer" parent="." unique_id=1815371003]
 layer = 20
