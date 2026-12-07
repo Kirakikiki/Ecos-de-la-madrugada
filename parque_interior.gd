@@ -1,22 +1,24 @@
 extends Node2D
 
-@onready var jugador: CharacterBody2D = $Aurelio
+@onready var jugador: CharacterBody2D = $Mundo/Aurelio
 @onready var puerta_salida: Area2D = $PuertaSalida
 @onready var aviso_salida: Label = $PuertaSalida/Aviso
 @onready var zona_fuente: Area2D = $ZonaFuente
 @onready var aviso_fuente: Label = $ZonaFuente/Aviso
 @onready var zona_glorieta: Area2D = $ZonaGlorieta
 @onready var aviso_glorieta: Label = $ZonaGlorieta/Aviso
-@onready var zona_columpios: Area2D = $ZonaColumpios
-@onready var aviso_columpios: Label = $ZonaColumpios/Aviso
-@onready var zona_tablon: Area2D = $ZonaTablon
-@onready var aviso_tablon: Label = $ZonaTablon/Aviso
-@onready var zona_reja_norte: Area2D = $ZonaRejaNorte
-@onready var aviso_reja_norte: Label = $ZonaRejaNorte/Aviso
 @onready var zona_cobertizo: Area2D = $ZonaCobertizo
 @onready var aviso_cobertizo: Label = $ZonaCobertizo/Aviso
+@onready var zona_columpios: Area2D = $ZonaColumpios
+@onready var aviso_columpios: Label = $ZonaColumpios/Aviso
+@onready var zona_tobogan: Area2D = $ZonaTobogan
+@onready var aviso_tobogan: Label = $ZonaTobogan/Aviso
+@onready var zona_papelera: Area2D = $ZonaPapelera
+@onready var aviso_papelera: Label = $ZonaPapelera/Aviso
 @onready var zona_farola_apagada: Area2D = $ZonaFarolaApagada
 @onready var aviso_farola_apagada: Label = $ZonaFarolaApagada/Aviso
+@onready var zona_reja_norte: Area2D = $ZonaRejaNorte
+@onready var aviso_reja_norte: Label = $ZonaRejaNorte/Aviso
 @onready var panel_pensamiento: PanelContainer = $Interfaz/Pensamiento
 @onready var texto_pensamiento: Label = $Interfaz/Pensamiento/Texto
 
@@ -28,41 +30,46 @@ var _tween_pensamiento: Tween = null
 var _indices_notas: Dictionary = {
 	"fuente": 0,
 	"glorieta": 0,
-	"columpios": 0,
-	"tablon": 0,
-	"reja_norte": 0,
 	"cobertizo": 0,
+	"columpios": 0,
+	"tobogan": 0,
+	"papelera": 0,
 	"farola_apagada": 0,
+	"reja_norte": 0,
 }
 
 const NOTAS_PARQUE := {
 	"fuente": [
-		"El agua de la fuente lleva tiempo estancada. En el fondo brillan monedas oxidadas y un botón pequeño de abrigo.",
-		"En el borde de piedra alguien grabó con una punta metálica: 'Nadie miró el parque cuando dieron las 3:12'.",
+		"El agua negra de la fuente está cubierta de musgo y tablas podridas. En el fondo brilla un botón pequeño de abrigo.",
+		"En el borde agrietado alguien grabó con hierro: 'Nadie miró el parque cuando dieron las 3:12'.",
 	],
 	"glorieta": [
-		"En la vieja glorieta quedan una silla plegada y migas secas envueltas en papel de la panadería de Ernesto.",
-		"Desde este kiosco se distingue a lo lejos la silueta enorme del campanario recortada contra la niebla.",
-	],
-	"columpios": [
-		"Uno de los columpios aún oscila apenas perceptiblemente, como si alguien lo hubiera soltado hace unos minutos.",
-		"En la tierra húmeda bajo el asiento hay huellas pequeñas mezcladas con barro rojizo y unas pisadas mucho más grandes.",
-	],
-	"tablon": [
-		"Avisos viejos cubiertos de rocío: horarios borrados, cortes de luz y un cartel reciente arrancado por la mitad.",
-		"Una nota amarillenta advierte: 'Parque cerrado de madrugada por apagones recurrentes en los senderos'.",
-	],
-	"reja_norte": [
-		"El portón trasero está asegurado con una cadena oxidada. Detrás se pierde un sendero oscuro cubierto de barro.",
-		"Entre los barrotes de hierro quedó enganchada una hebra de tela oscura mecida por el viento frío.",
+		"Las tablas del kiosco crujen bajo los pies. Bajo el farol tibio quedan migas secas envueltas en papel de panadería.",
+		"A través de los huecos del tejado se filtra el frío de la madrugada y el eco lejano del campanario.",
 	],
 	"cobertizo": [
-		"El cobertizo de herramientas del parque huele a aceite de lámpara y madera húmeda. El candado parece reciente.",
-		"Por el ventanuco enrejado se ven faroles viejos apilados y una caja metálica sin polvo.",
+		"La puerta rojiza del cobertizo está cerrada con candado. Por las tablas rotas huele a aceite de lámpara y humedad vieja.",
+		"Adentro se distinguen herramientas oxidadas, cuerdas y una caja metálica sin polvo.",
+	],
+	"columpios": [
+		"Uno de los columpios tiene las cadenas arrancadas. Debajo quedó un muñeco de trapo hundido en el barro oscuro.",
+		"El asiento que sigue entero aún oscila levemente, aunque apenas corre viento entre los árboles secos.",
+	],
+	"tobogan": [
+		"La casita de madera sobre el tobogán tiene tablas faltantes en el techo. En el metal oxidado hay marcas de barro reciente.",
+		"Alguien estuvo subido aquí vigilando el sendero hacia el portón trasero.",
+	],
+	"papelera": [
+		"Entre hojas muertas y papeles mojados hay un volante arrancado con la hora '3:12' escrita al reverso.",
+		"El metal del cesto está helado y abollado de un golpe seco.",
 	],
 	"farola_apagada": [
-		"Esta farola está completamente fría. En la base del poste hay una muesca hecha con una llave o palanca.",
-		"No parece una avería eléctrica: alguien cortó el paso desde el registro inferior.",
+		"Esta farola está completamente muerta. La tapa inferior del poste tiene muescas recientes de una llave pesada.",
+		"No se fundió sola: alguien dejó a oscuras este tramo de la entrada a propósito.",
+	],
+	"reja_norte": [
+		"Una cadena gruesa y oxidada bloquea las dos hojas de hierro. Más allá solo se ve niebla espesa entre árboles muertos.",
+		"En una punta del enrejado quedó enganchado un jirón de tela oscura.",
 	],
 }
 
@@ -72,17 +79,19 @@ func _ready() -> void:
 	var cam := jugador.get_node_or_null("Camera2D") as Camera2D
 	if cam != null:
 		cam.limit_left = 0
-		cam.limit_right = 640
+		cam.limit_right = 720
 		cam.limit_top = 0
-		cam.limit_bottom = 420
-		cam.offset = Vector2(0.0, -18.0)
+		cam.limit_bottom = 440
+		cam.zoom = Vector2(0.85, 0.85)
+		cam.offset = Vector2(0.0, -16.0)
 
 	var linterna := jugador.get_node_or_null("Linterna") as PointLight2D
 	if linterna != null:
 		linterna.enabled = true
-		linterna.energy = 0.85
+		linterna.energy = 0.78
 
 	call_deferred("_ajustar_colision_pies_jugador")
+	_configurar_farolas_y_profundidad_parque()
 
 	aviso_salida.hide()
 	panel_pensamiento.hide()
@@ -100,11 +109,12 @@ func _ready() -> void:
 
 	_conectar_zona(zona_fuente, aviso_fuente, "fuente")
 	_conectar_zona(zona_glorieta, aviso_glorieta, "glorieta")
-	_conectar_zona(zona_columpios, aviso_columpios, "columpios")
-	_conectar_zona(zona_tablon, aviso_tablon, "tablon")
-	_conectar_zona(zona_reja_norte, aviso_reja_norte, "reja_norte")
 	_conectar_zona(zona_cobertizo, aviso_cobertizo, "cobertizo")
+	_conectar_zona(zona_columpios, aviso_columpios, "columpios")
+	_conectar_zona(zona_tobogan, aviso_tobogan, "tobogan")
+	_conectar_zona(zona_papelera, aviso_papelera, "papelera")
 	_conectar_zona(zona_farola_apagada, aviso_farola_apagada, "farola_apagada")
+	_conectar_zona(zona_reja_norte, aviso_reja_norte, "reja_norte")
 
 	_iniciar_ambiente()
 
@@ -129,10 +139,42 @@ func _ajustar_colision_pies_jugador() -> void:
 	if col == null:
 		return
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(120.0, 85.0)
+	rect.size = Vector2(140.0, 65.0)
 	col.shape = rect
 	col.scale = Vector2(0.2, 0.2)
-	col.position = Vector2(0.0, 36.0)
+	col.position = Vector2(0.0, 56.0)
+
+
+func _configurar_farolas_y_profundidad_parque() -> void:
+	var mundo := get_node_or_null("Mundo") as Node2D
+	if mundo == null:
+		return
+	# La suela de los zapatos de Aurelio está ~18 px debajo de su origen; compensamos el punto de Y-Sort
+	# de los Sprite2D de Mundo sin alterar su posición visual en pantalla, y agregamos colisión a cada farola.
+	const COMPENSACION_PIES_Y := 16.5
+	var cuerpo_farolas := StaticBody2D.new()
+	cuerpo_farolas.name = "ColisionFarolasParque"
+	add_child(cuerpo_farolas)
+
+	for hijo in mundo.get_children():
+		if hijo is Sprite2D:
+			var sp := hijo as Sprite2D
+			var base_pos := sp.global_position
+			if sp.name.begins_with("Farola"):
+				var col := CollisionShape2D.new()
+				var rect := RectangleShape2D.new()
+				rect.size = Vector2(14.0, 7.5)
+				col.shape = rect
+				col.position = Vector2(base_pos.x, base_pos.y + 1.5)
+				cuerpo_farolas.add_child(col)
+
+			if absf(sp.scale.y) > 0.001:
+				var delta_local_y: float = COMPENSACION_PIES_Y / sp.scale.y
+				sp.position.y -= COMPENSACION_PIES_Y
+				sp.offset.y += delta_local_y
+				for sub in sp.get_children():
+					if sub is Node2D:
+						(sub as Node2D).position.y += delta_local_y
 
 
 func _process(delta: float) -> void:
@@ -162,7 +204,7 @@ func _iniciar_ambiente() -> void:
 		if st is AudioStreamMP3:
 			st.loop = true
 		viento.stream = st
-		viento.volume_db = -11.0
+		viento.volume_db = -10.5
 		viento.finished.connect(viento.play)
 		add_child(viento)
 		viento.play()
@@ -171,7 +213,7 @@ func _iniciar_ambiente() -> void:
 		var agua := AudioStreamPlayer.new()
 		agua.name = "AguaFuente"
 		agua.stream = load("res://audio/efectos_dialogos/goteo.wav")
-		agua.volume_db = -17.0
+		agua.volume_db = -16.5
 		agua.finished.connect(agua.play)
 		add_child(agua)
 		agua.play()

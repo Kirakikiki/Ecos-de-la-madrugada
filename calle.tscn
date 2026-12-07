@@ -16,6 +16,10 @@
 [ext_resource type="Script" uid="uid://cdqoqkw5p15rd" path="res://puerta_radio.gd" id="12_pradio"]
 [ext_resource type="Script" uid="uid://2vh0oabf2f8p" path="res://cruce_calle.gd" id="13_cruce"]
 [ext_resource type="PackedScene" uid="uid://b32vfivb7bnje" path="res://panaderia.tscn" id="16_t2ctf"]
+[ext_resource type="PackedScene" path="res://Personajes/Ernesto.tscn" id="17_ernesto"]
+[ext_resource type="PackedScene" path="res://Personajes/Gaspar.tscn" id="18_gaspar"]
+[ext_resource type="PackedScene" path="res://Personajes/NpcCamilo.tscn" id="19_camilo"]
+[ext_resource type="PackedScene" path="res://Personajes/NpcLucia.tscn" id="20_lucia"]
 
 [sub_resource type="Gradient" id="Gradient_t2ctf"]
 
@@ -369,3 +373,29 @@ theme_override_font_sizes/font_size = 10
 text = "[E] Cruzar la calle"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="HabitantesCalle" type="Node2D" parent="."]
+
+[node name="Ernesto" parent="HabitantesCalle" instance=ExtResource("17_ernesto")]
+position = Vector2(746, 174)
+direccion_inicial = "abajo"
+patrulla_offset = Vector2(-34, 0)
+velocidad_patrulla = 16.0
+
+[node name="Gaspar" parent="HabitantesCalle" instance=ExtResource("18_gaspar")]
+position = Vector2(354, 184)
+direccion_inicial = "derecha"
+patrulla_offset = Vector2(92, 0)
+velocidad_patrulla = 20.0
+
+[node name="DonCamilo" parent="HabitantesCalle" instance=ExtResource("19_camilo")]
+position = Vector2(176, 212)
+direccion_inicial = "derecha"
+patrulla_offset = Vector2(88, 0)
+velocidad_patrulla = 15.0
+
+[node name="Lucia" parent="HabitantesCalle" instance=ExtResource("20_lucia")]
+position = Vector2(676, 286)
+direccion_inicial = "derecha"
+patrulla_offset = Vector2(68, 0)
+velocidad_patrulla = 19.0

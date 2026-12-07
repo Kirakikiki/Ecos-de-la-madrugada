@@ -20,6 +20,7 @@ var _saliendo: bool = false
 var _tiempo_escena: float = 0.0
 var _indice_nota_casa: int = 0
 var _tween_pensamiento: Tween = null
+var _farolas_orden: Array[Dictionary] = []
 
 const NOTAS_CASA_ABANDONADA := [
 	"La puerta está entreabierta hacia una oscuridad helada. Huele a madera podrida, humedad vieja y hierro oxidado.",
@@ -35,7 +36,7 @@ func _ready() -> void:
 		jugador.global_position = Vector2(260.0, 162.0)
 	elif Estado.regresando_de_parque:
 		Estado.regresando_de_parque = false
-		jugador.global_position = Vector2(726.0, 162.0)
+		jugador.global_position = Vector2(764.0, 162.0)
 
 	var cam := jugador.get_node_or_null("Camera2D") as Camera2D
 	if cam != null:
@@ -52,6 +53,7 @@ func _ready() -> void:
 		linterna.energy = 0.68
 
 	call_deferred("_ajustar_colision_pies_jugador")
+	_configurar_farolas_iglesia()
 
 	aviso_volver.hide()
 	aviso_iglesia.hide()
@@ -108,6 +110,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_tiempo_escena += delta
+	_actualizar_profundidad_farolas()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -129,14 +132,50 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _ajustar_colision_pies_jugador() -> void:
+	jugador.z_index = 4
 	var col := jugador.get_node_or_null("CollisionShape2D") as CollisionShape2D
 	if col == null:
 		return
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(120.0, 85.0)
+	rect.size = Vector2(140.0, 65.0)
 	col.shape = rect
 	col.scale = Vector2(0.2, 0.2)
-	col.position = Vector2(0.0, 36.0)
+	col.position = Vector2(0.0, 56.0)
+	_actualizar_profundidad_farolas()
+
+
+func _configurar_farolas_iglesia() -> void:
+	var cont := get_node_or_null("Farolas") as Node2D
+	if cont == null:
+		return
+	cont.z_index = 0
+	_farolas_orden.clear()
+	for hijo in cont.get_children():
+		if hijo is Sprite2D:
+			var farola := hijo as Sprite2D
+			var y_pedestal: float = farola.global_position.y + 80.5 * farola.scale.y
+			farola.z_index = 5
+			var cuerpo := StaticBody2D.new()
+			cuerpo.position = Vector2(farola.global_position.x, y_pedestal)
+			var col := CollisionShape2D.new()
+			var rect := RectangleShape2D.new()
+			rect.size = Vector2(28.0 * farola.scale.x, 14.0 * farola.scale.y)
+			col.shape = rect
+			cuerpo.add_child(col)
+			add_child(cuerpo)
+			_farolas_orden.append({"nodo": farola, "y_corte": y_pedestal})
+	_actualizar_profundidad_farolas()
+
+
+func _actualizar_profundidad_farolas() -> void:
+	if jugador == null:
+		return
+	var y_pies: float = jugador.global_position.y + 18.0
+	for item in _farolas_orden:
+		var farola := item["nodo"] as Sprite2D
+		if farola != null and is_instance_valid(farola):
+			var y_corte: float = float(item["y_corte"])
+			farola.z_index = 5 if y_pies < y_corte else 3
 
 
 func _iniciar_ambiente() -> void:

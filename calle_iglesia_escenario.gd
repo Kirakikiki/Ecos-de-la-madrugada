@@ -30,45 +30,18 @@ func _draw() -> void:
 	# Neblina lejana sobre el horizonte detrás de la acera
 	draw_rect(Rect2(0, 96, ANCHO, 34), Color(0.15, 0.18, 0.27, 0.45))
 
-	# --- ZONA IZQUIERDA E IGLESIA (x = 0..596) ---
+	# --- ARBOLEDA SECA Y VALLADO UNIFICADO EN TODA LA CALLE (x = 0..1360) ---
 	_dibujar_arbol_seco(Vector2(58, 128), 0.95)
 	_dibujar_arbol_seco(Vector2(468, 128), 1.0)
-	_dibujar_arbol_seco(Vector2(552, 128), 0.88)
+	_dibujar_arbol_seco(Vector2(582, 128), 0.88)
+	_dibujar_arbol_seco(Vector2(904, 128), 1.02)
+	_dibujar_arbol_seco(Vector2(1032, 128), 0.92)
+	_dibujar_arbol_seco(Vector2(1148, 128), 1.05)
 
-	# Reja del atrio a ambos lados de la gran iglesia (iglesia ocupa x=94..426)
-	_dibujar_reja_atrio(0.0, 98.0, 128.0)
-	_dibujar_reja_atrio(422.0, 596.0, 128.0)
-
-	# --- ZONA DEL PARQUE (x = 596..856, entrada en x = 726) ---
-	_dibujar_fondo_parque(596.0, 856.0, 726.0)
-
-	# --- TRAMO SOLITARIO Y TÉTRICO HACIA LA CASA ABANDONADA (x = 856..1360) ---
-	# Suelo terroso oscuro y maleza detrás de la acera para dar sensación de lejanía
-	draw_rect(Rect2(856, 86, 504, 44), Color("0b0f12"))
-	draw_rect(Rect2(1040, 74, 300, 56), Color("0d1211"))
-
-	# Sendero de barro y hierba descuidada que se aleja desde la acera hacia la puerta de la casa (x=1190)
-	var pts_sendero := PackedVector2Array([
-		Vector2(1170, 132), Vector2(1210, 132),
-		Vector2(1202, 108), Vector2(1178, 108)
-	])
-	draw_colored_polygon(pts_sendero, Color("1c1714"))
-
-	# Árboles muertos y retorcidos flanqueando el terreno baldío y la casa abandonada
-	_dibujar_arbol_tetrico(Vector2(904, 128), 1.05)
-	_dibujar_arbol_tetrico(Vector2(1018, 126), 1.2)
-	_dibujar_arbol_tetrico(Vector2(1072, 118), 1.35)
-	_dibujar_arbol_tetrico(Vector2(1308, 120), 1.3)
-
-	# Cerca vieja rota y estacas torcidas en el tramo distante
-	_dibujar_cerca_rota(856.0, 1076.0, 128.0)
-	_dibujar_cerca_rota(1296.0, ANCHO, 128.0)
-
-	# Maleza oscura invadiendo el borde superior de la acera frente a la casa abandonada
-	for mx in range(1048, 1328, 14):
-		var h_m := 5.0 + float((mx * 7) % 6)
-		draw_line(Vector2(mx, 131), Vector2(mx - 2, 131 - h_m), Color("142019"), 1.4)
-		draw_line(Vector2(mx + 3, 131), Vector2(mx + 5, 131 - h_m * 0.8), Color("101a14"), 1.2)
+	# Vallado continuo estilo iglesia conectando iglesia, portón del parque y casa abandonada
+	_dibujar_reja_atrio(0.0, 146.0, 128.0)
+	_dibujar_reja_atrio(374.0, 692.0, 128.0)
+	_dibujar_reja_atrio(837.0, 1208.0, 128.0)
 
 
 func _dibujar_fondo_parque(x_ini: float, x_fin: float, x_centro: float) -> void:
