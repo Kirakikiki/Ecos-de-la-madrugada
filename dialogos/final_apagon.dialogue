@@ -1,8 +1,8 @@
 ~ apagon
-Locutor: Treinta y un nombres. Una página arrancada. Una hora que nunca avanza.
+Locutor: Treinta y un nombres. Una hoja arrancada de cuajo. Una aguja clavada en la misma madrugada.
 do! cruzar_a_ciudad()
-Locutor: [wait=2.9]El niño no era el único que faltaba. Esta ciudad lleva años llamando, y nadie contestaba.
-Locutor: [wait=1.2]Al niño no lo encontré. Eso me va a pesar más que cualquier hora.
+Locutor: [wait=2.9]El niño del sótano no era el primero que nos faltaba. Este pueblo lleva décadas marcando un número y nadie contestaba el teléfono.
+Locutor: [wait=1.2]A él no alcancé a encontrarlo. Ese peso no me lo va a quitar ningún turno.
 do! cruzar_a_torre()
-Locutor: [wait=3.6]Pero esta noche, por primera vez, el reloj de la torre se movió un minuto.
+Locutor: [wait=3.6]Pero hoy, por primera vez desde que tengo memoria, el minutero de la torre saltó a las tres y trece.
 => END

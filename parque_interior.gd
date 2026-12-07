@@ -139,19 +139,19 @@ func _ajustar_colision_pies_jugador() -> void:
 	if col == null:
 		return
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(140.0, 65.0)
+	rect.size = Vector2(44.0, 14.0)
 	col.shape = rect
-	col.scale = Vector2(0.2, 0.2)
-	col.position = Vector2(0.0, 56.0)
+	col.scale = Vector2.ONE
+	col.position = Vector2(0.0, 62.0)
 
 
 func _configurar_farolas_y_profundidad_parque() -> void:
 	var mundo := get_node_or_null("Mundo") as Node2D
 	if mundo == null:
 		return
-	# La suela de los zapatos de Aurelio está ~18 px debajo de su origen; compensamos el punto de Y-Sort
-	# de los Sprite2D de Mundo sin alterar su posición visual en pantalla, y agregamos colisión a cada farola.
-	const COMPENSACION_PIES_Y := 16.5
+	# La suela de los zapatos de Aurelio está a +20.7 px debajo de su origen (69 * 0.3); compensamos el Y-Sort
+	# de los Sprite2D de Mundo sin alterar su posición visual en pantalla, y agregamos colisión en el pie de cada farola.
+	var offset_pies_y: float = 69.0 * jugador.scale.y
 	var cuerpo_farolas := StaticBody2D.new()
 	cuerpo_farolas.name = "ColisionFarolasParque"
 	add_child(cuerpo_farolas)
@@ -160,17 +160,20 @@ func _configurar_farolas_y_profundidad_parque() -> void:
 		if hijo is Sprite2D:
 			var sp := hijo as Sprite2D
 			var base_pos := sp.global_position
+			var compensacion_y: float = offset_pies_y
 			if sp.name.begins_with("Farola"):
+				var y_base_farola: float = base_pos.y + (-76.0 + 86.5) * sp.scale.y
 				var col := CollisionShape2D.new()
 				var rect := RectangleShape2D.new()
-				rect.size = Vector2(14.0, 7.5)
+				rect.size = Vector2(24.0 * sp.scale.x, 5.5)
 				col.shape = rect
-				col.position = Vector2(base_pos.x, base_pos.y + 1.5)
+				col.position = Vector2(base_pos.x, y_base_farola - 3.5)
 				cuerpo_farolas.add_child(col)
+				compensacion_y = base_pos.y - (y_base_farola - 0.5 - offset_pies_y)
 
 			if absf(sp.scale.y) > 0.001:
-				var delta_local_y: float = COMPENSACION_PIES_Y / sp.scale.y
-				sp.position.y -= COMPENSACION_PIES_Y
+				var delta_local_y: float = compensacion_y / sp.scale.y
+				sp.position.y -= compensacion_y
 				sp.offset.y += delta_local_y
 				for sub in sp.get_children():
 					if sub is Node2D:

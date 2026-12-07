@@ -137,10 +137,10 @@ func _ajustar_colision_pies_jugador() -> void:
 	if col == null:
 		return
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(140.0, 65.0)
+	rect.size = Vector2(44.0, 14.0)
 	col.shape = rect
-	col.scale = Vector2(0.2, 0.2)
-	col.position = Vector2(0.0, 56.0)
+	col.scale = Vector2.ONE
+	col.position = Vector2(0.0, 62.0)
 	_actualizar_profundidad_farolas()
 
 
@@ -153,24 +153,24 @@ func _configurar_farolas_iglesia() -> void:
 	for hijo in cont.get_children():
 		if hijo is Sprite2D:
 			var farola := hijo as Sprite2D
-			var y_pedestal: float = farola.global_position.y + 80.5 * farola.scale.y
+			var y_base: float = farola.global_position.y + 86.5 * farola.scale.y
 			farola.z_index = 5
 			var cuerpo := StaticBody2D.new()
-			cuerpo.position = Vector2(farola.global_position.x, y_pedestal)
+			cuerpo.position = Vector2(farola.global_position.x, y_base - 4.0)
 			var col := CollisionShape2D.new()
 			var rect := RectangleShape2D.new()
-			rect.size = Vector2(28.0 * farola.scale.x, 14.0 * farola.scale.y)
+			rect.size = Vector2(24.0 * farola.scale.x, 6.0)
 			col.shape = rect
 			cuerpo.add_child(col)
 			add_child(cuerpo)
-			_farolas_orden.append({"nodo": farola, "y_corte": y_pedestal})
+			_farolas_orden.append({"nodo": farola, "y_corte": y_base - 0.5})
 	_actualizar_profundidad_farolas()
 
 
 func _actualizar_profundidad_farolas() -> void:
 	if jugador == null:
 		return
-	var y_pies: float = jugador.global_position.y + 18.0
+	var y_pies: float = jugador.global_position.y + 69.0 * jugador.scale.y
 	for item in _farolas_orden:
 		var farola := item["nodo"] as Sprite2D
 		if farola != null and is_instance_valid(farola):

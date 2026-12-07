@@ -2,23 +2,26 @@ extends PanelContainer
 
 class_name SlotPalabra
 
+const NOMBRES_MOSTRADOS := {
+	"fotografia": "Fotografía"
+}
+
 @onready var palabra: Label = %palabra
 
-#aca se guarda la palabra de la casilla
 var clave = ""
 
-# Vacia la casilla al cargar la escena
 func _ready() -> void:
 	vaciar()
 
 func llenar(c: String):
 	clave = c
-	palabra.text = c.capitalize()
+	palabra.text = NOMBRES_MOSTRADOS.get(c, c.capitalize())
+	tooltip_text = Diario.NOTAS.get(c, "")
 
 func vaciar():
 	clave = ""
 	palabra.text = ""
+	tooltip_text = ""
 
-# Revisa que casilla esta vacia
 func estaVacio () -> bool:
 	return clave == ""

@@ -23,7 +23,7 @@ var _timers_autos: Array[float] = [0.2, 0.6, 1.0, 0.45]
 var _timer_semaforo: float = 0.0
 var _tex_luz: Texture2D = null
 var _jugador_ref: Node2D = null
-var _postes_farola: Array[Node2D] = []
+var _postes_farola: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -60,10 +60,10 @@ func _ajustar_colision_pies_jugador() -> void:
 	if col == null:
 		return
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(140.0, 65.0)
+	rect.size = Vector2(44.0, 14.0)
 	col.shape = rect
-	col.scale = Vector2(0.2, 0.2)
-	col.position = Vector2(0.0, 56.0)
+	col.scale = Vector2.ONE
+	col.position = Vector2(0.0, 62.0)
 	_actualizar_profundidad_postes()
 
 
@@ -71,11 +71,12 @@ func _separar_postes_farola() -> void:
 	var lampara := get_node_or_null("Lampara") as TileMapLayer
 	if lampara == null or lampara.tile_set == null:
 		return
+	lampara.collision_enabled = false
 	var celdas := lampara.get_used_cells()
 	if celdas.is_empty():
 		return
 
-	# Agrupa las columnas de cada farola individual para ordenar su profundidad (Y-Sort) respecto a los pies de Aurelio
+	# Agrupa las columnas de cada farola individual
 	var grupos: Dictionary = {}
 	for celda in celdas:
 		var clave_poste: int = int(floor(float(celda.x) / 10.0))
@@ -83,6 +84,7 @@ func _separar_postes_farola() -> void:
 			grupos[clave_poste] = []
 		grupos[clave_poste].append(celda)
 
+	var tam_tile := Vector2(lampara.tile_set.tile_size)
 	var indice := 0
 	for clave in grupos.keys():
 		var capa_poste := TileMapLayer.new()
@@ -90,18 +92,43 @@ func _separar_postes_farola() -> void:
 		capa_poste.position = lampara.position
 		capa_poste.scale = lampara.scale
 		capa_poste.tile_set = lampara.tile_set
+		capa_poste.collision_enabled = false
 		capa_poste.z_index = 4
+
+		var min_x := 1000000
+		var max_x := -1000000
+		var max_y := -1000000
 		for c in grupos[clave]:
 			var celda_pos: Vector2i = c
 			var src_id := lampara.get_cell_source_id(celda_pos)
 			var atlas := lampara.get_cell_atlas_coords(celda_pos)
 			var alt := lampara.get_cell_alternative_tile(celda_pos)
 			capa_poste.set_cell(celda_pos, src_id, atlas, alt)
+			min_x = mini(min_x, celda_pos.x)
+			max_x = maxi(max_x, celda_pos.x)
+			max_y = maxi(max_y, celda_pos.y)
 		add_child(capa_poste)
-		_postes_farola.append(capa_poste)
+
+		# Base visual real del pie del poste en el suelo
+		var izq := lampara.map_to_local(Vector2i(min_x, max_y))
+		var der := lampara.map_to_local(Vector2i(max_x, max_y))
+		var base_local := (izq + der) * 0.5 + Vector2(0.0, tam_tile.y * 0.5 + 1.5)
+		var base_global := lampara.to_global(base_local)
+
+		# Colisión compacta exactamente en el pie del pedestal (permite pasar por detrás sin chocar en el tubo)
+		var cuerpo := StaticBody2D.new()
+		cuerpo.global_position = Vector2(base_global.x, base_global.y - 4.0)
+		var col := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = Vector2(13.0, 6.0)
+		col.shape = rect
+		cuerpo.add_child(col)
+		add_child(cuerpo)
+
+		_postes_farola.append({"nodo": capa_poste, "y_corte": base_global.y - 0.5})
 		indice += 1
 
-	# Limpia solo los tiles del contenedor original para conservar intactas las luces PointLight2D hijas
+	# Limpia solo los tiles del contenedor original para conservar las luces PointLight2D hijas
 	lampara.clear()
 
 
@@ -110,11 +137,12 @@ func _actualizar_profundidad_postes() -> void:
 		_jugador_ref = get_tree().get_first_node_in_group("jugador") as Node2D
 		if _jugador_ref == null:
 			return
-	# Posición Y real de la suela de los zapatos de Aurelio en coordenadas globales
-	var y_pies: float = _jugador_ref.global_position.y + 18.0
-	for poste in _postes_farola:
-		if is_instance_valid(poste):
-			poste.z_index = 4 if y_pies < 193.0 else 1
+	# Posición Y exacta de la suela de los zapatos de Aurelio en coordenadas globales
+	var y_pies: float = _jugador_ref.global_position.y + 69.0 * _jugador_ref.scale.y
+	for item in _postes_farola:
+		var poste := item["nodo"] as TileMapLayer
+		if poste != null and is_instance_valid(poste):
+			poste.z_index = 4 if y_pies < float(item["y_corte"]) else 1
 	if _semaforo_ambiente != null and is_instance_valid(_semaforo_ambiente):
 		_semaforo_ambiente.z_index = 4 if y_pies < 188.0 else 1
 
@@ -157,7 +185,7 @@ func _iniciar_trafico_cruce_ambiente() -> void:
 	add_child(_semaforo_ambiente)
 
 	var cuerpo_sem := StaticBody2D.new()
-	cuerpo_sem.position = Vector2(924.0, 188.0)
+	cuerpo_sem.position = Vector2(924.0, 184.5)
 	var col_sem := CollisionShape2D.new()
 	var rect_sem := RectangleShape2D.new()
 	rect_sem.size = Vector2(10.0, 6.0)
@@ -247,6 +275,74 @@ func _spawnear_auto_ambiente(carril: int, y_ini: float = -999.0) -> void:
 	_autos_ambiente.add_child(auto)
 
 
+func _mostrar_nota_pista_guardada() -> void:
+	print("CALLE NOTA | pista_recien_guardada=", Estado.pista_recien_guardada)
+	# Si no hay ninguna pista recién ganada, no hace nada
+	if Estado.pista_recien_guardada == "":
+		return
+
+	# Copia el ID de la pista y limpia la variable para que la nota salga solo una vez
+	var id_pista = Estado.pista_recien_guardada
+	Estado.pista_recien_guardada = ""
+
+	# Busca el titulo legible de la pista dentro del catalogo
+	var titulo: String = Catalogo.PISTAS.get(id_pista, {}).get("titulo", "Nueva Pista")
+
+	# Crea una capa de interfaz encima de la escena
+	var capa = CanvasLayer.new()
+	capa.layer = 20 # capa alta para quedar sobre luces, autos y personas
+	add_child(capa)
+
+	# Contenedor con margen superior para separar la nota del borde de la pantalla
+	var margen = MarginContainer.new()
+	margen.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	margen.add_theme_constant_override("margin_top", 6)
+	margen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	capa.add_child(margen)
+
+	# Centra horizontalmente la tarjeta de la nota
+	var centro = CenterContainer.new()
+	centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margen.add_child(centro)
+
+	# Panel de fondo de la nota
+	var panel = PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.modulate.a = 0.0
+
+	# Estilo visual del recuadro
+	var estilo = StyleBoxFlat.new()
+	estilo.bg_color = Color(0.11, 0.09, 0.08, 0.94)
+	estilo.border_color = Color(0.76, 0.65, 0.44, 0.9)
+	estilo.set_border_width_all(1)
+	estilo.set_corner_radius_all(3)
+	estilo.content_margin_left = 8
+	estilo.content_margin_right = 8
+	estilo.content_margin_top = 4
+	estilo.content_margin_bottom = 4
+	panel.add_theme_stylebox_override("panel", estilo)
+	centro.add_child(panel)
+
+	# Texto que verá el jugador dentro de la nota
+	var texto = Label.new()
+	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	texto.custom_minimum_size.x = minf(210.0, get_viewport().get_visible_rect().size.x * 0.75)
+	texto.text = "Nota del diario \nLa pista \"%s\" fue guardada en el diario." % titulo
+	texto.add_theme_color_override("font_color", Color(0.95, 0.9, 0.78))
+	texto.add_theme_font_size_override("font_size", 8)
+	texto.add_theme_constant_override("line_spacing", 2)
+	panel.add_child(texto)
+
+	# Animación automática
+	var tween = create_tween()
+	tween.tween_interval(0.5)
+	tween.tween_property(panel, "modulate:a", 1.0, 0.35)
+	tween.tween_interval(3.2)
+	tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+	tween.tween_callback(capa.queue_free)
+
+
 class _SemaforoAmbiente extends Node2D:
 	var estado: int = 0
 	var chispa: bool = false
@@ -309,70 +405,3 @@ class _AutoPixelVisual extends Node2D:
 		draw_rect(Rect2(hw - 5.5, frente_y, 4.0, 2.0), Color("fff2a6"))
 		draw_rect(Rect2(-hw + 2.0, atras_y, 3.5, 2.0), Color("e03228"))
 		draw_rect(Rect2(hw - 5.5, atras_y, 3.5, 2.0), Color("e03228"))
-
-func _mostrar_nota_pista_guardada() -> void:
-	print("CALLE NOTA | pista_recien_guardada=", Estado.pista_recien_guardada)
-	# Si no hay ninguna pista recién ganada, no hace nada 
-	if Estado.pista_recien_guardada == "":
-		return
-	
-	# Copia el ID de la pista y limpia la variable para que la nota salga solo una vez
-	var id_pista = Estado.pista_recien_guardada
-	Estado.pista_recien_guardada = ""
-	
-	# Busca el titulo legible de la pista dentro del catalogo 
-	var titulo: String = Catalogo.PISTAS.get(id_pista, {}).get("titulo", "Nueva Pista")
-	
-	# Crea una capa de interfaz encima de la escena 
-	var capa = CanvasLayer.new()
-	capa.layer = 20 # capa alta para quedar sobre luces, autos y personas
-	add_child(capa)
-	
-	# contenedor con margen superior para seprar la nota del borde de la pantalla
-	var margen = MarginContainer.new()
-	margen.set_anchors_preset(Control.PRESET_TOP_WIDE) 
-	margen.add_theme_constant_override("margin_top", 6)
-	margen.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	capa.add_child(margen)
-	
-	# Centra horizontalmente la tarjeta de la nota
-	var centro = CenterContainer.new()
-	centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margen.add_child(centro)
-	
-	# Panel de fondo de la nota
-	var panel = PanelContainer.new()
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.modulate.a = 0.0
-	
-	# Estilo visual del recuadro
-	var estilo = StyleBoxFlat.new()
-	estilo.bg_color = Color(0.11, 0.09, 0.08, 0.94)
-	estilo.border_color = Color(0.76, 0.65, 0.44, 0.9)
-	estilo.set_border_width_all(1)
-	estilo.set_corner_radius_all(3)
-	estilo.content_margin_left = 8
-	estilo.content_margin_right = 8
-	estilo.content_margin_top = 4
-	estilo.content_margin_bottom = 4
-	panel.add_theme_stylebox_override("panel", estilo)
-	centro.add_child(panel)
-	
-	#Texto que vera el jugador dentro de la nota
-	var texto = Label.new()
-	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	texto.custom_minimum_size.x = minf(210.0, get_viewport().get_visible_rect().size.x * 0.75)
-	texto.text = "Nota del diario \nLA Pista \"%s\" fue guardada en el diario." % titulo
-	texto.add_theme_color_override("font_color", Color(0.95, 0.9, 0.78))
-	texto.add_theme_font_size_override("font_size", 8)
-	texto.add_theme_constant_override("line_spacing", 2)
-	panel.add_child(texto)
-	
-	# Animacion automatica
-	var tween = create_tween()
-	tween.tween_interval(0.5)
-	tween.tween_property(panel, "modulate:a", 1.0, 0.35)
-	tween.tween_interval(3.2)
-	tween.tween_property(panel, "modulate:a", 0.0, 0.5)
-	tween.tween_callback(capa.queue_free)
