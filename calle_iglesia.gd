@@ -36,7 +36,7 @@ func _ready() -> void:
 		jugador.global_position = Vector2(260.0, 162.0)
 	elif Estado.regresando_de_parque:
 		Estado.regresando_de_parque = false
-		jugador.global_position = Vector2(726.0, 162.0)
+		jugador.global_position = Vector2(764.0, 162.0)
 
 	var cam := jugador.get_node_or_null("Camera2D") as Camera2D
 	if cam != null:
