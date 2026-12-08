@@ -45,9 +45,9 @@ func _ready() -> void:
 	if cam != null:
 		cam.limit_left = 0
 		cam.limit_right = 1360
-		cam.limit_top = -50
-		cam.limit_bottom = 358
-		cam.offset = Vector2(0.0, -75.0)
+		cam.limit_top = -66
+		cam.limit_bottom = 394
+		cam.offset = Vector2(0.0, -24.0)
 		cam.zoom = Vector2(0.8, 0.8)
 
 	var linterna := jugador.get_node_or_null("Linterna") as PointLight2D
