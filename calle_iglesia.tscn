@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://Personajes/NpcJulian.tscn" id="16_julian"]
 [ext_resource type="PackedScene" path="res://Personajes/Encapuchado.tscn" id="17_encapuchado"]
 [ext_resource type="PackedScene" path="res://Personajes/NinoTragaluz.tscn" id="18_nino_tragaluz"]
+[ext_resource type="PackedScene" uid="uid://r1odrnweqyv0" path="res://visor.tscn" id="16_j2b18"]
 
 [sub_resource type="Gradient" id="Gradient_luz"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -560,3 +561,5 @@ tiene_farol = null
 color_farol = null
 energia_farol = null
 usar_z_dinamico = false
+[node name="Visor" parent="." unique_id=895786614 instance=ExtResource("16_j2b18")]
+visible = false
