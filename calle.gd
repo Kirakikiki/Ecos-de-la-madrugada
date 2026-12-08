@@ -27,6 +27,7 @@ var _postes_farola: Array[Dictionary] = []
 
 
 func _ready() -> void:
+	Estado.calle_actual = "principal"
 	_iniciar_viento_ambiente()
 	_jugador_ref = get_tree().get_first_node_in_group("jugador") as Node2D
 	if Estado.regresando_de_iglesia:
