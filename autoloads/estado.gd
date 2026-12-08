@@ -163,6 +163,7 @@ var posicionPista: Vector2 = Vector2.ZERO
 var escena_origen_reto: String = ""
 var posicion_retorno_reto: Vector2 = Vector2.ZERO
 var pista_recien_guardada : String = ""
+var calle_actual: String = "iglesia"
 
 # Reproductores de efectos de sonido, línea telefónica y música persistente
 var reproductores_efectos: Dictionary = {}
