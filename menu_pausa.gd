@@ -3,6 +3,7 @@ extends CanvasLayer
 const ESCENA_INICIO := "res://pantalla_inicio.tscn"
 const VentanaEspaciosScene: PackedScene = preload("res://ventana_espacios.tscn")
 const MarcoUIScene: PackedScene = preload("res://ui/marco_ui.tscn")
+const DialogoCalleUI = preload("res://Personajes/dialogo_calle_ui.gd")
 
 var _raiz: Control
 var _panel_principal: MarcoUI
@@ -138,6 +139,8 @@ func _puede_abrir_pausa() -> bool:
 	if Transicion.esta_ocupado():
 		return false
 	if get_tree().paused:
+		return false
+	if DialogoCalleUI.esta_abierto():
 		return false
 	var escena: Node = get_tree().current_scene
 	if escena == null:

@@ -378,56 +378,22 @@ vertical_alignment = 1
 
 [node name="Ernesto" parent="HabitantesCalle" unique_id=739815052 instance=ExtResource("17_ernesto")]
 position = Vector2(746, 174)
-escala_sprite = null
-direccion_inicial = null
 patrulla_offset = Vector2(-34, 0)
 velocidad_patrulla = 16.0
-pausa_min = null
-pausa_max = null
-tiene_farol = null
-color_farol = null
-energia_farol = null
-modo_tragaluz = null
-usar_z_dinamico = null
 
 [node name="Gaspar" parent="HabitantesCalle" unique_id=1765919938 instance=ExtResource("18_gaspar")]
 position = Vector2(354, 184)
-escala_sprite = null
 direccion_inicial = "derecha"
 patrulla_offset = Vector2(92, 0)
-velocidad_patrulla = null
-pausa_min = null
-pausa_max = null
-color_farol = null
-energia_farol = null
-modo_tragaluz = null
-usar_z_dinamico = null
 
 [node name="DonCamilo" parent="HabitantesCalle" unique_id=987752069 instance=ExtResource("19_camilo")]
 position = Vector2(176, 212)
-id_npc = null
-escala_sprite = null
 direccion_inicial = "derecha"
 patrulla_offset = Vector2(88, 0)
 velocidad_patrulla = 15.0
-pausa_min = null
-pausa_max = null
-tiene_farol = null
-color_farol = null
-energia_farol = null
-modo_tragaluz = null
-usar_z_dinamico = null
 
 [node name="Lucia" parent="HabitantesCalle" unique_id=609561383 instance=ExtResource("20_lucia")]
 position = Vector2(676, 286)
-escala_sprite = null
 direccion_inicial = "derecha"
 patrulla_offset = Vector2(68, 0)
 velocidad_patrulla = 19.0
-pausa_min = null
-pausa_max = null
-tiene_farol = null
-color_farol = null
-energia_farol = null
-modo_tragaluz = null
-usar_z_dinamico = null

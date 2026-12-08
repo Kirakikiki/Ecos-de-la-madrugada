@@ -154,7 +154,7 @@ func _salir_al_menu() -> void:
 		t_mus.tween_property(_musica, "volume_db", -50.0, 0.8)
 		await t_mus.finished
 
-	Estado.reiniciar_partida()
+	Guardado.reiniciar_partida()
 	if ResourceLoader.exists(ESCENA_MENU):
 		Estado.saltar_intro_menu = true
 		Transicion.cambiar_escena(ESCENA_MENU, "", 0.6)

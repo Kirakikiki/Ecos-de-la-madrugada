@@ -1,5 +1,15 @@
 extends CanvasLayer
 
+const DialogoCalleUI = preload("res://Personajes/dialogo_calle_ui.gd")
+const ESCENAS_SIN_DIARIO: Array[String] = [
+	"res://pantalla_inicio.tscn",
+	"res://reto.tscn",
+	"res://reto_cruce.tscn",
+	"res://final_apagon.tscn",
+	"res://final_sin_rumbo.tscn",
+	"res://final_placeholder.tscn",
+]
+
 # Lo que se lee al elegir una palabra. Agrega las de cada noche.
 const NOTAS = {
 	"panes": "Ernesto hornea cuarenta piezas que nadie compra; al amanecer el canasto aparece vacío.",
@@ -73,8 +83,20 @@ func _input(event):
 		get_viewport().set_input_as_handled()
 		_pasarHoja(1)
 
-func abrir():
+func _puede_abrir() -> bool:
 	if get_tree().paused:
+		return false
+	if Transicion.esta_ocupado():
+		return false
+	if DialogoCalleUI.esta_abierto():
+		return false
+	var escena: Node = get_tree().current_scene
+	if escena == null or escena.scene_file_path in ESCENAS_SIN_DIARIO:
+		return false
+	return true
+
+func abrir():
+	if not _puede_abrir():
 		return
 	#abrir en la ultima pista encontrada
 	indice = maxi(Estado.hallazgos.size() -1, 0)

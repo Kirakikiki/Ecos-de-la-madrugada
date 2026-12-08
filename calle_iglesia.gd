@@ -37,6 +37,9 @@ func _ready() -> void:
 	elif Estado.regresando_de_parque:
 		Estado.regresando_de_parque = false
 		jugador.global_position = Vector2(764.0, 162.0)
+	elif Estado.posicion_retorno_reto != Vector2.ZERO:
+		jugador.global_position = Estado.posicion_retorno_reto
+		Estado.posicion_retorno_reto = Vector2.ZERO
 
 	var cam := jugador.get_node_or_null("Camera2D") as Camera2D
 	if cam != null:
@@ -106,6 +109,7 @@ func _ready() -> void:
 	)
 
 	_iniciar_ambiente()
+	_mostrar_nota_pista_guardada()
 
 
 func _process(delta: float) -> void:
@@ -259,3 +263,59 @@ func _volver_a_calle() -> void:
 	Estado.detener_todos_los_efectos()
 	Estado.regresando_de_iglesia = true
 	Transicion.cambiar_escena("res://calle.tscn", "", 0.6)
+
+
+func _mostrar_nota_pista_guardada() -> void:
+	if Estado.pista_recien_guardada == "":
+		return
+
+	var id_pista: String = Estado.pista_recien_guardada
+	Estado.pista_recien_guardada = ""
+	var titulo: String = Catalogo.PISTAS.get(id_pista, {}).get("titulo", "Nueva Pista")
+
+	var capa := CanvasLayer.new()
+	capa.layer = 20
+	add_child(capa)
+
+	var margen := MarginContainer.new()
+	margen.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	margen.add_theme_constant_override("margin_top", 6)
+	margen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	capa.add_child(margen)
+
+	var centro := CenterContainer.new()
+	centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margen.add_child(centro)
+
+	var panel := PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.modulate.a = 0.0
+
+	var estilo := StyleBoxFlat.new()
+	estilo.bg_color = Color(0.11, 0.09, 0.08, 0.94)
+	estilo.border_color = Color(0.76, 0.65, 0.44, 0.9)
+	estilo.set_border_width_all(1)
+	estilo.set_corner_radius_all(3)
+	estilo.content_margin_left = 8
+	estilo.content_margin_right = 8
+	estilo.content_margin_top = 4
+	estilo.content_margin_bottom = 4
+	panel.add_theme_stylebox_override("panel", estilo)
+	centro.add_child(panel)
+
+	var texto := Label.new()
+	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	texto.custom_minimum_size.x = minf(210.0, get_viewport().get_visible_rect().size.x * 0.75)
+	texto.text = "Nota del diario \nLa pista \"%s\" fue guardada en el diario." % titulo
+	texto.add_theme_color_override("font_color", Color(0.95, 0.9, 0.78))
+	texto.add_theme_font_size_override("font_size", 8)
+	texto.add_theme_constant_override("line_spacing", 2)
+	panel.add_child(texto)
+
+	var tween := create_tween()
+	tween.tween_interval(0.5)
+	tween.tween_property(panel, "modulate:a", 1.0, 0.35)
+	tween.tween_interval(3.2)
+	tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+	tween.tween_callback(capa.queue_free)

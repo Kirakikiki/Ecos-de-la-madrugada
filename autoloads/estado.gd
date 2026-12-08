@@ -160,6 +160,8 @@ var cruce_superado: bool = false
 var reto_actual: String = ""
 var retos_superados: Array[String] = []
 var posicionPista: Vector2 = Vector2.ZERO
+var escena_origen_reto: String = ""
+var posicion_retorno_reto: Vector2 = Vector2.ZERO
 var pista_recien_guardada : String = ""
 
 # Reproductores de efectos de sonido, línea telefónica y música persistente
@@ -220,6 +222,8 @@ func reiniciar_partida() -> void:
 	tutorial_visto = false
 	retos_superados.clear()
 	reto_actual = ""
+	escena_origen_reto = ""
+	posicion_retorno_reto = Vector2.ZERO
 	final_actual = ""
 
 	noche = 1
@@ -672,20 +676,31 @@ func ir_a_reto() -> void:
 
 
 func terminar_reto(superado: bool) -> void:
-	var pista_ganada = ""
+	var pista_ganada := ""
+	var reto_terminado := reto_actual
+	var escena_retorno := escena_origen_reto
 
-	if superado:
-		if reto_actual not in retos_superados:
-			retos_superados.append(reto_actual)
-		var costo := int(Catalogo.PISTAS[reto_actual].get("costo", 1))
+	if superado and reto_terminado != "":
+		if reto_terminado not in retos_superados:
+			retos_superados.append(reto_terminado)
+		var costo := int(Catalogo.PISTAS.get(reto_terminado, {}).get("costo", 1))
 		gastar_pa(clampi(costo, 1, maxi(pa, 1)))
-		registrar_hallazgo(reto_actual)
-		pista_ganada = reto_actual
+		registrar_hallazgo(reto_terminado)
+		pista_ganada = reto_terminado
+
 	reto_actual = ""
-	print("RETO FIN | superado=", superado, " | reto=", reto_actual, " | pa=", pa, " | ganada=", pista_ganada)
+	escena_origen_reto = ""
+	print("RETO FIN | superado=", superado, " | reto=", reto_terminado, " | pa=", pa, " | ganada=", pista_ganada)
+
 	if superado and pa <= 0:
 		pista_recien_guardada = ""
+		posicion_retorno_reto = Vector2.ZERO
 		terminar_investigacion()
 	else:
 		pista_recien_guardada = pista_ganada
-		ir_a_exploracion(0.6, false)
+		if escena_retorno != "" and escena_retorno != ESCENA_EXPLORACION and ResourceLoader.exists(escena_retorno):
+			detener_todos_los_efectos()
+			Transicion.cambiar_escena(escena_retorno, "", 0.6)
+		else:
+			posicion_retorno_reto = Vector2.ZERO
+			ir_a_exploracion(0.6, false)
