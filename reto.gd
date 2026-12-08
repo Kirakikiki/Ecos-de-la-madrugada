@@ -31,7 +31,11 @@ func _ready():
 		push_error("Reto: no hay ningun nodo en el grupo 'jugador'") # avisa en la consola
 		return # no sigue para evitar mas errores
 		
-	jugador.global_position = Estado.posicionPista 
+	# Mantiene a Aurelio y al Encapuchado (x + distancia) dentro de los límites jugables de reto.tscn
+	jugador.global_position = Vector2(
+		clampf(Estado.posicionPista.x, 80.0, 740.0),
+		clampf(Estado.posicionPista.y, 130.0, 235.0)
+	)
 	
 	linterna = jugador.get_node_or_null("Linterna") as PointLight2D # busca la linterna dentro de Aurelio
 	if linterna: # si existe

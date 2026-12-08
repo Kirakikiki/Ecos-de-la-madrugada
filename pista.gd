@@ -81,6 +81,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			Estado.interactuo_en_calle = true
 			Estado.reto_actual = id
 			Estado.posicionPista = global_position  # dónde estaba la pista
+			Estado.posicion_retorno_reto = global_position
+			var escena_actual := get_tree().current_scene
+			Estado.escena_origen_reto = escena_actual.scene_file_path if escena_actual != null else ""
 			Estado.ir_a_reto()
 			return
 

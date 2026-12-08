@@ -2,7 +2,12 @@ extends CanvasLayer
 
 @export var fuente: Font          # opcional: arrastra aquí tu fuente pixelada
 @export var tamano_fuente = 8
-@export var escenas_visibles: Array[String] = ["res://calle.tscn"]
+@export var escenas_visibles: Array[String] = [
+	"res://calle.tscn",
+	"res://calle_iglesia.tscn",
+	"res://iglesia_interior.tscn",
+	"res://parque_interior.tscn",
+]
 #@export var escenas_visibles: Array[String] = ["res://calle.tscn", "res://lugar_panaderia.tscn"]
 
 const ENCENDIDO = Color("#FFC15E")

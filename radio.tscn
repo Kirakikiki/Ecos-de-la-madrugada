@@ -877,12 +877,6 @@ position = Vector2(118, 112)
 scale = Vector2(0.06521747, 0.07161459)
 texture = ExtResource("17_to5w0")
 
-[node name="Oyente" type="Node" parent="." unique_id=524744493]
-script = ExtResource("18_inxrw")
-ritmo = 3.0
-oculta_algo = false
-lineas = Array[String](["Hola amigo", "como estas?", "espero que bien", "ultimamente han sucedido cosas extrañas por aquí", "Debes tener cuidado", "O no, depende de ti"])
-
 [node name="Timbre" type="AudioStreamPlayer" parent="." unique_id=1086809443]
 stream = ExtResource("20_p30gs")
 

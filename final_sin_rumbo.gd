@@ -27,7 +27,7 @@ const TITULO_DIALOGO = "sin_rumbo"
 # ---------- CIERRE ----------
 # Escena a la que se pasa cuando termina el final (por ejemplo, el menú principal).
 # Si lo dejas vacío, se reinicia la partida desde la noche 1.
-@export_file("*.tscn") var escena_cierre = ""
+@export_file("*.tscn") var escena_cierre = "res://pantalla_inicio.tscn"
 
 var _img1: TextureRect
 var _img2: TextureRect
@@ -129,10 +129,10 @@ func _cerrar() -> void:
 		var t := create_tween()
 		t.tween_property(_musica, "volume_db", -60.0, 1.5)
 		await t.finished
+	Guardado.reiniciar_partida()
 	if escena_cierre != "":
 		if escena_cierre.ends_with("pantalla_inicio.tscn"):
 			Estado.saltar_intro_menu = true
 		Transicion.cambiar_escena(escena_cierre)
 	else:
-		Estado.reiniciar_partida()
 		Estado.ir_a_cabina()

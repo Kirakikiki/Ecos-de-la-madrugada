@@ -3,37 +3,38 @@
 
 ~ llamada_nino
 do Estado.cambiar_musica("tension")
-do Estado.estatica(-12.0)
-Niño: Pude mirar por una [wave][url=rendija]rendija[/url][/wave].
-- ¿Qué viste?
-	Niño: Una puerta con una marca… como una estrella torcida. Creo que ya la había visto antes.
+do Estado.estatica(-13.0)
+Niño: Señor… hoy acerqué un cajón roto y pude espiar por una [wave][url=rendija]rendija[/url][/wave] de las tablas.
+- ¿Qué alcanzaste a distinguir afuera?
+	Niño: En el marco viejo hay una marca tallada con navaja… parece una estrella torcida, de puntas disparejas. Estoy seguro de haber visto ese dibujo en otra parte del pueblo.
 	do Estado.agregar_pista("estrella_torcida")
 	=> nino_recuerdo
-- ¿Reconociste al hombre?
+- ¿Pudiste verle algo más al hombre cuando bajó?
 	do Estado.reproducir_efecto("llaves", -8.0)
-	Niño: No le vi bien la cara. Pero llevaba un llavero que sonaba al caminar.
+	Niño: La cara no, porque baja sin prender bombillo. Pero le cuelga un aro con llaves grandes del cinturón; lo oigo sonar desde que pisa el pasillo.
 	do Estado.agregar_pista("llavero")
 	=> nino_recuerdo
-- (silencio)
-	Niño: …Me da miedo hablar. Pero quiero contarle.
+- (Silencio)
+	Niño: …Me tiembla mucho la voz, ya sé, pero escúcheme antes de que vuelva.
 	do Estado.cambiar_confianza_nino(-1)
 	=> nino_recuerdo
 
 ~ nino_recuerdo
-Niño: Antes de traerme aquí, vi a alguien discutiendo en la calle.
-Niño: Había otra persona en el suelo. No se movía.
-- ¿Estás seguro de lo que viste?
-	Niño: Sí. Después él me miró. Creo que por eso me trajo.
+Niño: Ya me acordé bien de por qué estoy aquí. Esa tarde yo corté camino por el callejón y vi a dos hombres forcejeando.
+Niño: Uno ya estaba tendido junto al andén. [do Estado.entrecortar_llamada("suave", -9.5)][wait=0.3]No se movía nada.
+- ¿Estás completamente seguro de eso que viste?
+	Niño: Sí. El que seguía en pie volteó al oír mis zapatos… y cuando quise correr ya lo tenía encima.
 	do Estado.agregar_pista("testigo_crimen")
 	=> nino_fin
-- No tienes que contarlo todo ahora.
-	Niño: Gracias… tengo mucho miedo.
+- Tranquilo, respira hondo. No hace falta que recuerdes más ahora.
+	Niño: Gracias… Cierro los ojos y se me repite todo igualito.
 	do Estado.cambiar_confianza_nino(1)
 	=> nino_fin
 
 ~ nino_fin
-Niño: Si escuchas tres golpes, significa que está cerca.
+Niño: Si llega a oír tres golpes secos en la madera, corte enseguida: es la maña que tiene al apoyar la mano antes de bajar.
 do Estado.reproducir_efecto("tres_golpes", -3.0)
+do Estado.entrecortar_llamada("fuerte", -11.5)
 do Estado.detener_efecto("llaves")
 do Estado.detener_efecto("estatica")
 => END
@@ -42,20 +43,20 @@ do Estado.detener_efecto("estatica")
 do Estado.cambiar_musica("calma")
 do Estado.reproducir_efecto("farola", -8.0)
 do Estado.reproducir_efecto("apagado", -6.0)
-Gaspar: La farola siete volvió a apagarse. Esta vez me quedé escondido.
-- ¿Qué vio?
-	Gaspar: Un hombre alto. Se detuvo debajo de la luz y miró hacia la [wave][url=torre]torre[/url][/wave].
+Gaspar: Volvieron a tumbar la siete, locutor. Pero esta madrugada les gané de mano: me quedé agazapado detrás del muro.
+- ¿Y quién era?
+	Gaspar: Un hombre alto, de abrigo oscuro. Se paró justo bajo el poste apagado, sacó el reloj o miró fijo hacia la [wave][url=torre]torre[/url][/wave] de la iglesia, como calculando el tiempo, y siguió hacia arriba.
 	do Estado.agregar_pista("hombre_alto_farola")
 	=> cierre_gaspar
-- ¿Pudo reconocerlo?
-	Gaspar: No. Pero caminaba como alguien que conoce muy bien esa calle.
+- ¿No le reconoció el andar o la ropa?
+	Gaspar: Con esa niebla cualquiera se confunde. Lo único cierto es que ni tropezó con las piedras: se sabe ese callejón de memoria.
 	=> cierre_gaspar
-- (silencio)
-	Gaspar: …No pude dormir pensando en eso. Por eso llamo.
+- (Silencio)
+	Gaspar: …Me quedé helado pegado a la pared hasta que dejó de oírse. Por eso lo llamo recién ahora.
 	=> cierre_gaspar
 
 ~ cierre_gaspar
-Gaspar: No voy a volver a hacer esa ronda solo.
+Gaspar: Le aviso desde ya: por ese lado yo no vuelvo a meterme solo.
 do Estado.detener_efecto("farola")
 do Estado.detener_efecto("apagado")
 => END

@@ -37,14 +37,17 @@ func _ready() -> void:
 	elif Estado.regresando_de_parque:
 		Estado.regresando_de_parque = false
 		jugador.global_position = Vector2(764.0, 162.0)
+	elif Estado.posicion_retorno_reto != Vector2.ZERO:
+		jugador.global_position = Estado.posicion_retorno_reto
+		Estado.posicion_retorno_reto = Vector2.ZERO
 
 	var cam := jugador.get_node_or_null("Camera2D") as Camera2D
 	if cam != null:
 		cam.limit_left = 0
 		cam.limit_right = 1360
-		cam.limit_top = -50
-		cam.limit_bottom = 358
-		cam.offset = Vector2(0.0, -75.0)
+		cam.limit_top = -66
+		cam.limit_bottom = 394
+		cam.offset = Vector2(0.0, -24.0)
 		cam.zoom = Vector2(0.8, 0.8)
 
 	var linterna := jugador.get_node_or_null("Linterna") as PointLight2D
@@ -106,6 +109,7 @@ func _ready() -> void:
 	)
 
 	_iniciar_ambiente()
+	_mostrar_nota_pista_guardada()
 
 
 func _process(delta: float) -> void:
@@ -137,10 +141,10 @@ func _ajustar_colision_pies_jugador() -> void:
 	if col == null:
 		return
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(140.0, 65.0)
+	rect.size = Vector2(44.0, 14.0)
 	col.shape = rect
-	col.scale = Vector2(0.2, 0.2)
-	col.position = Vector2(0.0, 56.0)
+	col.scale = Vector2.ONE
+	col.position = Vector2(0.0, 62.0)
 	_actualizar_profundidad_farolas()
 
 
@@ -153,24 +157,24 @@ func _configurar_farolas_iglesia() -> void:
 	for hijo in cont.get_children():
 		if hijo is Sprite2D:
 			var farola := hijo as Sprite2D
-			var y_pedestal: float = farola.global_position.y + 80.5 * farola.scale.y
+			var y_base: float = farola.global_position.y + 86.5 * farola.scale.y
 			farola.z_index = 5
 			var cuerpo := StaticBody2D.new()
-			cuerpo.position = Vector2(farola.global_position.x, y_pedestal)
+			cuerpo.position = Vector2(farola.global_position.x, y_base - 4.0)
 			var col := CollisionShape2D.new()
 			var rect := RectangleShape2D.new()
-			rect.size = Vector2(28.0 * farola.scale.x, 14.0 * farola.scale.y)
+			rect.size = Vector2(24.0 * farola.scale.x, 6.0)
 			col.shape = rect
 			cuerpo.add_child(col)
 			add_child(cuerpo)
-			_farolas_orden.append({"nodo": farola, "y_corte": y_pedestal})
+			_farolas_orden.append({"nodo": farola, "y_corte": y_base - 0.5})
 	_actualizar_profundidad_farolas()
 
 
 func _actualizar_profundidad_farolas() -> void:
 	if jugador == null:
 		return
-	var y_pies: float = jugador.global_position.y + 18.0
+	var y_pies: float = jugador.global_position.y + 69.0 * jugador.scale.y
 	for item in _farolas_orden:
 		var farola := item["nodo"] as Sprite2D
 		if farola != null and is_instance_valid(farola):
@@ -259,3 +263,59 @@ func _volver_a_calle() -> void:
 	Estado.detener_todos_los_efectos()
 	Estado.regresando_de_iglesia = true
 	Transicion.cambiar_escena("res://calle.tscn", "", 0.6)
+
+
+func _mostrar_nota_pista_guardada() -> void:
+	if Estado.pista_recien_guardada == "":
+		return
+
+	var id_pista: String = Estado.pista_recien_guardada
+	Estado.pista_recien_guardada = ""
+	var titulo: String = Catalogo.PISTAS.get(id_pista, {}).get("titulo", "Nueva Pista")
+
+	var capa := CanvasLayer.new()
+	capa.layer = 20
+	add_child(capa)
+
+	var margen := MarginContainer.new()
+	margen.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	margen.add_theme_constant_override("margin_top", 6)
+	margen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	capa.add_child(margen)
+
+	var centro := CenterContainer.new()
+	centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margen.add_child(centro)
+
+	var panel := PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.modulate.a = 0.0
+
+	var estilo := StyleBoxFlat.new()
+	estilo.bg_color = Color(0.11, 0.09, 0.08, 0.94)
+	estilo.border_color = Color(0.76, 0.65, 0.44, 0.9)
+	estilo.set_border_width_all(1)
+	estilo.set_corner_radius_all(3)
+	estilo.content_margin_left = 8
+	estilo.content_margin_right = 8
+	estilo.content_margin_top = 4
+	estilo.content_margin_bottom = 4
+	panel.add_theme_stylebox_override("panel", estilo)
+	centro.add_child(panel)
+
+	var texto := Label.new()
+	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	texto.custom_minimum_size.x = minf(210.0, get_viewport().get_visible_rect().size.x * 0.75)
+	texto.text = "Nota del diario \nLa pista \"%s\" fue guardada en el diario." % titulo
+	texto.add_theme_color_override("font_color", Color(0.95, 0.9, 0.78))
+	texto.add_theme_font_size_override("font_size", 8)
+	texto.add_theme_constant_override("line_spacing", 2)
+	panel.add_child(texto)
+
+	var tween := create_tween()
+	tween.tween_interval(0.5)
+	tween.tween_property(panel, "modulate:a", 1.0, 0.35)
+	tween.tween_interval(3.2)
+	tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+	tween.tween_callback(capa.queue_free)

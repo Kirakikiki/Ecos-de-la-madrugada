@@ -1,0 +1,75 @@
+# Desenlaces posteriores a la Pantalla de Acusación
+
+~ veredicto
+if Estado.acusado_elegido == "ernesto"
+	=> acusa_ernesto
+elif Estado.acusado_elegido == "gaspar"
+	=> acusa_gaspar
+else
+	=> evaluar_hijo_marta
+
+~ evaluar_hijo_marta
+if Estado.confianza_nino <= 0 and not Estado.autoridades_avisadas
+	=> final_silencio
+elif Estado.marta_confrontada and not Estado.autoridades_avisadas
+	=> final_huida
+elif (Estado.pistas.size() + Estado.hallazgos.size()) >= 6 and Estado.autoridades_avisadas
+	=> final_rescate
+else
+	=> final_tarde
+
+~ final_rescate
+do Estado.reproducir_efecto("sirenas", -12.0)
+Narrador: Las patrullas cortaron por el barrial detrás del patio antes de que él alcanzara a trabar la escalera.
+Narrador: El niño asomó medio cuerpo por el tragaluz astillado y corrió descalzo hacia los faros azules.
+do Estado.detener_efecto("sirenas")
+Narrador: Al hijo de Marta lo sacaron esposado cuando todavía no aclaraba. En la radio, el teléfono de Marta no volvió a sonar nunca.
+do Estado.terminar_juego("rescate")
+=> END
+
+~ final_tarde
+do Estado.reproducir_efecto("viento", -14.0)
+Narrador: Dieron con la puerta baja cuando ya aclaraba sobre los techos, después de perder media hora buscando a ciegas por el callejón.
+Narrador: El muchacho seguía vivo en el rincón más húmedo del sótano, temblando de fiebre y con el brazo vendado a medias.
+Narrador: El rastro del hijo de Marta se perdió monte arriba. El pueblo despertó sabiendo la verdad, pero llegó tarde otra vez.
+do Estado.detener_efecto("viento")
+do Estado.terminar_juego("demasiado_tarde")
+=> END
+
+~ final_huida
+do Estado.reproducir_efecto("viento", -14.0)
+Narrador: Marta escuchó el silencio al otro lado de la línea y entendió todo antes de que colgaras.
+Narrador: Cuando alguien se animó por fin a empujar las latas del fondo, en el sótano solo quedaban un colchón húmedo, una soga suelta y un trapo con migas.
+Narrador: Nadie volvió a ver a Marta ni a su hijo. En la calle del norte, algunas farolas siguen apagándose solas.
+do Estado.detener_efecto("viento")
+do Estado.terminar_juego("huida")
+=> END
+
+~ final_silencio
+do Estado.estatica(-10.0)
+Niño: …Usted tampoco me creyó.
+Niño: Marqué hasta que se me durmieron los dedos… [do Estado.entrecortar_llamada("fuerte", -11.5)][wait=0.5]y al final solo quedó el pitido.
+do Estado.detener_efecto("estatica")
+do Estado.reproducir_efecto("ocupado", -8.0)
+do Estado.terminar_juego("silencio")
+=> END
+
+~ acusa_ernesto
+do Estado.reproducir_efecto("horno", -15.0)
+Narrador: Fueron a buscar a Ernesto cuando todavía tenía las manos blancas de harina frente al horno abierto.
+Narrador: No opuso resistencia. Solo pidió que alguien entrara el canasto vacío antes de que lloviera.
+do Estado.detener_efecto("horno")
+Narrador: Mientras le tomaban declaración por unas huellas de barro ajenas, detrás de la casa vieja cerraron el candado por última vez y se llevaron al niño lejos del pueblo.
+Narrador: Apuntaste al único hombre que dejaba comida afuera para que alguien más resistiera la noche.
+do Estado.terminar_juego("error_ernesto")
+=> END
+
+~ acusa_gaspar
+do Estado.reproducir_efecto("llaves", -11.0)
+Narrador: Detuvieron a Gaspar en mitad de su ronda, con el manojo de llaves municipales colgándole del abrigo.
+Narrador: Admitió haber bajado las cuchillas del alumbrado una por una, pero juró a gritos que lo hacía por miedo a lo que bajaba del monte cuando había luz.
+do Estado.detener_efecto("llaves")
+Narrador: Nadie le creyó a tiempo. Para cuando entendieron que a su llavero le faltaba otra llave muy distinta, el sótano de la casa vieja ya había quedado vacío.
+Narrador: Esa madrugada todas las farolas quedaron encendidas, alumbrando una calle donde ya no quedaba a quién salvar.
+do Estado.terminar_juego("error_gaspar")
+=> END

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cv1vko8x4qjjy"]
 
-[ext_resource type="Texture2D" uid="uid://c4umu0swbjth" path="res://Sprits/Niño/idle.png" id="1_li26f"]
+[ext_resource type="Texture2D" uid="uid://c4umu0swbjth" path="res://Personajes/Sprits/Niño/idle.png" id="1_li26f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gs08a"]
 size = Vector2(208, 398)
