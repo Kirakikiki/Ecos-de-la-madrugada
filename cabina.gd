@@ -1,4 +1,3 @@
-
 extends Node2D
 
 signal contestado
@@ -6,7 +5,12 @@ signal pensamiento_avanzado
 signal caminata_ventana_terminada
 
 const PENSAMIENTOS_NOCHE := {
-	1: "¡Wow! Este caso es grande, conecta muchas cosas… ¡Vamos a averiguarlo!",
+	1: "Demasiadas voces rondando la misma calle… Voy a salir un rato antes de que aclare.",
+	2: "Ese muchacho no se está inventando el frío que tiene. Algo real suena detrás de esa puerta.",
+	3: "Barro fresco, fotos viejas y una casa donde según Marta no va nadie. Alguien me está mintiendo.",
+	4: "Un llavero pesado y una estrella mal tallada. Si miro bien allá afuera, eso tiene dueño.",
+	5: "Nadie guarda tantos secretos gratis. Me queda una última vuelta antes de que amanezca.",
+	6: "Se acabó el turno. Con lo que tengo en esta libreta me toca señalar a alguien.",
 }
 
 const VELOCIDAD_VENTANA := 54.0
@@ -21,6 +25,7 @@ const TEX_LOCUTOR_DERECHA = preload("res://Personajes/Sprits/Aurelio/right.png")
 const TEX_LOCUTOR_IZQUIERDA = preload("res://Personajes/Sprits/Aurelio/left.png")
 
 var esperando: bool = false
+var timbrando: bool = false
 var mostrando_pensamiento: bool = false
 var caminando_ventana: bool = false
 
@@ -42,7 +47,15 @@ func _ready() -> void:
 	$Interfaz/BotonContestar.pressed.connect(contestar)
 	$Interfaz/BotonContestar.hide()
 
-	$Timbre.stream = load("res://audio/sonido_llamada.mp3")
+	if ResourceLoader.exists("res://audio/timbre_radio.wav"):
+		$Timbre.stream = load("res://audio/timbre_radio.wav")
+	else:
+		$Timbre.stream = load("res://audio/sonido_llamada.mp3")
+	$Timbre.volume_db = -3.5
+	$Timbre.finished.connect(func() -> void:
+		if timbrando:
+			$Timbre.play()
+	)
 
 	Estado.estatica_cambio.connect(_on_estatica)
 	Estado.llamada_cortada.connect(_on_llamada_cortada)
@@ -61,10 +74,8 @@ func _ready() -> void:
 # ---------------------------------------------------------
 
 func _secuencia_regreso_cabina() -> void:
-	# Espera a que termine el fundido de entrada.
 	await get_tree().create_timer(0.55).timeout
 
-	# El locutor entra caminando por la ventana.
 	iniciar_entrada_ventana()
 
 	await caminata_ventana_terminada
@@ -102,6 +113,7 @@ func _preparar_locutor(textura: Texture2D, pos: Vector2) -> Sprite2D:
 	Estado.reproducir_efecto("pasos", -11.0)
 	return locutor
 
+
 func _process(delta: float) -> void:
 	if not caminando_ventana:
 		return
@@ -110,8 +122,7 @@ func _process(delta: float) -> void:
 	var derecha = _direccion_ventana > 0
 
 	var velocidad: float = VELOCIDAD_VENTANA if derecha else VELOCIDAD_ENTRADA_VENTANA
-	var paso: float = PASO_FRAME_DERECHA if  derecha else PASO_FRAME_IZQUIERDA
-	
+	var paso: float = PASO_FRAME_DERECHA if derecha else PASO_FRAME_IZQUIERDA
 
 	locutor.position.x += float(_direccion_ventana) * velocidad * delta
 
@@ -184,17 +195,19 @@ func contestar() -> void:
 		return
 
 	esperando = false
+	timbrando = false
 
 	$Interfaz/BotonContestar.hide()
 	$Timbre.stop()
 
+	Estado.iniciar_linea_telefonica()
 	contestado.emit()
 
 
 func esperar_llamada() -> void:
+	timbrando = true
 	$Timbre.play()
 
-	# La primera vez, el locutor explica qué hacer.
 	if not Estado.tutorial_visto:
 		Estado.tutorial_visto = true
 
@@ -266,6 +279,7 @@ func transmitir() -> void:
 		)
 
 		await DialogueManager.dialogue_ended
+		Estado.cerrar_linea_telefonica()
 
 	await terminar_noche()
 
@@ -310,7 +324,6 @@ func mostrar_pensamiento_noche() -> void:
 	nube.scale = Vector2(0.88, 0.88)
 	nube.show()
 
-	# Aparición de la nube.
 	var t := create_tween().set_parallel(true)
 
 	t.tween_property(
@@ -331,14 +344,12 @@ func mostrar_pensamiento_noche() -> void:
 
 	await get_tree().create_timer(0.3).timeout
 
-	# Espera a que el jugador pulse una tecla o haga clic.
 	mostrando_pensamiento = true
 
 	await pensamiento_avanzado
 
 	mostrando_pensamiento = false
 
-	# Desvanecimiento suave de la nube.
 	var t_salida := create_tween()
 
 	t_salida.tween_property(
@@ -356,13 +367,11 @@ func mostrar_pensamiento_noche() -> void:
 # ---------------------------------------------------------
 
 func iniciar_caminata_ventana() -> void:
-
 	_direccion_ventana = 1
 	_preparar_locutor(TEX_LOCUTOR_DERECHA, Vector2(77.5, 53.6))
 
 
 func iniciar_entrada_ventana() -> void:
-
 	_direccion_ventana = -1
 	_preparar_locutor(TEX_LOCUTOR_IZQUIERDA, Vector2(262.0, 53.6))
 
@@ -372,36 +381,27 @@ func iniciar_entrada_ventana() -> void:
 # ---------------------------------------------------------
 
 func terminar_noche() -> void:
-	# Apaga la transmisión.
 	apagar_on_air()
 
-	# Detiene los sonidos activos.
+	timbrando = false
+	Estado.cerrar_linea_telefonica(false)
 	Estado.detener_efecto("estatica")
 
 	$Timbre.stop()
 	if Estado.musica_actual not in Estado.MUSICAS_CONTINUAS:
 		Estado.detener_musica()
 
-	# Efecto de apagado de la radio.
 	Estado.reproducir_efecto("apagado", -8.0)
 
-	# Muestra el pensamiento del locutor.
 	await mostrar_pensamiento_noche()
 
-	# Si terminó la última noche, resuelve el final correspondiente.
 	if Estado.noche >= 6:
 		await get_tree().create_timer(0.9).timeout
 		Estado.ir_a_final()
-
 	else:
-		# El locutor pasa caminando detrás de la ventana.
 		iniciar_caminata_ventana()
 		await caminata_ventana_terminada
-
-		# Espera para permitir que se vea la caminata.
 		await get_tree().create_timer(0.3).timeout
-
-		# Pasa a la calle para comenzar la investigación.
 		Estado.ir_a_exploracion(1.6)
 
 
@@ -414,5 +414,7 @@ func _on_estatica(intensidad: float) -> void:
 
 
 func _on_llamada_cortada() -> void:
+	timbrando = false
 	$Timbre.stop()
+	Estado.cerrar_linea_telefonica(false)
 	Estado.detener_efecto("estatica")

@@ -1,40 +1,41 @@
-# Noche 5 - Se abren las contradicciones de Marta
+# Noche 5 - Puertas cerradas (sin spoilers, pistas cruzadas)
 # Orden: Marta - niño
 
 ~ llamada_marta
 do Estado.cambiar_musica("tension")
 do Estado.reproducir_efecto("respiracion", -16.0)
-Marta: Me dijeron que está haciendo preguntas sobre la [wave][url=casa]casa vieja[/url][/wave].
-- Usted dijo que hacía años que no iba allí.
-	Marta: Y es verdad. No entiendo por qué insiste.
+Marta: Me contaron que anduvo alumbrando cerca de la [wave][url=casa]casa[/url][/wave] vieja, locutor. ¿Qué busca usted allá?
+- Usted misma me aseguró que por esa propiedad no iba nadie hace años.
+	Marta: Y no le mentí. Que los vecinos inventen sombras detrás de las cercas no es culpa mía.
 	do Estado.agregar_pista("marta_contradice")
 	=> marta_confrontacion
-- El niño describió una marca que coincide con esa casa.
-	Marta: Hay muchas casas con marcas antiguas. No puede acusarme por eso.
+- La marca tallada en esa madera coincide con lo que vio el niño. [if "estrella_torcida" in Estado.pistas or Estado.tiene_hallazgo("tabla_estrella")]
+	Marta: Media loma tiene maderas marcadas desde que éramos muchachos. Con eso no puede señalar a nadie.
 	=> marta_confrontacion
-- ¿Su hijo conoce ese lugar?
-	Marta: …Lo conocía cuando era pequeño. Eso no significa nada.
+- ¿Su hijo sabía cómo entrar a ese terreno?
+	Marta: …Jugaba por ahí de chico, como tantos otros. Eso no prueba absolutamente nada.
 	do Estado.agregar_pista("hijo_conoce_casa")
 	=> marta_confrontacion
-- (silencio)
-	Marta: ¿No va a decir nada? …Entonces ya lo sabe.
+- (Silencio sostenido)
+	Marta: ¿No me va a contestar? …Claro. Usted ya se armó su propia película en la cabeza.
 	do Estado.agregar_pista("marta_se_delata")
 	=> marta_confrontacion
 
 ~ marta_confrontacion
-Marta: Usted no sabe lo que ha pasado en esta familia.
-Marta: Mi hijo no es una mala persona. Solo… ha cometido [wave][url=errores]errores[/url][/wave].
-- ¿Qué clase de errores?
-	Marta: No voy a hablar de eso por teléfono.
+Marta: Óigame una cosa: usted no tiene idea de lo que cuesta sostener un techo sola en este pueblo.
+Marta: Uno cría como puede, ¿me entiende? [do Estado.entrecortar_llamada("suave", -10.0)]Que alguien cometa [wave][url=errores]errores[/url][/wave] por miedo no lo convierte en un monstruo.
+- ¿De qué errores me está hablando, Marta?
+	Marta: De cosas que no se ventilan por un micrófono a las cuatro de la mañana.
 	=> marta_fin
-- ¿Está intentando protegerlo?
-	Marta: ¡No! Estoy intentando encontrarlo.
+- ¿Está tapando a alguien aunque haya un niño de por medio?
+	Marta: ¡Yo no estoy tapando ningún crimen! Estoy tratando de que nadie termine arruinado para siempre.
 	do Estado.cambiar_credibilidad(1)
 	=> marta_fin
 
 ~ marta_fin
-Marta: No vuelva a llamar a esa casa.
+Marta: Hágame caso por su bien: no vuelva a acercarse a esa cerca.
 do Estado.reproducir_efecto("colgar", -4.0)
+do Estado.entrecortar_llamada("rafaga", -13.0)
 do Estado.reproducir_efecto("ocupado", -10.0)
 do Estado.marta_confrontada = true
 do Estado.detener_efecto("respiracion")
@@ -42,26 +43,28 @@ do Estado.detener_efecto("respiracion")
 
 ~ llamada_nino
 do Estado.cambiar_musica("tension")
-do Estado.estatica(-10.0)
-Niño: Ya sé quién era.
-- ¿Quién te llevó?
-	Niño: El hijo de la señora que vino a la radio. La que preguntaba por su hijo.
-	do Estado.agregar_pista("hijo_de_marta")
+do Estado.estatica(-11.0)
+Niño: Señor… hace un rato él no estaba solo arriba. Se oían dos voces discutiendo bajito detrás de la puerta.
+- ¿Pudiste entender de qué hablaban?
+	Niño: La otra voz era de mujer. Sonaba como llorando… le decía que en la calle ya andaban preguntando cosas y que ella no iba a poder taparlo más.
+	Niño: Él la mandó a callar. Le dijo que mientras las lámparas del camino viejo siguieran apagadas, nadie iba a asomarse por este fondo.
+	do Estado.agregar_pista("discusion_arriba")
 	=> nino_confirma
-- ¿Estás seguro?
-	Niño: Escuché que ella lo llamó por su nombre. Él le dijo que no debía hablar conmigo.
-	do Estado.agregar_pista("hijo_de_marta")
+- ¿Escuchaste cómo se llamaban o viste algo cuando se fueron?
+	Niño: Hablaban entre dientes, [do Estado.entrecortar_llamada("rafaga", -13.0)][wait=0.35]no alcancé a oír ningún nombre. Pero cuando abrieron un segundo arriba me llegó olor a humo viejo y a tierra mojada.
+	Niño: Y mire… en el primer escalón dejaron un pan todavía tibio, envuelto en un trapo blanco.
+	do Estado.agregar_pista("pan_escalon")
 	=> nino_confirma
-- (silencio)
-	Niño: …Por favor, no me deje solo ahora.
+- (Silencio)
+	Niño: …Dígame algo aunque sea bajito. No me deje solo justo hoy.
 	do Estado.cambiar_confianza_nino(-1)
 	=> nino_confirma
 
 ~ nino_confirma
 do Estado.reproducir_efecto("pasos", -10.0)
 do Estado.reproducir_efecto("puerta", -8.0)
-Niño: Creo que ella sabe dónde estoy.
-Niño: Por favor, no deje que vuelva.
+Niño: Hay más gente allá afuera que sabe que estoy encerrado… y aun así ninguno bajó a quitar la tranca.
+Niño: Si no da con esta puerta hoy, [do Estado.entrecortar_llamada("suave", -9.0)][wait=0.3]creo que me van a sacar de aquí antes de que salga el sol.
 do Estado.detener_efecto("estatica")
 do Estado.detener_efecto("pasos")
 do Estado.detener_efecto("puerta")

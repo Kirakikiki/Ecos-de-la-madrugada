@@ -23,7 +23,7 @@ var mirando = "abajo"
 
 func _ready():
 	add_to_group("jugador") #esto es para que las pistas decten al personaje
-	animationPlayer.play("abajo")
+	animationPlayer.play("idle")
 
 func _physics_process(_delta: float) -> void:
 	var dir = Input.get_vector("move_left", "move_right", "move_up","move_down")

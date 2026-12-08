@@ -506,35 +506,23 @@ id = "llaves_farolero"
 position = Vector2(557, 157)
 id = "migas_sendero"
 
+[node name="Pista10" parent="." unique_id=1894523107 instance=ExtResource("14_r5cip")]
+position = Vector2(1245, 165)
+id = "tabla_estrella"
+
 [node name="HabitantesCalleIglesia" type="Node2D" parent="." unique_id=236806777]
 
 [node name="Rosa" parent="HabitantesCalleIglesia" unique_id=570273804 instance=ExtResource("15_rosa")]
 position = Vector2(416, 182)
-escala_sprite = null
 direccion_inicial = "izquierda"
 patrulla_offset = Vector2(64, 0)
 velocidad_patrulla = 16.0
-pausa_min = null
-pausa_max = null
-tiene_farol = null
-color_farol = null
-energia_farol = null
-modo_tragaluz = null
-usar_z_dinamico = null
 
 [node name="Julian" parent="HabitantesCalleIglesia" unique_id=252689432 instance=ExtResource("16_julian")]
 position = Vector2(560, 272)
-escala_sprite = null
 direccion_inicial = "derecha"
 patrulla_offset = Vector2(108, 0)
 velocidad_patrulla = 21.0
-pausa_min = null
-pausa_max = null
-tiene_farol = null
-color_farol = null
-energia_farol = null
-modo_tragaluz = null
-usar_z_dinamico = null
 
 [node name="EncapuchadoCalle" parent="HabitantesCalleIglesia" unique_id=1549229106 instance=ExtResource("17_encapuchado")]
 position = Vector2(1188, 254)
@@ -543,23 +531,10 @@ patrulla_offset = Vector2(40, 0)
 velocidad_patrulla = 11.0
 pausa_min = 3.5
 pausa_max = 6.0
-tiene_farol = null
-color_farol = null
-energia_farol = null
-modo_tragaluz = null
-usar_z_dinamico = null
 
 [node name="NinoTragaluz" parent="HabitantesCalleIglesia" unique_id=78697500 instance=ExtResource("18_nino_tragaluz")]
 z_index = 2
 position = Vector2(1316, 138)
-direccion_inicial = null
-patrulla_offset = null
-velocidad_patrulla = null
-pausa_min = null
-pausa_max = null
-tiene_farol = null
-color_farol = null
-energia_farol = null
 usar_z_dinamico = false
 [node name="Visor" parent="." unique_id=895786614 instance=ExtResource("16_j2b18")]
 visible = false

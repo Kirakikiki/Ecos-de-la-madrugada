@@ -1,7 +1,7 @@
 ~ sin_rumbo
-Locutor: Miré un poco de todo y no terminé de entender nada.
-Locutor: Cada voz tenía su pedazo de verdad, pero nunca junté dos pedazos.
-Locutor: Amaneció. El niño no apareció y las farolas siguieron apagándose.
+Locutor: Alumbré un poco en cada esquina y me quedé en la orilla de todo.
+Locutor: Cada llamada traía una astilla cierta, pero nunca supe juntar dos sobre la mesa.
+Locutor: Se me vino encima la mañana. El niño no apareció y allá afuera cayeron otras dos farolas.
 do! cruzar_imagenes()
-Locutor: [wait=3.6]Mañana volverán a llamar. Y yo volveré a escuchar, esta vez con más cuidado.
+Locutor: [wait=3.6]Esta noche volverá a sonar el timbre. Y acá voy a estar, escuchando mejor que ayer.
 => END

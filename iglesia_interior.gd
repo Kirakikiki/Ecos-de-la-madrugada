@@ -16,8 +16,8 @@ var _indice_nota: int = 0
 var _tween_pensamiento: Tween = null
 
 const NOTAS_ALTAR := [
-	"El libro del altar está abierto en una fecha arrancada... Alguien anotó en el margen: '3:12, no mires atrás'.",
-	"Desde aquí se oyen los engranajes del reloj gigante allá arriba, trabados como si el tiempo se hubiera detenido a la fuerza.",
+	"El libro mayor del altar quedó abierto donde arrancaron una hoja… En el margen alguien apretó el lápiz: «3:12, no mires hacia atrás».",
+	"Arriba, detrás del rosetón, truenan secos los dientes del reloj grande, trabados como si alguien hubiera metido un hierro en la maquinaria.",
 ]
 
 
@@ -75,10 +75,10 @@ func _ajustar_colision_pies_jugador() -> void:
 	if col == null:
 		return
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(140.0, 65.0)
+	rect.size = Vector2(44.0, 14.0)
 	col.shape = rect
-	col.scale = Vector2(0.2, 0.2)
-	col.position = Vector2(0.0, 56.0)
+	col.scale = Vector2.ONE
+	col.position = Vector2(0.0, 62.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:

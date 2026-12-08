@@ -1,14 +1,23 @@
 extends Node2D
 
+const MAPAS = {
+	"iglesia" : preload("res://calle_iglesia_deco.tscn"),
+	"principal" : preload("res://calle_deco.tscn")
+}
+
 @export var ESCENA_PROYECTIL: PackedScene
 @export var duracion = 15.0                 # segundos que hay que sobrevivir
 @export var vidas = 3                       # golpes que aguanta el jugador
 @export var distancia = 140.0               # distancia en X del villano al jugador
+@export var distancia_min = 90.0			# mas cerca que esto el villano retrocede
+@export var velocidad_villano = 45.0
+@export var margen = 16.0
 
 @onready var encapuchado = $Encapuchado
 @onready var lanzar: Timer = $Lanzar               # temporizador entre lanzamientos
 @onready var etiqueta: Label = %Etiqueta           # texto de vidas y tiempo
 
+var limites = Rect2(0, 0, 1000, 300)   # se sobre escribe con el mapa
 var jugador : CharacterBody2D  # Aurelio se busca por grupo
 var linterna : PointLight2D    # luz dentro de Aurelio
 var tiempo = 0.0               # segundos transcurridos
@@ -26,12 +35,33 @@ func _ready():
 	lanzar.wait_time = confReto.get("intervalo", lanzar.wait_time)
 	velocidadPiedra = confReto.get("velocidad", velocidadPiedra)
 	
+	#MAPA CORRECTO
+	var clave : String = Estado.calle_actual
+	if MAPAS.has(clave):
+		var mapa: Node2D = MAPAS[clave].instantiate()
+		add_child(mapa)
+		move_child(mapa, 0) # detras de todo queda el mapa 
+		var lim = mapa.get_node_or_null("Limites") as ReferenceRect
+		if lim:
+			limites = lim.get_global_rect()
+	
 	jugador = get_tree().get_first_node_in_group("jugador") as CharacterBody2D   # Busca a Aurelio por el grupo
 	if jugador == null:  # si no lo encuentra
 		push_error("Reto: no hay ningun nodo en el grupo 'jugador'") # avisa en la consola
 		return # no sigue para evitar mas errores
 		
-	jugador.global_position = Estado.posicionPista 
+	# Mantiene a Aurelio y al Encapuchado (x + distancia) dentro de los límites jugables de reto.tscn
+	jugador.global_position = Vector2(
+		clampf(Estado.posicionPista.x, limites.position.x + margen, limites.end.x - margen - distancia_min),
+		clampf(Estado.posicionPista.y, limites.position.y + margen, limites.end.y - margen)
+	)
+	
+	var cam = jugador.get_node_or_null("Camera2D") as Camera2D
+	if cam:
+		cam.limit_left = int(limites.position.x)
+		cam.limit_top = int(limites.position.y)
+		cam.limit_right = int(limites.end.x)
+		cam.limit_bottom = int(limites.end.y)
 	
 	linterna = jugador.get_node_or_null("Linterna") as PointLight2D # busca la linterna dentro de Aurelio
 	if linterna: # si existe
@@ -53,8 +83,28 @@ func _process(delta):
 	
 	etiqueta.text = "Vidas: %d    Tiempo: %d" % [vidas, ceili(duracion - tiempo)]  # Actualiza el texto
 	
-	var y_actual = encapuchado.global_position.y # altura actual del villano
-	encapuchado.global_position.y = lerpf(y_actual, jugador.global_position.y, 0.03) # sigue despacio a aurelio
+	# Aurelio no puede acorralar al villano
+	jugador.global_position.x = minf(jugador.global_position.x, limites.end.x - margen - distancia_min)
+	
+	# Movimiento en X: mantiene la distancia
+	var vx: float = encapuchado.global_position.x
+	var dx: float = vx - jugador.global_position.x     #positivo = villano a la derecha
+	
+	var objetivo_x = vx
+	var vel = velocidad_villano
+	if dx < distancia_min:
+		objetivo_x = jugador.global_position.x + distancia_min
+		vel *= 1.6 # retrocede mas rapido
+	elif dx > distancia:
+		objetivo_x = jugador.global_position.x + distancia
+	
+	objetivo_x = minf(objetivo_x, limites.end.x - margen)
+	encapuchado.global_position.x = move_toward(vx, objetivo_x, vel * delta)
+	
+	#Moviemiento en y : sigue el carril de aurelio
+	var y_actual: float = encapuchado.global_position.y
+	var y_obj: float = clampf(jugador.global_position.y, limites.position.y + margen, limites.end.y - margen )
+	encapuchado.global_position.y = lerpf(y_actual, y_obj, 1.0 - exp(-2.0 * delta))
 	
 	if tiempo >= duracion: # si aguanto todo el tiempo
 		_terminar(true) # gana

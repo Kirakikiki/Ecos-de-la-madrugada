@@ -119,6 +119,18 @@ layout_mode = 2
 [node name="SlotPalabra10" parent="Control/MarginContainer/Panel/HBoxContainer/Palabras/VBoxContainer/Grid" unique_id=787269356 instance=ExtResource("2_tr4tx")]
 layout_mode = 2
 
+[node name="SlotPalabra11" parent="Control/MarginContainer/Panel/HBoxContainer/Palabras/VBoxContainer/Grid" unique_id=787269357 instance=ExtResource("2_tr4tx")]
+layout_mode = 2
+
+[node name="SlotPalabra12" parent="Control/MarginContainer/Panel/HBoxContainer/Palabras/VBoxContainer/Grid" unique_id=787269358 instance=ExtResource("2_tr4tx")]
+layout_mode = 2
+
+[node name="SlotPalabra13" parent="Control/MarginContainer/Panel/HBoxContainer/Palabras/VBoxContainer/Grid" unique_id=787269359 instance=ExtResource("2_tr4tx")]
+layout_mode = 2
+
+[node name="SlotPalabra14" parent="Control/MarginContainer/Panel/HBoxContainer/Palabras/VBoxContainer/Grid" unique_id=787269360 instance=ExtResource("2_tr4tx")]
+layout_mode = 2
+
 [node name="Pistas" type="PanelContainer" parent="Control/MarginContainer/Panel/HBoxContainer" unique_id=2044505726]
 layout_mode = 2
 size_flags_horizontal = 3

@@ -85,8 +85,8 @@ func _sentarse() -> void:
 	t.tween_property(_jugador, "global_position", pos_asiento, 0.18).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 	var anim := _jugador.get_node_or_null("AnimationPlayer") as AnimationPlayer
-	if anim != null and anim.has_animation("arriba"):
-		anim.play("arriba")
+	if anim != null and anim.has_animation("up"):
+		anim.play("up")
 
 	# Eleva suavemente la cámara para contemplar la iglesia y el reloj 3:12 desde la banca
 	var cam := _jugador.get_node_or_null("Camera2D") as Camera2D

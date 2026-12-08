@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d2iie3ek0j07x"
+path="res://.godot/imported/final_acusacion.dialogue-7c3876b29cd35c9d0b27785d73243da0.tres"
+
+[deps]
+
+source_file="res://dialogos/final_acusacion.dialogue"
+dest_files=["res://.godot/imported/final_acusacion.dialogue-7c3876b29cd35c9d0b27785d73243da0.tres"]
+
+[params]
+
+defaults=true
