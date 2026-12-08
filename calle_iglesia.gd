@@ -38,6 +38,9 @@ func _ready() -> void:
 	elif Estado.regresando_de_parque:
 		Estado.regresando_de_parque = false
 		jugador.global_position = Vector2(764.0, 162.0)
+	elif Estado.regresando_de_casa_abandonada:
+		Estado.regresando_de_casa_abandonada = false
+		jugador.global_position = Vector2(1271.0, 168.0)
 	elif Estado.posicion_retorno_reto != Vector2.ZERO:
 		jugador.global_position = Estado.posicion_retorno_reto
 		Estado.posicion_retorno_reto = Vector2.ZERO
@@ -224,17 +227,13 @@ func _mostrar_pensamiento(texto: String) -> void:
 
 
 func _examinar_casa_abandonada() -> void:
-	if ResourceLoader.exists("res://audio/efectos_dialogos/tres_golpes.wav") and _indice_nota_casa == 1:
-		var sfx := AudioStreamPlayer.new()
-		sfx.stream = load("res://audio/efectos_dialogos/tres_golpes.wav")
-		sfx.volume_db = -14.0
-		sfx.finished.connect(sfx.queue_free)
-		add_child(sfx)
-		sfx.play()
-	else:
-		Estado.reproducir_efecto("puerta", -12.0)
-	_mostrar_pensamiento(NOTAS_CASA_ABANDONADA[_indice_nota_casa])
-	_indice_nota_casa = (_indice_nota_casa + 1) % NOTAS_CASA_ABANDONADA.size()
+	if _saliendo:
+		return
+	_saliendo = true
+	aviso_casa.hide()
+	Estado.detener_todos_los_efectos()
+	Estado.reproducir_efecto("puerta", -6.0)
+	Transicion.cambiar_escena("res://casa_abandonada_interior.tscn", "Interior de la casa abandonada", 0.65)
 
 
 func _entrar_a_iglesia() -> void:
