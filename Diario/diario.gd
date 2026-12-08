@@ -1,13 +1,31 @@
 extends CanvasLayer
 
+const DialogoCalleUI = preload("res://Personajes/dialogo_calle_ui.gd")
+const ESCENAS_SIN_DIARIO: Array[String] = [
+	"res://pantalla_inicio.tscn",
+	"res://reto.tscn",
+	"res://reto_cruce.tscn",
+	"res://final_apagon.tscn",
+	"res://final_sin_rumbo.tscn",
+	"res://final_placeholder.tscn",
+]
+
 # Lo que se lee al elegir una palabra. Agrega las de cada noche.
 const NOTAS = {
-	"panes": "Ernesto hornea cuarenta panes que nadie compra. Cada mañana desaparecen.",
-	"campanas": "Ernesto oye campanas a las seis. Dice que será el viento.",
-	"luz": "La noche del apagón no solo se fue la luz.",
-	"gente": "También desapareció gente, y nadie preguntó.",
-	"farolas": "Una farola de la calle de las Farolas, la número 7, se apagó primero.",
-	"mano": "Gaspar vio a alguien bajo la farola 7 con una mano levantada.",
+	"panes": "Ernesto hornea cuarenta piezas que nadie compra; al amanecer el canasto aparece vacío.",
+	"campanas": "Ernesto jura oír campanadas a las seis, aunque las atribuye al viento en la torre.",
+	"luz": "Aquella madrugada de las 3:12 el corte dejó a ciegas todas las manzanas de golpe.",
+	"gente": "Con el apagón también faltaron vecinos en sus casas, y el pueblo eligió callar.",
+	"farolas": "La lámpara número siete, en la calle de las Farolas, fue la primera en caer.",
+	"mano": "Gaspar distinguió a alguien parado bajo el poste siete con una mano alzada en lo oscuro.",
+	"puerta": "El niño vio filtrarse luz bajo la puerta del encierro justo antes de oír que arrastraban algo pesado.",
+	"farola": "El poste siete tiene una muesca fresca de herramienta metálica a media altura.",
+	"barro": "Amaneció arcilla rojiza del camino viejo frente al escalón de la panadería.",
+	"fotografia": "Rosa conserva una toma previa al apagón donde asoma alguien junto a la casa clausurada.",
+	"rendija": "Por entre las tablas el niño vio una estrella torcida tallada y oyó un llavero pesado.",
+	"torre": "Un hombre alto se detuvo bajo la farola apagada mirando fijo hacia el reloj de la torre.",
+	"casa": "Al fondo del camino viejo queda una casa familiar tapiada donde Marta asegura que no va nadie.",
+	"errores": "Marta perdió la calma al defender a su hijo: dice que solo ha cometido errores por miedo.",
 }
 
 @onready var grid: GridContainer = %Grid
@@ -65,8 +83,20 @@ func _input(event):
 		get_viewport().set_input_as_handled()
 		_pasarHoja(1)
 
-func abrir():
+func _puede_abrir() -> bool:
 	if get_tree().paused:
+		return false
+	if Transicion.esta_ocupado():
+		return false
+	if DialogoCalleUI.esta_abierto():
+		return false
+	var escena: Node = get_tree().current_scene
+	if escena == null or escena.scene_file_path in ESCENAS_SIN_DIARIO:
+		return false
+	return true
+
+func abrir():
+	if not _puede_abrir():
 		return
 	#abrir en la ultima pista encontrada
 	indice = maxi(Estado.hallazgos.size() -1, 0)
@@ -120,7 +150,7 @@ func _mostrarHoja(i : int):
 	if total == 0:
 		titulo_pista.text = ""
 		imagen.texture = null
-		texto.text = "Aun no has examinado ninguna pista"
+		texto.text = "Aún no has examinado ninguna pista."
 		anterior.disabled = true
 		siguiente.disabled = true
 		return

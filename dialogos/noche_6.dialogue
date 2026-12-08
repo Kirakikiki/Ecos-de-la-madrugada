@@ -1,84 +1,54 @@
-# Noche 6 - La última transmisión
+# Noche 6 - La última transmisión (clímax previo a la pantalla de acusación)
 # Orden: final_marta - final_nino
 
 ~ llamada_final_marta
 do Estado.cambiar_musica("amenaza")
-Marta: No llame a nadie. Puedo explicarlo.
-- Su hijo tiene al niño.
-	Marta: Yo no quería que llegara tan lejos. Solo quería evitar que todo se destruyera.
+do Estado.reproducir_efecto("interferencia", -22.0)
+do Estado.entrecortar_llamada("rafaga", -12.5)
+Marta: No mande patrullas a lo loco todavía, locutor. Escúcheme diez segundos antes de tocar nada.
+- Usted sabe perfectamente qué hay debajo de esa casa, Marta.
+	Marta: Subí hace media hora porque no aguantaba más la duda… Vi el candado viejo cambiado, barro fresco en las tablas y una lámpara apagada tirada entre la maleza.
+	Marta: Se me heló la sangre, créame. Yo jamás quise que esto terminara así.
 	=> marta_final
-- ¿Por qué lo protegió?
-	Marta: Porque es mi hijo. Pensé que podía detenerlo antes de que alguien saliera herido.
+- ¿Todavía piensa seguir cubriendo al responsable?
+	Marta: Desde aquella noche de las tres y doce aquí todo el mundo cuida a los suyos callándose la boca. Yo pensé que alcanzaba a arreglarlo sola antes de que lastimaran a alguien.
 	=> marta_final
-- (silencio)
-	Marta: …Entonces escuche. Solo escuche.
+- (Silencio frío)
+	Marta: …Bueno, júzgueme todo lo que quiera después, pero anote esto ahora.
 	=> marta_final
 
 ~ marta_final
-Marta: Si todavía hay tiempo, búsquelo detrás de la casa. Hay una entrada que da al sótano.
+Marta: Si va a mandar gente, que no pierdan tiempo golpeando al frente. Detrás del patio hay una puerta baja cubierta con latas: esa da directo a la escalera del sótano.
 do Estado.marcar_lugar("sotano_casa_vieja", "examinable")
+do Estado.entrecortar_llamada("fuerte", -11.5)
+do Estado.detener_efecto("interferencia")
 => END
 
 ~ llamada_final_nino
 do Estado.cambiar_musica("tension")
-do Estado.estatica(-8.0)
-Niño: ¿Sigue ahí? Ya no puedo esperar mucho.
-- Vamos a buscarte. Necesito que te alejes de la puerta.
+do Estado.estatica(-9.0)
+do Estado.entrecortar_llamada("rafaga", -12.5)
+Niño: ¿Está ahí…? Arriba están moviendo cajas a toda prisa. Creo que ya viene por mí.
+- Ya va ayuda en camino. Aléjate de la escalera ahora mismo.
 	do Estado.reproducir_efecto("ventana", -6.0)
-	Niño: Hay una ventana pequeña. Puedo intentar abrirla.
+	Niño: Estoy subido al cajón, empujando el marco chiquito de arriba… Parece que un clavo ya cedió.
 	do Estado.avisar_autoridades()
-	=> final_decision
-- ¿Puedes decirme si estás herido?
-	Niño: Me duele el brazo, pero puedo caminar.
+	do Estado.reproducir_efecto("sirenas", -7.0)
+	Niño: Espere… [do Estado.entrecortar_llamada("suave", -9.5)][wait=0.35]se oye un ruido afuera en la loma. ¿Esos son los suyos?
+	=> cierre_final_nino
+- ¿Estás lastimado? Dime si puedes moverte bien.
+	Niño: Tengo el brazo entumido y raspado, pero si abren corro sin mirar atrás.
 	do Estado.avisar_autoridades()
-	=> final_decision
-- (silencio)
-	Niño: …¿Hola? ¿Hola?
+	do Estado.reproducir_efecto("sirenas", -7.0)
+	Niño: Oigo sirenas allá lejos… [do Estado.entrecortar_llamada("suave", -9.5)][wait=0.35]Dígales que se apuren, que ya destrabaron la puerta de arriba.
+	=> cierre_final_nino
+- (No responder)
+	Niño: …¿Aló? [do Estado.entrecortar_llamada("fuerte", -11.0)][wait=0.5]¿Señor, me dejó solo…? [wait=0.4]¿Aló?
 	do Estado.cortar_llamada()
 	do Estado.cambiar_confianza_nino(-2)
-	=> resolver_final
+	do Estado.reproducir_efecto("ocupado", -9.0)
+	=> cierre_final_nino
 
-~ final_decision
-do Estado.reproducir_efecto("sirenas", -6.0)
-Niño: Escucho sirenas… ¿son ustedes?
-=> resolver_final
-
-~ resolver_final
+~ cierre_final_nino
 do Estado.detener_efecto("estatica")
-if Estado.final_alternativo() != ""
-	=> END
-if Estado.confianza_nino <= 0 and not Estado.autoridades_avisadas
-	=> final_4_ultima_llamada
-elif Estado.marta_confrontada and not Estado.autoridades_avisadas
-	=> final_3_huida
-elif Estado.pistas.size() >= 6 and Estado.autoridades_avisadas
-	=> final_1_rescate
-else
-	=> final_2_tarde
-
-~ final_1_rescate
-Narrador: Las sirenas llegaron a tiempo. El niño salió por la ventana pequeña y corrió hacia las luces.
-Narrador: El hijo de Marta fue detenido esa misma madrugada. Marta no volvió a llamar.
-do Estado.terminar_juego("rescate")
 => END
-
-~ final_2_tarde
-Narrador: Encontraron al niño en el sótano, vivo pero herido. Tardaron demasiado en entender las pistas.
-Narrador: Cuando la verdad salió a la luz, ya era de día en el pueblo.
-do Estado.terminar_juego("demasiado_tarde")
-=> END
-
-~ final_3_huida
-Narrador: Marta esperó a que usted colgara. Esa noche la casa vieja quedó vacía.
-Narrador: El caso sigue abierto. Algunas luces del pueblo siguen apagándose.
-do Estado.terminar_juego("huida")
-=> END
-
-~ final_4_ultima_llamada
-Niño: …Usted no contestó.
-Niño: Yo seguí llamando. Hasta que ya no hubo nadie.
-do Estado.reproducir_efecto("ocupado", -8.0)
-do Estado.terminar_juego("silencio")
-
-=> END
-

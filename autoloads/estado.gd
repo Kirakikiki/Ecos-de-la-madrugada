@@ -1,4 +1,3 @@
-
 extends Node
 
 signal musica_cambio(nombre)
@@ -14,6 +13,7 @@ const ESCENA_EXPLORACION = "res://calle.tscn"
 const ESCENA_RETO = "res://reto.tscn"
 const PA_MAXIMO = 3
 const CONFIANZA_INICIAL = 2
+const BUS_LLAMADA = "LlamadaRadio"
 
 const MUSICAS_CONTINUAS: Array[String] = ["calma"]
 const RUTAS_MUSICA: Dictionary = {
@@ -21,6 +21,17 @@ const RUTAS_MUSICA: Dictionary = {
 	"tension": "res://audio/tension.mp3",
 	"amenaza": "res://audio/amenaza.mp3",
 }
+
+const EFECTOS_LINEA_TELEFONICA := [
+	"estatica",
+	"interferencia",
+	"entrecorte",
+	"ocupado",
+	"colgar",
+	"respiracion",
+	"linea_telefonica",
+	"abrir_linea"
+]
 
 const ORDEN = {
 	1: ["ernesto", "rosa", "gaspar", "marta", "nino"],
@@ -33,49 +44,48 @@ const ORDEN = {
 
 const MONOLOGOS_A_CALLE = {
 	1: [
-		"Cinco llamadas, cinco voces. Ninguna cuenta la misma historia.",
-		"Una madre busca a su hijo. Un niño me pidió ayuda desde un lugar oscuro. Quiero creer que es el mismo.",
-		"Nadie más los escuchó. En esta ciudad ya no escucha nadie: solo yo los oigo a todos.",
-		"Lo que me cuentan se queda anotado, y lo anotado se enciende en la calle.",
-		"Pero la gente miente, recuerda mal o se calla. No le creeré a nadie solo por cómo suena.",
-		"Saldré a mirar con mis propios ojos, y sacaré mis propias conclusiones.",
-		"Hasta el amanecer tengo tres luces. Cada pista que examine apagará una, a veces dos."
+		"Cinco llamadas, cinco historias sueltas en la misma madrugada.",
+		"Una mujer pregunta por su hijo sin atreverse a dar el nombre. Un niño susurra encerrado bajo llave. Cuesta no pensar que hablamos de la misma silla vacía.",
+		"En este pueblo nadie oye a nadie, salvo el tonto que se queda frente al micrófono.",
+		"Lo que me sueltan al aire termina apuntado en mi libreta; ahora toca ver qué dejaron tirado afuera.",
+		"La gente miente por miedo, por vergüenza o por costumbre. Los objetos en la calle no tienen ese problema.",
+		"Me quedan tres golpes de linterna antes de que aclare. Más me vale elegir bien dónde alumbro."
 	],
 	2: [
-		"El niño sigue vivo. Eso, al menos, lo sé.",
-		"Pero lo que me cuentan es miedo, y el miedo exagera. Los objetos no.",
-		"Las voces me dan el rumbo. Lo que encuentre tendré que juzgarlo yo."
+		"El niño sigue entero. Con eso me basta para no cerrar la cabina.",
+		"Por teléfono todo suena más grande por culpa del miedo; en cambio el hierro raspado y el papel viejo no exageran.",
+		"Ellos ponen la dirección. Lo que encuentre en el piso lo juzgo yo."
 	],
 	3: [
-		"Ernesto, Rosa, Marta. Cada uno guarda un pedazo del pueblo en la boca.",
-		"Hay lugares que se repiten en más de una voz. Eso nunca es casualidad.",
-		"Tres luces otra vez. Elegiré con cuidado cuáles gastar."
+		"Ernesto, Rosa, Marta. Tres llamadas distintas y el mismo barro llevando al fondo del pueblo.",
+		"Cuando dos personas que ni se saludan evitan mirar la misma esquina, nunca es coincidencia.",
+		"Tres luces otra vez antes del alba. Voy a medir bien cada paso."
 	],
 	4: [
-		"Cada noche aparece un detalle nuevo, y casi todos apuntan a la misma calle.",
-		"Ya no busco solo a un niño: busco a alguien que camina esta ciudad como si fuera suya.",
-		"No puedo seguirlo todo. Tendré que decidir a quién le creo."
+		"Todas las líneas de esta libreta terminan torciendo hacia el mismo rincón del mapa.",
+		"Ya no busco únicamente dónde escondieron a un niño; busco quién camina esta madrugada sintiéndose dueño de la llave.",
+		"No me da la noche para seguir todas las pistas. Toca elegir bien cuál levanto."
 	],
 	5: [
-		"Marta se contradice. El niño cree saber quién fue. Dos voces que se parecen demasiado a una certeza.",
-		"Una certeza sin pruebas es solo otra voz. Necesito algo que pueda tocar.",
-		"Es la última noche en la calle."
+		"Marta mide cada palabra como quien pisa vidrio, y abajo ya son dos las voces que rondan la misma tranca.",
+		"Pan tibio, farolas muertas y un sótano que todos fingen haber olvidado. Alguno de los tres miente completo.",
+		"Es mi última madrugada en la calle. Lo que no encuentre hoy ya no lo encontré."
 	]
 }
 
 const MONOLOGOS_A_CABINA = {
-	1: ["Noche 1", "Soy la voz de la madrugada. Casi nadie escucha, pero siempre alguien llama."],
-	2: ["Amanece sin respuestas, pero con cosas que antes no tenía.", "Vuelvo a la cabina. Alguien tiene que estar al aire."],
-	3: ["Lo que vi no coincide del todo con lo que me contaron.", "Esa diferencia es donde empieza la verdad."],
-	4: ["Cada lugar que visito me devuelve más preguntas. Eso también es avanzar.", "Vuelvo a la radio."],
-	5: ["Repaso lo que anoté y lo que vi. Algunas cosas ya no pueden ser casualidad.", "Vuelvo al aire."],
-	6: ["Última transmisión.", "Lo que sé es lo que vi, y lo que decidí creer. Ya no queda más noche."]
+	1: ["Noche 1.", "Soy la voz de la madrugada. Casi nadie sintoniza a esta hora, pero siempre hay alguien que no puede dormir."],
+	2: ["Amaneció sin grandes respuestas, pero traje un par de cosas que anoche no tenía.", "Vuelvo a prender consola. Alguien tiene que dejar la luz roja encendida."],
+	3: ["Lo que encontré afuera no termina de cuadrar con lo que me juran por línea.", "Justo en ese descuadre suele estar escondida la verdad."],
+	4: ["Cada sitio que reviso contesta una duda y me abre otras dos. Supongo que así se avanza a oscuras.", "De vuelta al micrófono."],
+	5: ["Pongo una hoja al lado de la otra sobre la mesa. Hay demasiadas puntas tocándose como para llamarlo mala suerte.", "Al aire otra vez."],
+	6: ["Última transmisión.", "Sobre el escritorio está todo lo que pude recoger en cinco noches. Ya no queda margen para dudar."]
 }
 
 const MONOLOGO_ACUSACION = [
-	"Cinco noches, decenas de voces. Algunas decían la verdad.",
-	"No hay juez ni policía. Solo un locutor con un diario lleno de palabras.",
-	"Ahora me toca decidir a quién creer."
+	"Cinco madrugadas, media docena de voces rotas y una libreta llena de barro y tachones.",
+	"Acá adentro no hay fiscal ni comisario; solo un locutor frente al micrófono abierto.",
+	"Llegó la hora de dar un nombre al aire."
 ]
 
 const HILOS = ["caso", "apagon", "farolas", "migas"]
@@ -84,38 +94,38 @@ const FINALES_ALT = {
 	"final_apagon": {
 		"titulo": "3:13",
 		"lineas": [
-			"Treinta y un nombres. Una página arrancada. Una hora que nunca avanza.",
-			"El niño no era el único que faltaba. Esta ciudad lleva años llamando, y nadie contestaba.",
-			"Al niño no lo encontré. Eso me va a pesar más que cualquier hora.",
-			"Pero esta noche, por primera vez, el reloj de la torre se movió un minuto."
+			"Treinta y un nombres. Una hoja arrancada de cuajo. Una aguja clavada en la misma madrugada.",
+			"El niño del sótano no era el primero que nos faltaba. Este pueblo lleva décadas marcando un número y nadie contestaba el teléfono.",
+			"A él no alcancé a encontrarlo. Ese peso no me lo va a quitar ningún turno.",
+			"Pero hoy, por primera vez desde que tengo memoria, el minutero de la torre saltó a las tres y trece."
 		]
 	},
 	"final_farolas": {
 		"titulo": "El farolero",
 		"lineas": [
-			"Gaspar no rompía las farolas. Las apagaba una a una, con su propia mano.",
-			"Cerraba el camino viejo para que nadie viera quién pasaba por él.",
-			"No sabía quién era. Solo sabía que, cuando dejaba una luz encendida, alguien no volvía a casa.",
-			"Ahora lo sé yo también. Y la calle sigue a oscuras, con un niño esperando al final de ella."
+			"Gaspar nunca encontró lámparas rotas: bajaba las palancas él mismo, poste por poste, con su propia llave.",
+			"Dejaba a ciegas la subida al camino viejo para que ningún vecino se asomara a ver quién cruzaba de madrugada.",
+			"Tampoco sabía el nombre del que pasaba. Solo había aprendido que, cada noche que dejaba un foco prendido, al día siguiente faltaba alguien en una mesa.",
+			"Ahora ese secreto me pesa a mí también. Y al fondo del corredor oscuro sigue esperando un niño."
 		]
 	},
 	"final_migas": {
 		"titulo": "Migas de pan",
 		"lineas": [
-			"Seguí las migas desde la plaza hasta una puerta baja, detrás de la casa vieja.",
-			"Alguien se llevaba el pan de Ernesto cada madrugada y lo bajaba hasta esa puerta. Quien fuera, quería al niño vivo.",
-			"Abajo había un niño flaco y vivo. Comía con las dos manos.",
-			"No sé quién lo encerró. Él solo repite que alguien tenía llaves.",
-			"El caso sigue abierto. Pero esta noche, en esta ciudad, alguien volvió a casa."
+			"Dejé de mirar cerraduras y seguí el rastro de migas frescas desde la plaza hasta las latas traseras de la casa vieja.",
+			"Quien vaciaba el canasto de Ernesto cada madrugada no robaba por hambre: bajaba hasta ese tragaluz para mantener con vida al niño.",
+			"Lo encontré encogido sobre un cajón, flaco pero despierto, comiéndose el pan tibio con las dos manos.",
+			"No supo decirme quién echó llave por fuera; solo repite que sonaban hierros al caminar.",
+			"El culpable sigue suelto entre nosotros. Pero esta mañana, al menos, alguien entró vivo a su casa."
 		]
 	},
 	"sin_rumbo": {
 		"titulo": "Noche sin nombre",
 		"lineas": [
-			"Miré un poco de todo y no terminé de entender nada.",
-			"Cada voz tenía su pedazo de verdad, pero nunca junté dos pedazos.",
-			"Amaneció. El niño no apareció y las farolas siguieron apagándose.",
-			"Mañana volverán a llamar. Y yo volveré a escuchar, esta vez con más cuidado."
+			"Alumbré un poco en cada esquina y me quedé en la orilla de todo.",
+			"Cada llamada traía una astilla cierta, pero nunca supe juntar dos sobre la mesa.",
+			"Se me vino encima la mañana. El niño no apareció y allá afuera cayeron otras dos farolas.",
+			"Esta noche volverá a sonar el timbre. Y acá voy a estar, escuchando mejor que ayer."
 		]
 	}
 }
@@ -150,19 +160,44 @@ var cruce_superado: bool = false
 var reto_actual: String = ""
 var retos_superados: Array[String] = []
 var posicionPista: Vector2 = Vector2.ZERO
-var pista_recien_guardada : String = ""  #ID de la pista recien ganada para mostrar la nota en la calle
+var escena_origen_reto: String = ""
+var posicion_retorno_reto: Vector2 = Vector2.ZERO
+var pista_recien_guardada : String = ""
 
-# Reproductores de efectos de sonido y música persistente
+# Reproductores de efectos de sonido, línea telefónica y música persistente
 var reproductores_efectos: Dictionary = {}
 var _reproductor_musica: AudioStreamPlayer = null
 var musica_actual: String = ""
+var _linea_activa: bool = false
+var _reproductor_linea: AudioStreamPlayer = null
+var _tween_entrecorte: Tween = null
 var acusado_elegido: String = ""
 var final_actual: String = ""
 var saltar_intro_menu: bool = false
 
 
 func _ready() -> void:
+	_configurar_bus_llamada_radio()
 	_asegurar_reproductor_musica()
+
+
+func _configurar_bus_llamada_radio() -> void:
+	if AudioServer.get_bus_index(BUS_LLAMADA) != -1:
+		return
+	var idx := AudioServer.bus_count
+	AudioServer.add_bus(idx)
+	AudioServer.set_bus_name(idx, BUS_LLAMADA)
+	AudioServer.set_bus_send(idx, "Master")
+
+	var hp := AudioEffectHighPassFilter.new()
+	hp.cutoff_hz = 290.0
+	hp.resonance = 0.55
+	AudioServer.add_bus_effect(idx, hp)
+
+	var lp := AudioEffectLowPassFilter.new()
+	lp.cutoff_hz = 2900.0
+	lp.resonance = 0.55
+	AudioServer.add_bus_effect(idx, lp)
 
 
 func _asegurar_reproductor_musica() -> void:
@@ -187,6 +222,8 @@ func reiniciar_partida() -> void:
 	tutorial_visto = false
 	retos_superados.clear()
 	reto_actual = ""
+	escena_origen_reto = ""
+	posicion_retorno_reto = Vector2.ZERO
 	final_actual = ""
 
 	noche = 1
@@ -205,10 +242,7 @@ func reiniciar_partida() -> void:
 	regresando_de_parque = false
 	cruce_superado = false
 	acusado_elegido = ""
-	
-	retos_superados.clear()  #Borra el historial de retos ganados
-	reto_actual = ""         #Limpia cualquier reto activo
-	pista_recien_guardada = ""  #Evita que aparezca una nota pendiente al reiniciar
+	pista_recien_guardada = ""
 
 	reiniciar_pa()
 	detener_musica()
@@ -245,23 +279,18 @@ func ir_a_exploracion(
 	duracion: float = 0.6,
 	reiniciar_interaccion: bool = true
 ) -> void:
-
-	# Reinicia la interacción únicamente cuando corresponde.
 	if reiniciar_interaccion:
 		interactuo_en_calle = false
 
-	# Detiene los efectos durante la transición normal.
 	if duracion <= 0.6:
 		detener_todos_los_efectos()
 
-	# Comprueba si debe mostrarse la introducción de la noche.
 	var monologo: Array = []
 
 	if not introduccion_calle_mostrada:
 		monologo = MONOLOGOS_A_CALLE.get(noche, [])
 		introduccion_calle_mostrada = true
 
-	# Conserva el monólogo y la duración de la transición.
 	Transicion.cambiar_escena(
 		ESCENA_EXPLORACION,
 		monologo,
@@ -343,8 +372,6 @@ func agregar_pista(id: String) -> void:
 		pistas.append(id)
 
 
-# Devuelve un numero simple para usar en los dialogos.
-# Evita el error "Invalid operands 'Array' and 'int'".
 func num_pistas() -> int:
 	return pistas.size()
 
@@ -366,12 +393,10 @@ func marcar_lugar(id, peligroso = false) -> void:
 	lugares[id] = peligroso
 
 
-# Una sola pregunta para puertas y objetos.
 func desbloqueado(id: String) -> bool:
 	return id in diario or id in pistas or lugares.has(id)
 
 
-# Verdadero si cumple uno de los requisitos de la lista.
 func desbloqueado_alguno(lista: Array) -> bool:
 	for r in lista:
 		if desbloqueado(r):
@@ -436,8 +461,6 @@ func ir_a_final() -> void:
 	if ESCENAS_FINALES.has(alt):
 		Transicion.cambiar_escena(ESCENAS_FINALES[alt])
 	else:
-		# Finales que todavía no tienen escena propia:
-		# final_farolas y final_migas.
 		var datos = FINALES_ALT[alt]
 		var lineas: Array = datos["lineas"].duplicate()
 
@@ -450,7 +473,7 @@ func ir_a_final() -> void:
 
 
 # ---------------------------------------------------------
-# EVENTOS DE LA HISTORIA
+# EVENTOS DE LA HISTORIA Y MÚSICA PERSISTENTE
 # ---------------------------------------------------------
 
 func avisar_autoridades() -> void:
@@ -507,6 +530,7 @@ func estatica(intensidad: float) -> void:
 
 
 func cortar_llamada() -> void:
+	cerrar_linea_telefonica(false)
 	llamada_cortada.emit()
 
 
@@ -530,19 +554,82 @@ func culpar(sospechoso: String) -> void:
 
 	print("El jugador ha culpado a: ", acusado_elegido)
 
-	juego_terminado.emit(acusado_elegido)
-	Transicion.cambiar_escena("res://final_placeholder.tscn")
+	Transicion.cambiar_escena("res://final_placeholder.tscn", "", 1.0)
 
 
 # ---------------------------------------------------------
-# EFECTOS DE SONIDO
+# LÍNEA TELEFÓNICA DE CABINA Y ENTRECORTES DE SEÑAL
 # ---------------------------------------------------------
 
-func reproducir_efecto(nombre: String, volumen_db: float = 0.0) -> void:
-	var ruta := "res://audio/efectos_dialogos/" + nombre + ".mp3"
+func iniciar_linea_telefonica() -> void:
+	_linea_activa = true
+	reproducir_efecto("abrir_linea", -6.5)
 
-	if not ResourceLoader.exists(ruta):
-		push_warning("No se encontró el efecto: " + ruta)
+	if _reproductor_linea == null:
+		var ruta := _buscar_ruta_efecto("linea_telefonica")
+		if ruta != "":
+			_reproductor_linea = AudioStreamPlayer.new()
+			_reproductor_linea.name = "LineaTelefonicaCabina"
+			_reproductor_linea.bus = BUS_LLAMADA if AudioServer.get_bus_index(BUS_LLAMADA) != -1 else "Master"
+			_reproductor_linea.stream = load(ruta)
+			_reproductor_linea.finished.connect(func() -> void:
+				if _linea_activa and _reproductor_linea != null:
+					_reproductor_linea.play()
+			)
+			add_child(_reproductor_linea)
+
+	if _reproductor_linea != null:
+		_reproductor_linea.volume_db = -21.0
+		if not _reproductor_linea.playing:
+			_reproductor_linea.play()
+
+
+func cerrar_linea_telefonica(con_clic: bool = true) -> void:
+	var estaba_activa := _linea_activa
+	_linea_activa = false
+	if _reproductor_linea != null and _reproductor_linea.playing:
+		_reproductor_linea.stop()
+	if con_clic and estaba_activa:
+		reproducir_efecto("abrir_linea", -11.0)
+
+
+func entrecortar_llamada(modo: String = "suave", volumen_db: float = -10.0) -> void:
+	if _tween_entrecorte != null and _tween_entrecorte.is_running():
+		_tween_entrecorte.kill()
+
+	match modo:
+		"fuerte":
+			reproducir_efecto("entrecorte", volumen_db, 0.0)
+		"rafaga":
+			reproducir_efecto("entrecorte", volumen_db, 0.06)
+			if reproductores_efectos.has("entrecorte"):
+				var rep: AudioStreamPlayer = reproductores_efectos["entrecorte"]
+				_tween_entrecorte = create_tween()
+				_tween_entrecorte.tween_interval(0.95)
+				_tween_entrecorte.tween_property(rep, "volume_db", -46.0, 0.45)
+				_tween_entrecorte.tween_callback(rep.stop)
+		_:
+			reproducir_efecto("entrecorte", volumen_db, 3.72)
+
+
+# ---------------------------------------------------------
+# EFECTOS DE SONIDO (.mp3 / .wav / .ogg)
+# ---------------------------------------------------------
+
+func _buscar_ruta_efecto(nombre: String) -> String:
+	for carpeta in ["res://audio/efectos_dialogos/", "res://audio/"]:
+		for ext in ["mp3", "wav", "ogg"]:
+			var candidata := "%s%s.%s" % [carpeta, nombre, ext]
+			if ResourceLoader.exists(candidata):
+				return candidata
+	return ""
+
+
+func reproducir_efecto(nombre: String, volumen_db: float = 0.0, desde_segundo: float = 0.0) -> void:
+	var ruta := _buscar_ruta_efecto(nombre)
+
+	if ruta == "":
+		push_warning("No se encontró el efecto: res://audio/efectos_dialogos/" + nombre)
 		return
 
 	var reproductor: AudioStreamPlayer
@@ -550,15 +637,19 @@ func reproducir_efecto(nombre: String, volumen_db: float = 0.0) -> void:
 	if not reproductores_efectos.has(nombre):
 		reproductor = AudioStreamPlayer.new()
 		reproductor.name = "Efecto_" + nombre
-
+		if nombre in EFECTOS_LINEA_TELEFONICA and AudioServer.get_bus_index(BUS_LLAMADA) != -1:
+			reproductor.bus = BUS_LLAMADA
 		add_child(reproductor)
 		reproductores_efectos[nombre] = reproductor
 	else:
 		reproductor = reproductores_efectos[nombre]
 
+	if nombre == "entrecorte" and _tween_entrecorte != null and _tween_entrecorte.is_running():
+		_tween_entrecorte.kill()
+
 	reproductor.stream = load(ruta)
 	reproductor.volume_db = volumen_db
-	reproductor.play()
+	reproductor.play(desde_segundo)
 
 
 func detener_efecto(nombre: String) -> void:
@@ -568,6 +659,9 @@ func detener_efecto(nombre: String) -> void:
 
 
 func detener_todos_los_efectos() -> void:
+	cerrar_linea_telefonica(false)
+	if _tween_entrecorte != null and _tween_entrecorte.is_running():
+		_tween_entrecorte.kill()
 	for nombre in reproductores_efectos:
 		detener_efecto(nombre)
 
@@ -582,20 +676,31 @@ func ir_a_reto() -> void:
 
 
 func terminar_reto(superado: bool) -> void:
-	var pista_ganada = "" # Guardar temporalmente el ID de la pista si gano el reto
-	
-	if superado:  # si ganó el reto...
-		if reto_actual not in retos_superados:  # y no estaba guardado
-			retos_superados.append(reto_actual)  # guarda que lo superó
-		var costo := int(Catalogo.PISTAS[reto_actual].get("costo", 1))  # costo de la pista
-		gastar_pa(clampi(costo, 1, maxi(pa, 1)))  # cobra sin pasarse de los PA disponibles
-		registrar_hallazgo(reto_actual)  # la pista pasa directo al diario
-		pista_ganada = reto_actual
-	reto_actual = ""  # limpia el reto actual
-	print("RETO FIN | superado=", superado, " | reto=", reto_actual, " | pa=", pa, " | ganada=", pista_ganada)
-	if superado and pa <= 0:  # si era la última acción...
-		pista_recien_guardada = "" # No deja nota pendiente para noches futuras
-		terminar_investigacion()  # termina la noche
+	var pista_ganada := ""
+	var reto_terminado := reto_actual
+	var escena_retorno := escena_origen_reto
+
+	if superado and reto_terminado != "":
+		if reto_terminado not in retos_superados:
+			retos_superados.append(reto_terminado)
+		var costo := int(Catalogo.PISTAS.get(reto_terminado, {}).get("costo", 1))
+		gastar_pa(clampi(costo, 1, maxi(pa, 1)))
+		registrar_hallazgo(reto_terminado)
+		pista_ganada = reto_terminado
+
+	reto_actual = ""
+	escena_origen_reto = ""
+	print("RETO FIN | superado=", superado, " | reto=", reto_terminado, " | pa=", pa, " | ganada=", pista_ganada)
+
+	if superado and pa <= 0:
+		pista_recien_guardada = ""
+		posicion_retorno_reto = Vector2.ZERO
+		terminar_investigacion()
 	else:
-		pista_recien_guardada = pista_ganada # Guarda el ID para avisar al llegar a la calle
-		ir_a_exploracion(0.6, false)  # vuelve a la calle sin reiniciar la interacción
+		pista_recien_guardada = pista_ganada
+		if escena_retorno != "" and escena_retorno != ESCENA_EXPLORACION and ResourceLoader.exists(escena_retorno):
+			detener_todos_los_efectos()
+			Transicion.cambiar_escena(escena_retorno, "", 0.6)
+		else:
+			posicion_retorno_reto = Vector2.ZERO
+			ir_a_exploracion(0.6, false)

@@ -1,71 +1,71 @@
-# Noche 3 - Las historias del pueblo
+# Noche 3 - Lo que calla la calle
 # Orden: Ernesto - Rosa - Marta
 
 ~ llamada_ernesto
 do Estado.cambiar_musica("calma")
 do Estado.reproducir_efecto("horno", -14.0)
-Ernesto: Anoche encontré [wave][url=barro]barro[/url][/wave] junto a la puerta de la panadería.
-- ¿Alguien entró?
-	Ernesto: No vi a nadie. Pero las huellas iban hacia el camino viejo.
+Ernesto: Buenas noches. Hoy sí me tocó lavar el escalón temprano: dejaron [wave][url=barro]barro[/url][/wave] colorado frente a la puerta del negocio.
+- ¿Forzaron la entrada de la panadería?
+	Ernesto: No tocaron ni la manija. Se llevaron solo el canasto, pero el rastro de botas salía clarito rumbo al camino viejo. Esa arcilla roja solo se da por allá.
 	do Estado.marcar_lugar("camino_viejo", "examinable")
 	=> cierre_ernesto
-- ¿Qué llevaba la persona?
+- ¿Alcanzó a ver quién iba cargando eso?
 	do Estado.reproducir_efecto("arrastre", -12.0)
-	Ernesto: Una bolsa grande. Pensé que venía por el pan, pero ni siquiera tocó la puerta.
+	Ernesto: Por la rendija de la persiana vi un bulto volteando la esquina con un costal grande al hombro. Ni miró hacia adentro; iba con prisa.
 	do Estado.agregar_pista("bolsa_grande")
 	=> cierre_ernesto
-- (silencio)
-	Ernesto: …Ya sé, ya sé. Lo cuento todo con rodeos.
+- (Silencio)
+	Ernesto: …Sí, ya sé. Doy diez vueltas antes de soltar lo importante. Mañas de viejo.
 	=> cierre_ernesto
 
 ~ cierre_ernesto
 do Estado.detener_efecto("horno")
 do Estado.detener_efecto("arrastre")
-Ernesto: Hay cosas que uno prefiere no ver. Aunque después vuelven en los sueños.
+Ernesto: Uno en este pueblo aprende a no asomar la nariz, locutor. Lo malo es que después la cabeza le cobra a uno de noche.
 => END
 
 ~ llamada_rosa
 do Estado.reproducir_efecto("viento", -20.0)
-Rosa: Encontré una [wave][url=fotografia]fotografía[/url][/wave] vieja de la noche del apagón.
-- ¿Qué aparece en ella?
-	Rosa: La calle de la torre. Al fondo se ve una persona junto a una casa abandonada.
+Rosa: Estuve revolviendo una lata de galletas donde guardo papeles viejos y di con una [wave][url=fotografia]fotografía[/url][/wave] de la víspera del apagón.
+- ¿Qué se alcanza a ver en esa foto?
+	Rosa: Sacaron la toma desde la esquina de la torre. Atrás del todo, pegado a la cerca de una casa que lleva años cerrada, aparece alguien parado mirando a cámara.
 	do Estado.agregar_pista("foto_apagon")
 	=> cierre_rosa
-- ¿Reconoce a esa persona?
-	Rosa: No con seguridad. La fotografía está dañada.
+- ¿Logra distinguir quién es?
+	Rosa: Con mis ojos ya no, hijo. La humedad se comió media cara y el reverso tiene dos letras borroneadas.
 	=> cierre_rosa
-- (silencio)
+- (Silencio)
 	do Estado.reproducir_efecto("papel", -8.0)
-	Rosa: Le dejaré la foto en la mesa del fondo. Para que la mire cuando pueda.
+	Rosa: Sabe qué… ahorita que baje la neblina paso rápido y se la dejo metida bajo la puerta de la emisora. Mírela usted con buena luz cuando salga.
 	do Estado.agregar_pista("foto_apagon")
 	=> cierre_rosa
 
 ~ cierre_rosa
 do Estado.detener_efecto("viento")
 do Estado.detener_efecto("papel")
-Rosa: La gente cree que el tiempo borra las cosas. A veces solo las esconde.
+Rosa: La gente jura que los años tapan las cosas. Para nada: solo les echan polvo encima.
 => END
 
 ~ llamada_marta
 do Estado.cambiar_musica("tension")
-do Estado.reproducir_efecto("interferencia", -16.0)
+do Estado.reproducir_efecto("interferencia", -22.0)
 do Estado.reproducir_efecto("respiracion", -18.0)
-Marta: ¿Ha sabido algo de mi hijo?
-- ¿Ha hablado con sus amigos?
-	Marta: Con algunos. Nadie lo ha visto. Es extraño… él siempre avisa.
+Marta: Locutor… [do Estado.entrecortar_llamada("suave", -9.5)][wait=0.35]dígame por Dios si alguien ha llamado a dar razón de mi muchacho.
+- ¿Indagó con los conocidos de él en el barrio?
+	Marta: Hablé con dos del taller y nada. Me miran raro cuando pregunto… como si yo tuviera que saber algo que no sé.
 	=> cierre_marta
-- ¿Hay algún lugar al que suela ir?
-	Marta: No. Bueno… hay una casa vieja, pero hace años que no vamos por allí.
+- ¿No tendrá algún sitio apartado donde soliera meterse?
+	Marta: Ninguno. Bueno… al final del camino viejo queda una propiedad antigua de la familia, pero eso está clausurado con tablas hace una eternidad. Allá no entra nadie.
 	do Estado.marcar_lugar("casa_vieja", "examinable")
 	do Estado.agregar_pista("marta_casa_vieja")
 	=> cierre_marta
-- (silencio)
-	Marta: ¿Hola? …Perdone, me pongo nerviosa cuando no contestan.
+- (Silencio)
+	Marta: ¿Aló? [do Estado.entrecortar_llamada("rafaga", -13.5)][wait=0.3]¿Por qué se queda callado así? …Perdone, es que cualquier silencio me suena a mala noticia.
 	do Estado.cambiar_credibilidad(-1)
 	=> cierre_marta
 
 ~ cierre_marta
 do Estado.detener_efecto("respiracion")
 do Estado.detener_efecto("interferencia")
-Marta: Si escucha algo, no espere hasta mañana. Se lo suplico.
+Marta: Si oye aunque sea un rumor esta noche, no espere a que amanezca. Prométamelo.
 => END

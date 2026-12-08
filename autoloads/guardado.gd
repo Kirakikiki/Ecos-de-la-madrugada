@@ -238,8 +238,12 @@ func _aplicar_instantanea(d: Dictionary) -> void:
 	Estado.regresando_de_calle = false
 	Estado.regresando_de_iglesia = false
 	Estado.regresando_de_interior_iglesia = false
+	Estado.regresando_de_parque = false
 	Estado.reto_actual = ""
+	Estado.escena_origen_reto = ""
 	Estado.posicionPista = Vector2.ZERO
+	Estado.posicion_retorno_reto = Vector2.ZERO
+	Estado.pista_recien_guardada = ""
 	Estado.acusado_elegido = str(d.get("acusado_elegido", ""))
 	Estado.final_actual = str(d.get("final_actual", ""))
 

@@ -4,18 +4,18 @@
 ~ llamada_ernesto
 do Estado.cambiar_musica("calma")
 do Estado.reproducir_efecto("horno", -14.0)
-Ernesto: Buenas noches, locutor. Soy Ernesto, el de la panadería de la plaza. Sí, sigo horneando. Alguien tiene que hacerlo.
-Ernesto: Hoy me sobraron cuarenta [wave][url=panes]panes[/url][/wave]. Siempre me sobran. Hace años que nadie viene a comprarlos.
-- ¿Para quién hornea, entonces?
+Ernesto: Buenas noches, locutor. Habla Ernesto, el de la panadería de la plaza. Sí… todavía prendo el horno a las dos. Costumbre vieja.
+Ernesto: Hoy saqué cuarenta [wave][url=panes]panes[/url][/wave] y ahí quedaron enteros. Hace años que nadie entra a comprar, pero igual amaso.
+- ¿Y para quién hornea tantos, don Ernesto?
 	do Estado.reproducir_efecto("campanas", -8.0)
-	Ernesto: Para los que volverán. Todavía oigo [wave][url=campanas]campanas[/url][/wave] a las seis. Será el viento.
+	Ernesto: Para cuando vuelvan, supongo. A las seis todavía me parece oír las [wave][url=campanas]campanas[/url][/wave] de arriba. Seguro es el aire metiéndose en la torre.
 	=> cierre_ernesto
-- ¿Qué hace con los que sobran?
-	Ernesto: Los dejo en la puerta. Por la mañana ya no están. Nunca he visto quién se los lleva.
+- ¿Qué hace con todo el pan que le queda?
+	Ernesto: Lo dejo en un canasto, afuera, tapado con un trapo limpio. Cuando salgo a barrer ya no queda ni una miga. Nunca he querido asomarme a ver quién pasa.
 	do Estado.agregar_pista("panes_desaparecidos")
 	=> cierre_ernesto
-- (silencio)
-	Ernesto: ¿Hola? ¿Se cortó? …Bueno, no lo molesto más.
+- (Quedarse callado)
+	Ernesto: ¿Aló? [do Estado.entrecortar_llamada("suave", -9.0)][wait=0.45]¿Se cayó la señal? …Bueno, deje así. Mala hora para molestar.
 	do Estado.cambiar_credibilidad(-1)
 	do Estado.detener_efecto("horno")
 	=> END
@@ -23,117 +23,119 @@ Ernesto: Hoy me sobraron cuarenta [wave][url=panes]panes[/url][/wave]. Siempre m
 ~ cierre_ernesto
 do Estado.detener_efecto("horno")
 do Estado.detener_efecto("campanas")
-Ernesto: Usted siga hablando, que se agradece oír una voz.
+Ernesto: Usted no apague todavía, ¿sí? En el cuarto de atrás acompaña bastante oír una voz.
 => END
 
 ~ llamada_rosa
 do Estado.reproducir_efecto("reloj", -12.0)
-Rosa: Locutor, ¿usted sabe qué hora es? El reloj de la torre marca las tres y doce. Lleva años igual.
-- Son casi las cuatro, señora.
-	Rosa: Gracias, hijo. Aunque aquí la hora no importa. Las cosas pasan cuando quieren.
+Rosa: Locutor, hágame un favor… ¿qué hora tiene usted allá? Miro por el balcón y el reloj de la iglesia sigue clavado en las tres y doce.
+- Van a dar las cuatro, señora Rosa.
+	Rosa: Gracias, mijo. Aunque en este pueblo da lo mismo. Desde hace años todo parece estancado en la misma madrugada.
 	=> cierre_rosa
-- ¿Qué pasó a las 3:12?
+- ¿Qué fue lo que pasó a las tres y doce?
 	do Estado.detener_efecto("reloj")
 	do Estado.reproducir_efecto("apagado", -5.0)
-	Rosa: Se fue la luz. Toda. Y cuando volvió, ya faltaban cosas.
+	Rosa: El apagón grande. Quedamos a ciegas de golpe… y cuando por fin volvió la corriente, ya había casas con la puerta abierta y camas vacías.
 	do Estado.agregar_pista("reloj_3_12")
 	=> cierre_rosa
-- (silencio)
-	Rosa: …Usted sí sabe escuchar. Esa noche no solo se fue la [wave][url=luz]luz[/url][/wave]. También se fue [wave][url=gente]gente[/url][/wave], y nadie pregunta.
-	Rosa: Yo tampoco pregunté. Eso es lo que me pesa.
+- (Guardar silencio y dejarla hablar)
+	Rosa: …Usted sí sabe esperar a que uno trague saliva. Esa madrugada no se fue solamente la [wave][url=luz]luz[/url][/wave]. También faltó [wave][url=gente]gente[/url][/wave], y al otro día todo el mundo bajó la cabeza.
+	Rosa: Yo también cerré las cortinas y no pregunté. Eso es lo que no me deja pegar el ojo.
 	do Estado.agregar_pista("reloj_3_12")
 	=> cierre_rosa
 
 ~ cierre_rosa
 do Estado.detener_efecto("reloj")
 do Estado.detener_efecto("apagado")
-Rosa: Buenas noches, locutor. Que no se le detenga el reloj.
+Rosa: Buenas noches, locutor. Ojalá el suyo no se atrase nunca.
 => END
 
 ~ llamada_gaspar
-Gaspar: Aquí Gaspar, el de las farolas. Hago mi ronda y las cuento. Anoche eran noventa y cuatro encendidas. Hoy, ochenta y nueve.
-- ¿Se están dañando?
+Gaspar: Habla Gaspar, el del alumbrado. Vengo cerrando la vuelta con la libreta. Anoche conté noventa y cuatro encendidas; hoy apenas ochenta y nueve.
+- ¿Están quemándose los bombillos?
 	do Estado.reproducir_efecto("farola", -8.0)
-	Gaspar: No se dañan. Se apagan solas, como si alguien las apagara a propósito. Las reviso todas y ninguna falla.
+	Gaspar: Para nada. Los reviso uno por uno y el filamento está sano. Las bajan adrede, como quien va cerrando un corredor.
 	=> cierre_gaspar
-- ¿Cuál se apagó primero?
-	Gaspar: La de la calle de las [wave][url=farolas]Farolas[/url][/wave], la número siete. Y creo que no estaba sola.
+- ¿Cuál encontró apagada primero?
+	Gaspar: La número siete, girando hacia la calle de las [wave][url=farolas]farolas[/url][/wave]. Y le digo algo: cuando llegué, el poste todavía estaba tibio, como si alguien acabara de soltarlo.
 	do Estado.marcar_lugar("farola_7", "examinable")
 	=> cierre_gaspar
-- (silencio)
-	Gaspar: …Mejor no se lo digo. [wait=2]
-	Gaspar: Está bien. Vi a alguien bajo la siete. Tenía una [wave][url=mano]mano[/url][/wave] levantada, como saludando.
+- (Quedarse en silencio)
+	Gaspar: …No sé ni para qué hablo por acá. [wait=2]
+	Gaspar: Mire, se lo digo rápido: alcancé a ver a un hombre parado bajo la siete. Levantó una [wave][url=mano]mano[/url][/wave] quieta, como midiéndome desde lo oscuro, y seguí derecho.
 	do Estado.marcar_lugar("farola_7", "examinable")
 	do Estado.agregar_pista("figura_farola_7")
 	=> cierre_gaspar
 
 ~ cierre_gaspar
 do Estado.detener_efecto("farola")
-Gaspar: Buenas noches. Si pasa por ahí, no mire mucho las lámparas. Es un consejo.
+Gaspar: Que pase buena noche. Si camina por ese tramo, lleve linterna propia.
 => END
 
 ~ llamada_marta
 do Estado.cambiar_musica("calma")
-Marta: ¿Buenas noches? ¿La emisora sigue recibiendo llamadas?
-Marta: Soy Marta. Estoy buscando a mi hijo. No volvió a casa.
-- ¿Desde cuándo no sabe de él?
-	Marta: Desde esta tarde. Pensé que estaría con algún amigo, pero ya es muy tarde.
+Marta: ¿Aló? ¿Todavía están al aire en la emisora?
+Marta: Le habla Marta. Es que… mi hijo salió desde la tarde y no ha entrado a dormir. Tengo el pecho cerrado.
+- ¿A qué hora lo vio por última vez?
+	Marta: Antes de que oscureciera. Pensé que se habría entretenido por ahí, pero él no es de quedarse afuera con este frío.
 	=> cierre_marta
-- ¿Ha avisado a alguien?
-	Marta: No quería preocupar a nadie sin estar segura. Pero ya no sé qué pensar.
+- ¿Ya dio aviso a las autoridades?
+	Marta: No… todavía no. En este pueblo enseguida empiezan a hablar cosas feas y no quiero meterlo en líos sin saber.
 	do Estado.agregar_pista("marta_no_aviso")
 	=> cierre_marta
-- ¿Cómo se llama su hijo?
-	Marta: Prefiero no decirlo por la radio. Si alguien sabe algo, dígale que su madre lo está esperando.
+- ¿Cómo se llama, por si alguien lo ve?
+	Marta: Mejor no diga el nombre al aire, hágame ese favor. Si él tiene un radio prendido, solo dígale que su mamá sigue despierta esperándolo.
 	do Estado.agregar_pista("marta_oculta_nombre")
 	=> cierre_marta
-- (silencio)
+- (Silencio)
 	do Estado.reproducir_efecto("respiracion", -18.0)
-	Marta: ¿Sigue ahí? Disculpe… no he dormido nada.
+	Marta: ¿Me cortó? Ay, disculpe… tengo la cabeza hecha un nudo y ni he dormido.
 	do Estado.cambiar_credibilidad(-1)
 	=> cierre_marta
 
 ~ cierre_marta
 do Estado.detener_efecto("respiracion")
-Marta: Gracias por escucharme. Si recibe alguna noticia, por favor, avíseme.
+Marta: Gracias por no colgarme. Si alguien llama diciendo algo, avíseme enseguida.
 => END
 
 ~ llamada_nino
 do Estado.cambiar_musica("tension")
-do Estado.estatica(-14.0)
-Niño: ¿Hola...? ¿Hay alguien?
-- Sí, te escucho. ¿Quién eres?
-	Niño: No puedo decir mi nombre. Estoy escondido.
+do Estado.estatica(-15.0)
+do Estado.entrecortar_llamada("suave", -10.5)
+Niño: ¿Hola…? ¿Hay alguien despierto ahí?
+- Sí, acá te escucho. ¿Quién habla?
+	Niño: No puedo decir cómo me llamo. Estoy metido en un rincón para que no me vea.
 	do Estado.cambiar_confianza_nino(1)
 	=> nino_pasos
-- ¿Dónde estás?
-	Niño: No lo sé… Está oscuro. Hay una ventana pequeña.
+- ¿Sabes en qué parte estás?
+	Niño: No veo casi nada… Huele a encerrado. Arriba hay un tragaluz chiquito, pero no alcanzo.
 	do Estado.agregar_pista("ventana_pequena")
 	=> nino_pasos
-- ¿Estás en peligro?
-	Niño: Sí. Hay un hombre aquí. No quiero que me encuentre.
+- ¿Estás en peligro ahora mismo?
+	Niño: Sí… Hay un señor allá arriba. Si baja y me ve con esto en la mano, no sé qué me haga.
 	do Estado.cambiar_confianza_nino(1)
 	=> nino_pasos
-- Dime tu nombre. Ahora.
-	Niño: …No. No puedo. Me va a oír.
+- Dime tu nombre de una vez.
+	Niño: …No, así no. Va a oírme la voz.
 	do Estado.cambiar_confianza_nino(-1)
+	do Estado.entrecortar_llamada("fuerte", -12.0)
 	do Estado.cortar_llamada()
 	do Estado.reproducir_efecto("ocupado", -10.0)
 	do Estado.detener_efecto("estatica")
 	=> END
-- (silencio)
+- (Silencio)
 	do Estado.reproducir_efecto("respiracion", -16.0)
-	Niño: …¿Sigue ahí? Respira muy bajito, por favor.
+	Niño: …¿Sigue ahí? Hable muy pasito, por favor.
 	do Estado.cambiar_confianza_nino(-1)
 	=> nino_pasos
 
 ~ nino_pasos
 do Estado.reproducir_efecto("pasos", -5.0)
-Niño: Espera… [wait=2] Escuché pasos.
-do Estado.reproducir_efecto("telefono", -8.0)
-Niño: Tengo que esconder el teléfono. No cuelgue…
+Niño: Espere… [wait=2] Ahí viene caminando.
+do Estado.reproducir_efecto("papel", -11.0)
+Niño: Tengo que meter el teléfono debajo de las tablas. [do Estado.entrecortar_llamada("rafaga", -13.0)][wait=0.35]No me vaya a colgar…
 do Estado.detener_efecto("estatica")
 do Estado.detener_efecto("respiracion")
 do Estado.detener_efecto("pasos")
-do Estado.detener_efecto("telefono")
+do Estado.detener_efecto("papel")
 => END
