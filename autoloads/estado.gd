@@ -154,6 +154,8 @@ var regresando_de_calle: bool = false
 var regresando_de_iglesia: bool = false
 var regresando_de_interior_iglesia: bool = false
 var regresando_de_parque: bool = false
+var regresando_de_casa_abandonada: bool = false
+var regresando_de_atico_casa: bool = false
 var cruce_superado: bool = false
 
 # VARIABLES PARA EL RETO
@@ -240,6 +242,8 @@ func reiniciar_partida() -> void:
 	regresando_de_iglesia = false
 	regresando_de_interior_iglesia = false
 	regresando_de_parque = false
+	regresando_de_casa_abandonada = false
+	regresando_de_atico_casa = false
 	cruce_superado = false
 	acusado_elegido = ""
 	pista_recien_guardada = ""

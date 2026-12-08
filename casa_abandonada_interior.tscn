@@ -1,0 +1,329 @@
+[gd_scene format=3 uid="uid://c3chab02v7x41"]
+
+[ext_resource type="Script" path="res://casa_abandonada_interior.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://cfoqk0webhs3l" path="res://Personajes/Aurelio.tscn" id="2_aurelio"]
+[ext_resource type="Texture2D" path="res://assets/investigacion/casa_abandonada/casa_interior_fondo.png" id="3_fondo"]
+[ext_resource type="PackedScene" uid="uid://cv1vko8x4qjjy" path="res://Personajes/Niño.tscn" id="4_nino"]
+
+[sub_resource type="Gradient" id="Gradient_luz"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_luz"]
+gradient = SubResource("Gradient_luz")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_muro_v"]
+size = Vector2(16, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_muro_h"]
+size = Vector2(560, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sep_izq"]
+size = Vector2(272, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sep_der"]
+size = Vector2(118, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caja"]
+size = Vector2(30, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+size = Vector2(52, 34)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+bg_color = Color(0.05, 0.06, 0.1, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.45, 0.25, 0.9)
+
+[node name="CasaAbandonadaInterior" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="FondoCasa" type="Sprite2D" parent="."]
+texture = ExtResource("3_fondo")
+centered = false
+
+[node name="LuzPuertaLuna" type="PointLight2D" parent="."]
+position = Vector2(96, 154)
+color = Color(0.45, 0.62, 0.88, 1)
+energy = 0.85
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 1.25
+
+[node name="LuzVentanaLuna" type="PointLight2D" parent="."]
+position = Vector2(158, 122)
+color = Color(0.42, 0.58, 0.84, 1)
+energy = 0.55
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 0.95
+
+[node name="GoteoTuberia" type="CPUParticles2D" parent="."]
+z_index = 4
+position = Vector2(184, 248)
+amount = 6
+lifetime = 0.72
+emission_shape = 1
+emission_sphere_radius = 1.5
+direction = Vector2(0, 1)
+spread = 4.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 12.0
+initial_velocity_max = 22.0
+scale_amount_min = 1.2
+scale_amount_max = 2.0
+color = Color(0.62, 0.8, 0.92, 0.75)
+
+[node name="PolvoAire" type="CPUParticles2D" parent="."]
+z_index = 5
+position = Vector2(280, 165)
+amount = 36
+lifetime = 6.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(220, 110)
+direction = Vector2(0.3, -1)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 5.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.84, 0.82, 0.74, 0.2)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.18, 0.21, 0.3, 1)
+
+[node name="Colisiones" type="StaticBody2D" parent="."]
+
+[node name="MuroIzq" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(52, 160)
+shape = SubResource("RectangleShape2D_muro_v")
+
+[node name="MuroDer" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(508, 160)
+shape = SubResource("RectangleShape2D_muro_v")
+
+[node name="MuroNortePiso" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(280, 174)
+shape = SubResource("RectangleShape2D_muro_h")
+
+[node name="MuroSurSotano" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(280, 318)
+shape = SubResource("RectangleShape2D_muro_h")
+
+[node name="SeparadorSotanoIzq" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(188, 252)
+shape = SubResource("RectangleShape2D_sep_izq")
+
+[node name="SeparadorSotanoDer" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(455, 252)
+shape = SubResource("RectangleShape2D_sep_der")
+
+[node name="CajaCol" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(478, 202)
+shape = SubResource("RectangleShape2D_caja")
+
+[node name="PuertaSalida" type="Area2D" parent="."]
+position = Vector2(96, 198)
+
+[node name="Colision" type="CollisionShape2D" parent="PuertaSalida"]
+shape = SubResource("RectangleShape2D_area")
+
+[node name="Aviso" type="Label" parent="PuertaSalida"]
+visible = false
+z_index = 20
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_left = -64.0
+offset_top = -42.0
+offset_right = 192.0
+offset_bottom = -20.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Salir de la casa"
+horizontal_alignment = 1
+
+[node name="ZonaEscaleraAtico" type="Area2D" parent="."]
+position = Vector2(256, 192)
+
+[node name="Colision" type="CollisionShape2D" parent="ZonaEscaleraAtico"]
+shape = SubResource("RectangleShape2D_area")
+
+[node name="Aviso" type="Label" parent="ZonaEscaleraAtico"]
+visible = false
+z_index = 20
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_left = -68.0
+offset_top = -44.0
+offset_right = 196.0
+offset_bottom = -22.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Subir al segundo piso"
+horizontal_alignment = 1
+
+[node name="ZonaEscombros" type="Area2D" parent="."]
+position = Vector2(404, 192)
+
+[node name="Colision" type="CollisionShape2D" parent="ZonaEscombros"]
+shape = SubResource("RectangleShape2D_area")
+
+[node name="Aviso" type="Label" parent="ZonaEscombros"]
+visible = false
+z_index = 20
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_left = -64.0
+offset_top = -42.0
+offset_right = 192.0
+offset_bottom = -20.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Examinar escombros"
+horizontal_alignment = 1
+
+[node name="ZonaCajaDerecha" type="Area2D" parent="."]
+position = Vector2(456, 202)
+
+[node name="Colision" type="CollisionShape2D" parent="ZonaCajaDerecha"]
+shape = SubResource("RectangleShape2D_area")
+
+[node name="Aviso" type="Label" parent="ZonaCajaDerecha"]
+visible = false
+z_index = 20
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_left = -64.0
+offset_top = -42.0
+offset_right = 192.0
+offset_bottom = -20.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Revisar caja"
+horizontal_alignment = 1
+
+[node name="ZonaSotanoTuberia" type="Area2D" parent="."]
+position = Vector2(198, 294)
+
+[node name="Colision" type="CollisionShape2D" parent="ZonaSotanoTuberia"]
+shape = SubResource("RectangleShape2D_area")
+
+[node name="Aviso" type="Label" parent="ZonaSotanoTuberia"]
+visible = false
+z_index = 20
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_left = -68.0
+offset_top = -44.0
+offset_right = 196.0
+offset_bottom = -22.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Examinar sótano"
+horizontal_alignment = 1
+
+[node name="ZonaSotanoEsquina" type="Area2D" parent="."]
+position = Vector2(448, 294)
+
+[node name="Colision" type="CollisionShape2D" parent="ZonaSotanoEsquina"]
+shape = SubResource("RectangleShape2D_area")
+
+[node name="Aviso" type="Label" parent="ZonaSotanoEsquina"]
+visible = false
+z_index = 20
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_left = -68.0
+offset_top = -44.0
+offset_right = 196.0
+offset_bottom = -22.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Revisar rincón"
+horizontal_alignment = 1
+
+[node name="NinoEscondido" parent="." instance=ExtResource("4_nino")]
+modulate = Color(0.24, 0.27, 0.34, 0.58)
+z_index = 2
+position = Vector2(96, 286)
+scale = Vector2(0.075, 0.075)
+
+[node name="ZonaNinoSotano" type="Area2D" parent="."]
+position = Vector2(106, 294)
+
+[node name="Colision" type="CollisionShape2D" parent="ZonaNinoSotano"]
+shape = SubResource("RectangleShape2D_area")
+
+[node name="Aviso" type="Label" parent="ZonaNinoSotano"]
+visible = false
+z_index = 20
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_left = -64.0
+offset_top = -44.0
+offset_right = 192.0
+offset_bottom = -22.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Acercarse a la sombra"
+horizontal_alignment = 1
+
+[node name="Aurelio" parent="." instance=ExtResource("2_aurelio")]
+z_index = 3
+position = Vector2(138, 182)
+scale = Vector2(0.3, 0.3)
+
+[node name="Interfaz" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Pensamiento" type="PanelContainer" parent="Interfaz"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -40.0
+offset_right = 150.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Texto" type="Label" parent="Interfaz/Pensamiento"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.88, 0.76, 1)
+theme_override_font_sizes/font_size = 7
+text = "..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
