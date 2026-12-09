@@ -1,5 +1,20 @@
 extends Node2D
 
+@export_group("Audio del lugar")
+@export var cancion_casa: AudioStream = null
+@export_file("*.ogg", "*.mp3", "*.wav") var ruta_cancion_casa: String = "res://audio/musica/casa_abandonada.mp3"
+@export var volumen_musica_db: float = -6.0
+@export var fade_entrada_seg: float = 1.0
+@export var fade_salida_seg: float = 0.8
+@export var fade_salida_final_seg: float = 0.6
+
+@export_group("Llanto del nino")
+@export var llanto_audio: AudioStream = null
+@export_file("*.ogg", "*.mp3", "*.wav") var ruta_llanto: String = "res://audio/musica/niño_llorar.mp3"
+@export var volumen_llanto_db: float = -14.0
+@export var max_distance_llanto: float = 170.0
+@export var atenuacion_llanto: float = 1.8
+
 @onready var jugador: CharacterBody2D = $Aurelio
 @onready var nino_sotano: Node2D = $NinoEscondido
 @onready var puerta_salida: Area2D = $PuertaSalida
@@ -27,6 +42,7 @@ var _tiempo_escena: float = 0.0
 var _tween_pensamiento: Tween = null
 var _linterna_pivote: Node2D = null
 var _angulo_linterna: float = deg_to_rad(28.0)
+var _reproductor_llanto: AudioStreamPlayer2D = null
 
 var _indices_notas: Dictionary = {
 	"escombros": 0,
@@ -77,7 +93,17 @@ func _ready() -> void:
 		cam.offset = Vector2(0.0, -14.0)
 
 	_configurar_linterna_direccional()
-	_configurar_nino_sotano()
+	_configurar_oyente_audio()
+	if Estado.noche == 5:
+		_configurar_nino_sotano()
+	else:
+		if nino_sotano != null:
+			nino_sotano.queue_free()
+			nino_sotano = null
+		if zona_nino != null:
+			zona_nino.monitoring = false
+			zona_nino.queue_free()
+			zona_nino = null
 	call_deferred("_ajustar_colision_pies_jugador")
 
 	aviso_salida.hide()
@@ -110,7 +136,8 @@ func _ready() -> void:
 	_conectar_zona(zona_caja, aviso_caja, "caja")
 	_conectar_zona(zona_sotano_tuberia, aviso_sotano_tuberia, "tuberia")
 	_conectar_zona(zona_sotano_esquina, aviso_sotano_esquina, "esquina")
-	_conectar_zona(zona_nino, aviso_nino, "nino")
+	if Estado.noche == 5 and zona_nino != null:
+		_conectar_zona(zona_nino, aviso_nino, "nino")
 
 	_iniciar_ambiente()
 
@@ -132,6 +159,17 @@ func _configurar_nino_sotano() -> void:
 		anim_n.play("idle")
 	# Oculto en la penumbra del sótano: apenas visible hasta que la linterna lo alumbre
 	nino_sotano.modulate = Color(0.24, 0.27, 0.34, 0.58)
+
+
+func _configurar_oyente_audio() -> void:
+	if jugador == null or not is_instance_valid(jugador):
+		return
+	if jugador.get_node_or_null("OyenteAudio2D") != null:
+		return
+	var oyente: AudioListener2D = AudioListener2D.new()
+	oyente.name = "OyenteAudio2D"
+	jugador.add_child(oyente)
+	oyente.make_current()
 
 
 func _configurar_linterna_direccional() -> void:
@@ -219,7 +257,7 @@ func _process(delta: float) -> void:
 
 
 func _actualizar_visibilidad_nino(delta: float) -> void:
-	if nino_sotano == null:
+	if nino_sotano == null or not is_instance_valid(nino_sotano):
 		return
 	var delta_pos := nino_sotano.global_position - jugador.global_position
 	var dist := delta_pos.length()
@@ -264,6 +302,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif _cerca_escalera:
 			get_viewport().set_input_as_handled()
 			_subir_al_atico()
+		elif _zona_activa == "nino" and Estado.noche == 5:
+			get_viewport().set_input_as_handled()
+			_iniciar_final_nino()
 		elif _zona_activa != "" and NOTAS_CASA.has(_zona_activa):
 			get_viewport().set_input_as_handled()
 			var lista: Array = NOTAS_CASA[_zona_activa]
@@ -273,26 +314,67 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _iniciar_ambiente() -> void:
-	if ResourceLoader.exists("res://audio/efectos_dialogos/goteo.wav"):
-		var goteo := AudioStreamPlayer.new()
-		goteo.name = "GoteoSotano"
-		goteo.stream = load("res://audio/efectos_dialogos/goteo.wav")
-		goteo.volume_db = -12.5
-		goteo.finished.connect(goteo.play)
-		add_child(goteo)
-		goteo.play()
+	if Estado.noche != 5:
+		return
+	var audio_casa: AudioStream = cancion_casa
+	if audio_casa == null and ruta_cancion_casa != "" and ResourceLoader.exists(ruta_cancion_casa):
+		audio_casa = load(ruta_cancion_casa) as AudioStream
+	Estado.entrar_lugar_cerrado("casa_abandonada", audio_casa, volumen_musica_db, fade_entrada_seg)
+	_iniciar_llanto_nino()
 
-	if ResourceLoader.exists("res://audio/efectos_dialogos/viento.mp3"):
-		var viento := AudioStreamPlayer.new()
-		viento.name = "VientoCasa"
-		var st = load("res://audio/efectos_dialogos/viento.mp3")
-		if st is AudioStreamMP3:
-			st.loop = true
-		viento.stream = st
-		viento.volume_db = -15.0
-		viento.finished.connect(viento.play)
-		add_child(viento)
-		viento.play()
+
+func _iniciar_llanto_nino() -> void:
+	if Estado.noche != 5 or nino_sotano == null or not is_instance_valid(nino_sotano):
+		return
+	if _reproductor_llanto != null and is_instance_valid(_reproductor_llanto):
+		return
+
+	var audio_llanto: AudioStream = _resolver_audio_llanto()
+	if audio_llanto == null:
+		return
+
+	_activar_bucle_stream(audio_llanto)
+	var llanto: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+	llanto.name = "LlantoNino"
+	llanto.position = Vector2.ZERO
+	llanto.stream = audio_llanto
+	llanto.volume_db = volumen_llanto_db
+	llanto.max_distance = max_distance_llanto
+	llanto.attenuation = atenuacion_llanto
+	llanto.process_mode = Node.PROCESS_MODE_INHERIT
+	nino_sotano.add_child(llanto)
+	llanto.play()
+	_reproductor_llanto = llanto
+
+
+func _resolver_audio_llanto() -> AudioStream:
+	if llanto_audio != null:
+		return llanto_audio
+	if ruta_llanto != "" and ResourceLoader.exists(ruta_llanto):
+		var stream: AudioStream = load(ruta_llanto) as AudioStream
+		if stream != null:
+			return stream
+	for base_nombre: String in ["niño_llorar", "nino_llorar"]:
+		for ext: String in ["ogg", "mp3", "wav"]:
+			var candidata: String = "res://audio/musica/%s.%s" % [base_nombre, ext]
+			if ResourceLoader.exists(candidata):
+				var stream_alt: AudioStream = load(candidata) as AudioStream
+				if stream_alt != null:
+					return stream_alt
+	push_warning("No se encontró el audio de llanto del niño: " + ruta_llanto)
+	return null
+
+
+func _activar_bucle_stream(audio: AudioStream) -> void:
+	var mp3: AudioStreamMP3 = audio as AudioStreamMP3
+	if mp3 != null:
+		mp3.loop = true
+	var ogg: AudioStreamOggVorbis = audio as AudioStreamOggVorbis
+	if ogg != null:
+		ogg.loop = true
+	var wav: AudioStreamWAV = audio as AudioStreamWAV
+	if wav != null:
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
 
 
 func _mostrar_pensamiento(texto: String) -> void:
@@ -307,11 +389,42 @@ func _mostrar_pensamiento(texto: String) -> void:
 	_tween_pensamiento.tween_callback(panel_pensamiento.hide)
 
 
+func _desvanecer_llanto(duracion: float) -> void:
+	if _reproductor_llanto == null or not is_instance_valid(_reproductor_llanto) or not _reproductor_llanto.playing:
+		return
+	var tween_llanto: Tween = create_tween()
+	tween_llanto.tween_property(_reproductor_llanto, "volume_db", -60.0, duracion).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tween_llanto.tween_callback(_reproductor_llanto.stop)
+
+
+func _iniciar_final_nino() -> void:
+	if _saliendo or Estado.noche != 5:
+		return
+	_saliendo = true
+	if aviso_nino != null:
+		aviso_nino.hide()
+	if jugador != null and is_instance_valid(jugador):
+		jugador.velocity = Vector2.ZERO
+		jugador.set_physics_process(false)
+
+	Estado.salir_a_calle(fade_salida_final_seg)
+	_desvanecer_llanto(fade_salida_final_seg)
+	if fade_salida_final_seg > 0.0:
+		await get_tree().create_timer(fade_salida_final_seg).timeout
+
+	Estado.detener_musica()
+	Estado.detener_todos_los_efectos()
+	Estado.final_actual = "final_nino"
+	Estado.juego_terminado.emit("final_nino")
+	Transicion.cambiar_escena("res://final_nino.tscn", "", 0.8)
+
+
 func _subir_al_atico() -> void:
 	if _saliendo:
 		return
 	_saliendo = true
 	aviso_escalera.hide()
+	_desvanecer_llanto(0.35)
 	Estado.detener_todos_los_efectos()
 	Estado.reproducir_efecto("pasos", -8.0)
 	Transicion.cambiar_escena("res://casa_abandonada_atico.tscn", "Segundo piso", 0.55)
@@ -321,6 +434,8 @@ func _salir_a_calle_iglesia() -> void:
 	if _saliendo:
 		return
 	_saliendo = true
+	Estado.salir_a_calle(fade_salida_seg)
+	_desvanecer_llanto(fade_salida_seg)
 	Estado.detener_todos_los_efectos()
 	Estado.reproducir_efecto("puerta", -6.0)
 	Estado.regresando_de_casa_abandonada = true

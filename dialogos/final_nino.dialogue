@@ -1,0 +1,32 @@
+~ nino
+# Imagen 1
+El sótano olía a humedad y a tiempo detenido.
+Aurelio: …Ahí estás.
+# Imagen 2
+do! avanzar_imagen()
+Niño: ¿Es usted? ¿El de la radio?
+Aurelio: Sí. Ya estoy aquí. Tranquilo.
+# Imagen 3
+do! avanzar_imagen()
+Niño: Sabía que alguien iba a escucharme.
+Aurelio: Dame la mano. No la sueltes pase lo que pase.
+# Imagen 4
+do! avanzar_imagen()
+Niño: Arriba… ¿oye eso? Son sus pasos.
+Aurelio: Entonces no perdamos tiempo.
+# Imagen 5
+do! avanzar_imagen()
+Aurelio: No mires atrás. Corre.
+Niño: ¡Se acerca!
+Las escaleras crujían, pero ninguno de los dos se detuvo.
+# Imagen 6
+do! avanzar_imagen()
+Aurelio: Más rápido. Ya casi estamos fuera.
+# Imagen 7
+do! avanzar_imagen()
+Aurelio: Mira. Ya está amaneciendo.
+Niño: Ya no se oye nada… ¿se fue?
+Aurelio: Por esta noche, sí.
+Niño: Gracias por escucharme.
+Algunas voces solo necesitan que alguien las escuche.
+=> END

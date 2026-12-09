@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dwfwjjlia1gdv"]
 
-[ext_resource type="Script" path="res://Personajes/npc_mundo.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://Personajes/Sprits/Encapuchado/sheet.png" id="2_sheet"]
+[ext_resource type="Script" uid="uid://i74dca4l0trk" path="res://Personajes/npc_mundo.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://hxtpkv47occc" path="res://Personajes/Sprits/Encapuchado/sheet.png" id="2_sheet"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pies"]
 size = Vector2(15, 9)
@@ -27,23 +27,6 @@ tracks/0/keys = {
 "values": [0]
 }
 
-[sub_resource type="Animation" id="Animation_idle"]
-resource_name = "idle"
-length = 1.2
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.6),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [0, 2]
-}
-
 [sub_resource type="Animation" id="Animation_down"]
 resource_name = "down"
 length = 0.68
@@ -59,6 +42,23 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 1]
+}
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 2]
 }
 
 [sub_resource type="Animation" id="Animation_left"]
@@ -122,7 +122,8 @@ _data = {
 &"up": SubResource("Animation_up")
 }
 
-[node name="EncapuchadoCalle" type="CharacterBody2D"]
+[node name="EncapuchadoCalle" type="CharacterBody2D" unique_id=1626918055]
+scale = Vector2(0.7999999, 0.8400002)
 script = ExtResource("1_script")
 id_npc = "encapuchado"
 nombre_mostrar = "Figura encapuchada"
@@ -130,27 +131,25 @@ rol_mostrar = "Sombra en la farola"
 texto_aviso = "[E] Observar figura"
 ruta_sheet = "res://Personajes/Sprits/Encapuchado/sheet.png"
 escala_sprite = 0.21
-tiene_farol = false
-modo_tragaluz = false
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1945146738]
 position = Vector2(0, -3)
 scale = Vector2(0.21, 0.21)
 texture = ExtResource("2_sheet")
 hframes = 4
 vframes = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=942057488]
 position = Vector2(0, 14)
 shape = SubResource("RectangleShape2D_pies")
 
-[node name="AreaInteraccion" type="Area2D" parent="."]
+[node name="AreaInteraccion" type="Area2D" parent="." unique_id=100885918]
 position = Vector2(0, 8)
 
-[node name="Colision" type="CollisionShape2D" parent="AreaInteraccion"]
+[node name="Colision" type="CollisionShape2D" parent="AreaInteraccion" unique_id=61364527]
 shape = SubResource("CircleShape2D_inter")
 
-[node name="Aviso" type="Label" parent="."]
+[node name="Aviso" type="Label" parent="." unique_id=262592307]
 visible = false
 z_index = 20
 material = SubResource("CanvasItemMaterial_aviso")
@@ -167,5 +166,5 @@ text = "[E] Observar figura"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1578653700]
 libraries/ = SubResource("AnimationLibrary_npc")

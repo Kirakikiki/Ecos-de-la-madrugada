@@ -2,6 +2,7 @@ extends Control
 
 const RUTA_DIALOGO_ACUSACION := "res://dialogos/final_acusacion.dialogue"
 const ESCENA_MENU := "res://pantalla_inicio.tscn"
+const PantallaTituloFinalScene: PackedScene = preload("res://ui/pantalla_titulo_final.tscn")
 
 const RETRATOS := {
 	"ernesto": "res://assets/sospechosos/ernesto.jpg",
@@ -21,11 +22,9 @@ const TITULOS_CIERRE := {
 }
 
 var _retrato: TextureRect
-var _titulo_lbl: Label
-var _sub_lbl: Label
+var _pantalla_titulo: Control = null
 var _musica: AudioStreamPlayer
 var _desenlace_id: String = ""
-var _listo_para_salir: bool = false
 var _saliendo: bool = false
 
 
@@ -73,32 +72,9 @@ func _construir_ui() -> void:
 		_retrato.texture = load(ruta_img)
 	add_child(_retrato)
 
-	_titulo_lbl = Label.new()
-	_titulo_lbl.set_anchors_preset(Control.PRESET_CENTER)
-	_titulo_lbl.offset_left = -150
-	_titulo_lbl.offset_right = 150
-	_titulo_lbl.offset_top = -18
-	_titulo_lbl.offset_bottom = 6
-	_titulo_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_titulo_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_titulo_lbl.add_theme_color_override("font_color", Color("e8b86a"))
-	_titulo_lbl.add_theme_font_size_override("font_size", 12)
-	_titulo_lbl.modulate.a = 0.0
-	add_child(_titulo_lbl)
-
-	_sub_lbl = Label.new()
-	_sub_lbl.set_anchors_preset(Control.PRESET_CENTER)
-	_sub_lbl.offset_left = -150
-	_sub_lbl.offset_right = 150
-	_sub_lbl.offset_top = 10
-	_sub_lbl.offset_bottom = 28
-	_sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_sub_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_sub_lbl.add_theme_color_override("font_color", Color("9e9278"))
-	_sub_lbl.add_theme_font_size_override("font_size", 7)
-	_sub_lbl.text = "Pulsa [E] para volver al menú"
-	_sub_lbl.modulate.a = 0.0
-	add_child(_sub_lbl)
+	_pantalla_titulo = PantallaTituloFinalScene.instantiate() as Control
+	_pantalla_titulo.volver_al_menu_solicitado.connect(_salir_al_menu)
+	add_child(_pantalla_titulo)
 
 	_musica = AudioStreamPlayer.new()
 	_musica.name = "MusicaFinal"
@@ -127,21 +103,8 @@ func _ejecutar_secuencia() -> void:
 	else:
 		_desenlace_id = Estado.final_actual
 
-	_titulo_lbl.text = "— %s —" % TITULOS_CIERRE.get(_desenlace_id, "Fin del turno")
-	var t_cierre := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	t_cierre.tween_property(_titulo_lbl, "modulate:a", 1.0, 1.1)
-	t_cierre.tween_property(_sub_lbl, "modulate:a", 1.0, 1.4)
-	await t_cierre.finished
-
-	_listo_para_salir = true
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if not _listo_para_salir or _saliendo:
-		return
-	if event.is_action_pressed("interactuar") or event.is_action_pressed("ui_accept"):
-		get_viewport().set_input_as_handled()
-		_salir_al_menu()
+	var titulo_cierre: String = str(TITULOS_CIERRE.get(_desenlace_id, "Fin del turno"))
+	await _pantalla_titulo.mostrar_titulo_final(titulo_cierre)
 
 
 func _salir_al_menu() -> void:

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dmft1oxx6oq05"
+path="res://.godot/imported/final_nino.dialogue-251f30a9a3a3345d544e7c7f7668c1e5.tres"
+
+[deps]
+
+source_file="res://dialogos/final_nino.dialogue"
+dest_files=["res://.godot/imported/final_nino.dialogue-251f30a9a3a3345d544e7c7f7668c1e5.tres"]
+
+[params]
+
+defaults=true

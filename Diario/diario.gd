@@ -7,6 +7,7 @@ const ESCENAS_SIN_DIARIO: Array[String] = [
 	"res://reto_cruce.tscn",
 	"res://final_apagon.tscn",
 	"res://final_sin_rumbo.tscn",
+	"res://final_nino.tscn",
 	"res://final_placeholder.tscn",
 ]
 
