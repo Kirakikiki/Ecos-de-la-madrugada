@@ -74,3 +74,8 @@ Gaspar: Esa cuadra tiene maña. Las lámparas no se caen por azar: se apagan jus
 do Estado.detener_efecto("farola")
 do Estado.detener_efecto("pasos")
 => END
+
+~ encapuchado_aviso
+Locutor: Hay alguien parado junto a la farola…
+Locutor: No se mueve. Mejor no acercarme.
+=> END

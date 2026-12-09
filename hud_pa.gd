@@ -1,7 +1,9 @@
 extends CanvasLayer
 
 @export var fuente: Font          # opcional: arrastra aquí tu fuente pixelada
-@export var tamano_fuente = 8
+@export var tamano_fuente: int = 8
+@export_group("Posicion")
+@export var margen_esquina: Vector2i = Vector2i(6, 6)
 @export var escenas_visibles: Array[String] = [
 	"res://calle.tscn",
 	"res://calle_iglesia.tscn",
@@ -28,70 +30,120 @@ var brillo: Array[float] = []
 var chispa: Array[float] = []
 var onda: Array[float] = []
 var encendido: Array[bool] = []
+var _tweens: Array[Tween] = []
+var _ultima_escena: String = ""
 var lienzo: Control
 var tiempo = 0.0
 
 func _ready():
 	layer = 90    # sobre el visor (80), bajo el diario (110)
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	visible = false
 	total = Estado.PA_MAXIMO
-	for i in total:
+	for i: int in range(total):
 		brillo.append(1.0)
 		chispa.append(0.0)
 		onda.append(0.0)
 		encendido.append(true)
+		_tweens.append(null)
 
 	lienzo = Control.new()
 	lienzo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	lienzo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	lienzo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lienzo.draw.connect(_dibujar)
 	lienzo.resized.connect(lienzo.queue_redraw)
 	add_child(lienzo)
 
 	Estado.pa_cambio.connect(_on_pa)
-	_on_pa(Estado.pa, false)
+	refrescar(false)
 
 func _process(delta):
 	tiempo += delta
-	var escena = get_tree().current_scene
-	var debe_verse = escena != null and escena.scene_file_path in escenas_visibles
+	var escena: Node = get_tree().current_scene
+	var ruta_escena: String = escena.scene_file_path if escena != null else ""
+	var pausa_abierta: bool = is_instance_valid(MenuPausa) and MenuPausa.visible
+	var debe_verse: bool = escena != null and ruta_escena in escenas_visibles and not pausa_abierta
+	if debe_verse and (not visible or ruta_escena != _ultima_escena):
+		_ultima_escena = ruta_escena
+		refrescar(false)
+	elif not debe_verse:
+		_ultima_escena = ruta_escena
 	if visible != debe_verse:
 		visible = debe_verse
 	if visible:
 		lienzo.queue_redraw()
 
 
+func refrescar(animar: bool = false) -> void:
+	_sincronizar_pa(int(Estado.pa), animar and visible)
+
+
 func _on_pa(valor: int, animar: bool = true):
-	var retraso = 0.0
-	for i in total:
-		var debe = i < valor
+	_sincronizar_pa(valor, animar and visible)
+
+
+func _sincronizar_pa(valor: int, animar: bool) -> void:
+	var pa_objetivo: int = clampi(valor, 0, total)
+	if not animar:
+		for i: int in range(total):
+			_cancelar_tween(i)
+			var debe: bool = i < pa_objetivo
+			encendido[i] = debe
+			brillo[i] = 1.0 if debe else 0.0
+			chispa[i] = 0.0
+			onda[i] = 0.0
+		if is_instance_valid(lienzo):
+			lienzo.queue_redraw()
+		return
+
+	var retraso: float = 0.0
+	for i: int in range(total):
+		var debe: bool = i < pa_objetivo
 		if debe == encendido[i]:
+			var tw_actual: Tween = _tweens[i]
+			if tw_actual == null or not tw_actual.is_running():
+				brillo[i] = 1.0 if debe else 0.0
+				chispa[i] = 0.0
+				onda[i] = 0.0
 			continue
 		encendido[i] = debe
-		if not animar:
-			brillo[i] = 1.0 if debe else 0.0
-			continue
 		if debe:
 			_encender(i, retraso)
 		else:
 			_apagar(i, retraso)
 		retraso += 0.12
 
+func _cancelar_tween(i: int) -> void:
+	if i >= 0 and i < _tweens.size():
+		var tw: Tween = _tweens[i]
+		if tw != null and tw.is_running():
+			tw.kill()
+		_tweens[i] = null
+
 func _apagar(i, retraso):
-	var t = create_tween().set_parallel(true)
+	_cancelar_tween(i)
+	chispa[i] = 0.0
+	onda[i] = 0.0
+	var t: Tween = create_tween().set_parallel(true)
 	t.tween_method(func(v): chispa[i] = v, 1.0, 0.0, 0.4).set_delay(retraso)
 	t.tween_method(func(v): onda[i] = v, 0.0, 1.0, 0.55).set_delay(retraso)
 	t.tween_method(func(v): brillo[i] = v, brillo[i], 0.0, 0.5).set_delay(retraso + 0.05)
+	_tweens[i] = t
 
 func _encender(i, retraso):
-	var t = create_tween().set_parallel(true)
+	_cancelar_tween(i)
+	chispa[i] = 0.0
+	onda[i] = 0.0
+	var t: Tween = create_tween().set_parallel(true)
 	t.tween_method(func(v): brillo[i] = v, brillo[i], 1.0, 0.45).set_delay(retraso)
 	t.tween_method(func(v): chispa[i] = v, 0.6, 0.0, 0.45).set_delay(retraso)
+	_tweens[i] = t
 
 func _dibujar():
 	var fnt = fuente if fuente else ThemeDB.fallback_font
 	var ancho = 26 + (total - 1) * SEPARACION + 14
-	var origen = Vector2(MARGEN, lienzo.size.y - ALTO - MARGEN).floor()
+	var origen: Vector2 = Vector2(margen_esquina).floor()
 
 	# Panel
 	lienzo.draw_rect(Rect2(origen, Vector2(ancho, ALTO)), PANEL)
