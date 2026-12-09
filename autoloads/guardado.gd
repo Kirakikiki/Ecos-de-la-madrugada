@@ -40,6 +40,8 @@ func reiniciar_partida() -> void:
 	if is_instance_valid(Diario) and Diario.has_method("reiniciar"):
 		Diario.reiniciar()
 	if is_instance_valid(HudPa):
+		if HudPa.has_method("refrescar"):
+			HudPa.refrescar(false)
 		HudPa.hide()
 	tomar_instantanea()
 
@@ -102,6 +104,8 @@ func cargar_de_espacio(i: int) -> bool:
 
 	get_tree().paused = false
 	if is_instance_valid(HudPa):
+		if HudPa.has_method("refrescar"):
+			HudPa.refrescar(false)
 		HudPa.hide()
 	if is_instance_valid(Diario):
 		if Diario.has_method("reiniciar"):
@@ -193,6 +197,8 @@ func _aplicar_instantanea(d: Dictionary) -> void:
 	Estado.noche = clampi(int(d.get("noche", 1)), 1, 6)
 	Estado.pa = Estado.PA_MAXIMO
 	Estado.pa_cambio.emit(Estado.pa)
+	if is_instance_valid(HudPa) and HudPa.has_method("refrescar"):
+		HudPa.refrescar(false)
 
 	Estado.diario.clear()
 	for p in d.get("diario", []):

@@ -16,10 +16,8 @@
 [ext_resource type="Script" uid="uid://c0ytkxv2d8rjd" path="res://farola_apagada_casa.gd" id="13_a7iik"]
 [ext_resource type="PackedScene" uid="uid://crg3ifmdinsn1" path="res://pista.tscn" id="14_r5cip"]
 [ext_resource type="PackedScene" path="res://Personajes/Rosa.tscn" id="15_rosa"]
-[ext_resource type="PackedScene" path="res://Personajes/NpcJulian.tscn" id="16_julian"]
-[ext_resource type="PackedScene" path="res://Personajes/Encapuchado.tscn" id="17_encapuchado"]
-[ext_resource type="PackedScene" path="res://Personajes/NinoTragaluz.tscn" id="18_nino_tragaluz"]
 [ext_resource type="PackedScene" uid="uid://r1odrnweqyv0" path="res://visor.tscn" id="16_j2b18"]
+[ext_resource type="PackedScene" path="res://Personajes/NpcJulian.tscn" id="16_julian"]
 
 [sub_resource type="Gradient" id="Gradient_luz"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -138,12 +136,12 @@ script = ExtResource("5_farola")
 [node name="CasaAbandonada" type="Sprite2D" parent="Escenario" unique_id=756736569]
 modulate = Color(0.82, 0.84, 0.92, 1)
 z_index = 2
-position = Vector2(1271, 79)
-scale = Vector2(0.37168628, 0.38589978)
+position = Vector2(1258.0001, 64)
+scale = Vector2(0.25688994, 0.26690122)
 texture = ExtResource("12_casa_aband")
 
 [node name="LuzLunaCasa" type="PointLight2D" parent="Escenario" unique_id=1603060658]
-position = Vector2(1220, 56)
+position = Vector2(1242, 92)
 color = Color(0.46, 0.58, 0.82, 1)
 energy = 0.78
 texture = SubResource("GradientTexture2D_luz")
@@ -272,7 +270,7 @@ position = Vector2(7, 176)
 shape = SubResource("RectangleShape2D_v")
 
 [node name="Derecha" type="CollisionShape2D" parent="Limites" unique_id=1148794691]
-position = Vector2(1364, 180)
+position = Vector2(1358, 179)
 shape = SubResource("RectangleShape2D_v")
 
 [node name="Arriba" type="CollisionShape2D" parent="Limites" unique_id=473298816]
@@ -355,7 +353,7 @@ horizontal_alignment = 1
 position = Vector2(1220, 150)
 
 [node name="Colision" type="CollisionShape2D" parent="ZonaCasaAbandonada" unique_id=1982591389]
-position = Vector2(62, -41)
+position = Vector2(32, -77)
 shape = SubResource("RectangleShape2D_area")
 
 [node name="Aviso" type="Label" parent="ZonaCasaAbandonada" unique_id=1472077478]
@@ -371,7 +369,7 @@ theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
-text = "[E] Examinar casa abandonada"
+text = "[E] Entrar a la casa abandonada"
 horizontal_alignment = 1
 
 [node name="Bancas" type="Node2D" parent="." unique_id=611291012]
@@ -507,7 +505,7 @@ position = Vector2(557, 157)
 id = "migas_sendero"
 
 [node name="Pista10" parent="." unique_id=1894523107 instance=ExtResource("14_r5cip")]
-position = Vector2(1245, 165)
+position = Vector2(1317, 167)
 id = "tabla_estrella"
 
 [node name="HabitantesCalleIglesia" type="Node2D" parent="." unique_id=236806777]
@@ -524,17 +522,5 @@ direccion_inicial = "derecha"
 patrulla_offset = Vector2(108, 0)
 velocidad_patrulla = 21.0
 
-[node name="EncapuchadoCalle" parent="HabitantesCalleIglesia" unique_id=1549229106 instance=ExtResource("17_encapuchado")]
-position = Vector2(1188, 254)
-direccion_inicial = "izquierda"
-patrulla_offset = Vector2(40, 0)
-velocidad_patrulla = 11.0
-pausa_min = 3.5
-pausa_max = 6.0
-
-[node name="NinoTragaluz" parent="HabitantesCalleIglesia" unique_id=78697500 instance=ExtResource("18_nino_tragaluz")]
-z_index = 2
-position = Vector2(1316, 138)
-usar_z_dinamico = false
 [node name="Visor" parent="." unique_id=895786614 instance=ExtResource("16_j2b18")]
 visible = false

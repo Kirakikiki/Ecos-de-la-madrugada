@@ -21,6 +21,14 @@ const RUTAS_MUSICA: Dictionary = {
 	"tension": "res://audio/tension.mp3",
 	"amenaza": "res://audio/amenaza.mp3",
 }
+const CARPETA_MUSICA_LUGARES: String = "res://audio/musica/"
+const EXTENSIONES_AUDIO: Array[String] = ["ogg", "mp3", "wav"]
+const LUGARES_MUSICA: Dictionary = {
+	"iglesia": "noche_iglesia",
+	"parque": "noche_parque",
+	"casa_abandonada": "casa_abandonada",
+}
+const LUGARES_CONTINUOS: Array[String] = ["casa_abandonada"]
 
 const EFECTOS_LINEA_TELEFONICA := [
 	"estatica",
@@ -119,6 +127,10 @@ const FINALES_ALT = {
 			"El culpable sigue suelto entre nosotros. Pero esta mañana, al menos, alguien entró vivo a su casa."
 		]
 	},
+	"final_nino": {
+		"titulo": "Primera luz",
+		"lineas": []
+	},
 	"sin_rumbo": {
 		"titulo": "Noche sin nombre",
 		"lineas": [
@@ -129,6 +141,12 @@ const FINALES_ALT = {
 		]
 	}
 }
+
+
+func obtener_titulo_final(id_final: String, respaldo: String = "Fin del turno") -> String:
+	var datos: Dictionary = FINALES_ALT.get(id_final, {})
+	var titulo: String = str(datos.get("titulo", "")).strip_edges()
+	return titulo if titulo != "" else respaldo
 
 const ESCENAS_FINALES = {
 	"sin_rumbo": "res://final_sin_rumbo.tscn",
@@ -154,6 +172,8 @@ var regresando_de_calle: bool = false
 var regresando_de_iglesia: bool = false
 var regresando_de_interior_iglesia: bool = false
 var regresando_de_parque: bool = false
+var regresando_de_casa_abandonada: bool = false
+var regresando_de_atico_casa: bool = false
 var cruce_superado: bool = false
 
 # VARIABLES PARA EL RETO
@@ -168,6 +188,10 @@ var calle_actual: String = "iglesia"
 # Reproductores de efectos de sonido, línea telefónica y música persistente
 var reproductores_efectos: Dictionary = {}
 var _reproductor_musica: AudioStreamPlayer = null
+var _reproductor_lugar: AudioStreamPlayer = null
+var _tween_lugar: Tween = null
+var _en_lugar_cerrado: bool = false
+var _lugar_cerrado_actual: String = ""
 var musica_actual: String = ""
 var _linea_activa: bool = false
 var _reproductor_linea: AudioStreamPlayer = null
@@ -180,6 +204,7 @@ var saltar_intro_menu: bool = false
 func _ready() -> void:
 	_configurar_bus_llamada_radio()
 	_asegurar_reproductor_musica()
+	_asegurar_reproductor_lugar()
 
 
 func _configurar_bus_llamada_radio() -> void:
@@ -208,6 +233,15 @@ func _asegurar_reproductor_musica() -> void:
 	_reproductor_musica.name = "MusicaJuego"
 	_reproductor_musica.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_reproductor_musica)
+
+
+func _asegurar_reproductor_lugar() -> void:
+	if _reproductor_lugar != null and is_instance_valid(_reproductor_lugar):
+		return
+	_reproductor_lugar = AudioStreamPlayer.new()
+	_reproductor_lugar.name = "MusicaLugarCerrado"
+	_reproductor_lugar.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_reproductor_lugar)
 
 
 # ---------------------------------------------------------
@@ -241,6 +275,8 @@ func reiniciar_partida() -> void:
 	regresando_de_iglesia = false
 	regresando_de_interior_iglesia = false
 	regresando_de_parque = false
+	regresando_de_casa_abandonada = false
+	regresando_de_atico_casa = false
 	cruce_superado = false
 	acusado_elegido = ""
 	pista_recien_guardada = ""
@@ -269,6 +305,8 @@ func tiene_hallazgo(id: String) -> bool:
 # ---------------------------------------------------------
 
 func ir_a_cabina() -> void:
+	if _en_lugar_cerrado:
+		salir_a_calle(0.0)
 	detener_todos_los_efectos()
 	Transicion.cambiar_escena(
 		ESCENA_CABINA,
@@ -280,6 +318,8 @@ func ir_a_exploracion(
 	duracion: float = 0.6,
 	reiniciar_interaccion: bool = true
 ) -> void:
+	if _en_lugar_cerrado:
+		salir_a_calle(0.0)
 	if reiniciar_interaccion:
 		interactuo_en_calle = false
 
@@ -337,6 +377,9 @@ func gastar_pa(n: int = 1) -> bool:
 func reiniciar_pa() -> void:
 	pa = PA_MAXIMO
 	pa_cambio.emit(pa)
+	var hud_pa: Node = get_node_or_null("/root/HudPa")
+	if hud_pa != null and hud_pa.has_method("refrescar"):
+		hud_pa.refrescar(false)
 
 
 # ---------------------------------------------------------
@@ -482,6 +525,8 @@ func avisar_autoridades() -> void:
 
 
 func cambiar_musica(nombre) -> void:
+	if _en_lugar_cerrado:
+		return
 	_asegurar_reproductor_musica()
 
 	var nombre_str: String = str(nombre)
@@ -507,27 +552,180 @@ func cambiar_musica(nombre) -> void:
 		push_warning("No se pudo cargar la música: " + ruta)
 		return
 
-	var mp3: AudioStreamMP3 = audio as AudioStreamMP3
-	if mp3 != null:
-		mp3.loop = true
-	var ogg: AudioStreamOggVorbis = audio as AudioStreamOggVorbis
-	if ogg != null:
-		ogg.loop = true
+	_activar_bucle_audio(audio)
 
 	musica_actual = nombre_str
+	_reproductor_musica.volume_db = 0.0
 	_reproductor_musica.stream = audio
 	_reproductor_musica.play()
 	musica_cambio.emit(nombre_str)
 
 
 func detener_musica() -> void:
+	_en_lugar_cerrado = false
+	_lugar_cerrado_actual = ""
+	if _tween_lugar != null and _tween_lugar.is_running():
+		_tween_lugar.kill()
 	if _reproductor_musica != null and is_instance_valid(_reproductor_musica) and _reproductor_musica.playing:
 		_reproductor_musica.stop()
+	if _reproductor_lugar != null and is_instance_valid(_reproductor_lugar) and _reproductor_lugar.playing:
+		_reproductor_lugar.stop()
 	musica_actual = ""
 
 
 func estatica(intensidad: float) -> void:
+	if _en_lugar_cerrado:
+		return
 	estatica_cambio.emit(intensidad)
+
+
+func esta_en_lugar_cerrado() -> bool:
+	return _en_lugar_cerrado
+
+
+func entrar_lugar_cerrado(
+	nombre_lugar: String,
+	cancion_personalizada: AudioStream = null,
+	volumen_db: float = -6.0,
+	fade_entrada: float = 1.0
+) -> void:
+	_asegurar_reproductor_lugar()
+	if (
+		nombre_lugar in LUGARES_CONTINUOS
+		and _en_lugar_cerrado
+		and _lugar_cerrado_actual == nombre_lugar
+		and _reproductor_lugar != null
+		and is_instance_valid(_reproductor_lugar)
+		and _reproductor_lugar.playing
+	):
+		var escena_cont: Node = get_tree().current_scene
+		if escena_cont != null:
+			_detener_audio_escena(escena_cont)
+		return
+
+	detener_musica()
+	detener_todos_los_efectos()
+
+	_en_lugar_cerrado = true
+	_lugar_cerrado_actual = nombre_lugar
+
+	var escena_actual: Node = get_tree().current_scene
+	if escena_actual != null:
+		_detener_audio_escena(escena_actual)
+
+	var audio: AudioStream = cancion_personalizada
+	if audio == null:
+		var ruta: String = _buscar_ruta_musica_lugar(nombre_lugar)
+		if ruta == "":
+			push_warning("No se encontró la música para '%s' en %s" % [nombre_lugar, CARPETA_MUSICA_LUGARES])
+			_reproductor_lugar.stop()
+			_reproductor_lugar.stream = null
+			return
+		audio = load(ruta) as AudioStream
+		if audio == null:
+			push_warning("No se pudo cargar la música del lugar: " + ruta)
+			_reproductor_lugar.stop()
+			_reproductor_lugar.stream = null
+			return
+
+	_activar_bucle_audio(audio)
+	_reproductor_lugar.stream = audio
+
+	if fade_entrada > 0.0:
+		_reproductor_lugar.volume_db = -60.0
+		_reproductor_lugar.play()
+		_tween_lugar = create_tween()
+		_tween_lugar.tween_property(_reproductor_lugar, "volume_db", volumen_db, fade_entrada).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	else:
+		_reproductor_lugar.volume_db = volumen_db
+		_reproductor_lugar.play()
+
+
+func salir_a_calle(fade_salida: float = 0.8) -> void:
+	_en_lugar_cerrado = false
+	_lugar_cerrado_actual = ""
+	musica_actual = ""
+
+	if _tween_lugar != null and _tween_lugar.is_running():
+		_tween_lugar.kill()
+
+	if _reproductor_lugar != null and is_instance_valid(_reproductor_lugar) and _reproductor_lugar.playing:
+		if fade_salida > 0.0:
+			_tween_lugar = create_tween()
+			_tween_lugar.tween_property(_reproductor_lugar, "volume_db", -60.0, fade_salida).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+			_tween_lugar.tween_callback(_reproductor_lugar.stop)
+		else:
+			_reproductor_lugar.stop()
+
+
+func _buscar_ruta_musica_lugar(nombre_lugar: String) -> String:
+	var clave: String = str(LUGARES_MUSICA.get(nombre_lugar, nombre_lugar))
+	for ext: String in EXTENSIONES_AUDIO:
+		var candidata: String = "%s%s.%s" % [CARPETA_MUSICA_LUGARES, clave, ext]
+		if ResourceLoader.exists(candidata):
+			return candidata
+	return ""
+
+
+func _activar_bucle_audio(audio: AudioStream) -> void:
+	var mp3: AudioStreamMP3 = audio as AudioStreamMP3
+	if mp3 != null:
+		mp3.loop = true
+	var ogg: AudioStreamOggVorbis = audio as AudioStreamOggVorbis
+	if ogg != null:
+		ogg.loop = true
+	var wav: AudioStreamWAV = audio as AudioStreamWAV
+	if wav != null:
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+
+
+func resolver_musica_final(
+	cancion_directa: AudioStream,
+	ruta_cancion: String,
+	nombre_defecto: String = ""
+) -> AudioStream:
+	if cancion_directa != null:
+		_activar_bucle_audio(cancion_directa)
+		return cancion_directa
+
+	if ruta_cancion != "" and ResourceLoader.exists(ruta_cancion):
+		var stream: AudioStream = load(ruta_cancion) as AudioStream
+		if stream != null:
+			_activar_bucle_audio(stream)
+			return stream
+
+	var permite_fallback: bool = (
+		nombre_defecto != ""
+		and (ruta_cancion == "" or ruta_cancion.get_file().get_basename() == nombre_defecto)
+	)
+	if permite_fallback:
+		for ext: String in EXTENSIONES_AUDIO:
+			var candidata: String = "%s%s.%s" % [CARPETA_MUSICA_LUGARES, nombre_defecto, ext]
+			if ResourceLoader.exists(candidata):
+				var stream_alt: AudioStream = load(candidata) as AudioStream
+				if stream_alt != null:
+					_activar_bucle_audio(stream_alt)
+					return stream_alt
+
+	if ruta_cancion != "" or nombre_defecto != "":
+		var etiqueta: String = ruta_cancion if ruta_cancion != "" else (CARPETA_MUSICA_LUGARES + nombre_defecto)
+		push_warning("No se encontró la música del final: " + etiqueta)
+	return null
+
+
+func _detener_audio_escena(nodo: Node) -> void:
+	if nodo == null or not is_instance_valid(nodo):
+		return
+	if nodo is AudioStreamPlayer:
+		var rep: AudioStreamPlayer = nodo as AudioStreamPlayer
+		if rep != _reproductor_musica and rep != _reproductor_lugar and rep.playing:
+			rep.stop()
+	elif nodo is AudioStreamPlayer2D:
+		var rep2d: AudioStreamPlayer2D = nodo as AudioStreamPlayer2D
+		if rep2d.playing:
+			rep2d.stop()
+	for hijo: Node in nodo.get_children():
+		_detener_audio_escena(hijo)
 
 
 func cortar_llamada() -> void:
