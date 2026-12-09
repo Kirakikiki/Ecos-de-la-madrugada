@@ -21,22 +21,34 @@ const TITULO_DIALOGO = "apagon"
 # Sin canción asignada, el final funciona en silencio, sin errores.
 # Para agregarla: arrastra tu archivo al campo "Cancion" en el Inspector de esta escena,
 # o escribe su ruta en "ruta_cancion", por ejemplo "res://audio/final_apagon.mp3".
+const NOMBRE_MUSICA_DEFECTO: String = "final_alternativo"
+
 @export var cancion: AudioStream
-@export var ruta_cancion = ""
+@export_file("*.ogg", "*.mp3", "*.wav") var ruta_cancion: String = "res://audio/musica/final_alternativo.mp3"
 @export var volumen_db = -8.0            # volumen final de la canción
 @export var fade_musica = 3.0            # segundos del fade in de la música
+@export var fade_salida_musica: float = 1.5  # segundos del fade out al cerrar
+
+const ID_FINAL: String = "final_apagon"
+const TITULO_RESPALDO: String = "3:13"
+const PantallaTituloFinalScene: PackedScene = preload("res://ui/pantalla_titulo_final.tscn")
 
 # ---------- CIERRE ----------
 # Escena a la que se pasa cuando termina el final (por ejemplo, el menú principal).
 # Si lo dejas vacío, se reinicia la partida desde la noche 1.
+@export var fade_a_negro: float = 1.5
+# Si queda vacío, usa automáticamente el título definido en Estado.FINALES_ALT.
+@export var titulo_final: String = ""
 @export_file("*.tscn") var escena_cierre = "res://pantalla_inicio.tscn"
 
 var _imgs: Array[TextureRect] = []
 var _musica: AudioStreamPlayer
+var _pantalla_titulo: Control = null
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Estado.detener_musica()
 	Estado.detener_todos_los_efectos()    # evita que suene algo de la noche anterior
 	_construir()
 	_secuencia()
@@ -52,6 +64,9 @@ func _construir() -> void:
 	# Se crean en orden: imagen3 queda encima de imagen2, y esta encima de imagen1
 	for nombre in NOMBRES:
 		_imgs.append(_crear_imagen(nombre))
+
+	_pantalla_titulo = PantallaTituloFinalScene.instantiate() as Control
+	add_child(_pantalla_titulo)
 
 	_musica = AudioStreamPlayer.new()
 	_musica.name = "Musica"
@@ -101,9 +116,36 @@ func _secuencia() -> void:
 		DialogueManager.show_dialogue_balloon(recurso, TITULO_DIALOGO)
 		await DialogueManager.dialogue_ended
 
-	# CUARTO MOMENTO: la torre sola, sin diálogos
+	# CUARTO MOMENTO: la torre sola, fundido a negro, título final y espera de [E]
 	await get_tree().create_timer(pausa_final).timeout
+	await _fundir_imagenes_a_negro()
+	await _pantalla_titulo.mostrar_titulo_final(_resolver_titulo_final())
+	await _pantalla_titulo.esperar_salida()
 	await _cerrar()
+
+
+func _resolver_titulo_final() -> String:
+	var personalizado: String = titulo_final.strip_edges()
+	if personalizado != "":
+		return personalizado
+	return Estado.obtener_titulo_final(ID_FINAL, TITULO_RESPALDO)
+
+
+func _fundir_imagenes_a_negro() -> void:
+	var visibles: Array[TextureRect] = []
+	for img: TextureRect in _imgs:
+		if img.modulate.a > 0.0:
+			visibles.append(img)
+	if visibles.is_empty():
+		return
+	if fade_a_negro <= 0.0:
+		for img: TextureRect in visibles:
+			img.modulate.a = 0.0
+		return
+	var t_negro: Tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	for img: TextureRect in visibles:
+		t_negro.tween_property(img, "modulate:a", 0.0, fade_a_negro)
+	await t_negro.finished
 
 
 # SEGUNDO MOMENTO: cuaderno -> ciudad. Se llama desde el diálogo con "do! cruzar_a_ciudad()".
@@ -126,9 +168,7 @@ func _cruzar(desde: int, hasta: int, duracion: float) -> void:
 
 
 func _iniciar_musica() -> void:
-	var audio: AudioStream = cancion
-	if audio == null and ruta_cancion != "" and ResourceLoader.exists(ruta_cancion):
-		audio = load(ruta_cancion)
+	var audio: AudioStream = Estado.resolver_musica_final(cancion, ruta_cancion, NOMBRE_MUSICA_DEFECTO)
 	if audio == null:
 		return    # sin canción: la escena sigue en silencio
 	_musica.stream = audio
@@ -140,9 +180,12 @@ func _iniciar_musica() -> void:
 func _cerrar() -> void:
 	if _musica.playing:
 		var t := create_tween()
-		t.tween_property(_musica, "volume_db", -60.0, 1.5)
+		t.tween_property(_musica, "volume_db", -60.0, fade_salida_musica)
 		await t.finished
+		_musica.stop()
 	Guardado.reiniciar_partida()
+	Estado.detener_musica()
+	Estado.detener_todos_los_efectos()
 	if escena_cierre != "":
 		if escena_cierre.ends_with("pantalla_inicio.tscn"):
 			Estado.saltar_intro_menu = true

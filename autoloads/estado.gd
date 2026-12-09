@@ -26,7 +26,9 @@ const EXTENSIONES_AUDIO: Array[String] = ["ogg", "mp3", "wav"]
 const LUGARES_MUSICA: Dictionary = {
 	"iglesia": "noche_iglesia",
 	"parque": "noche_parque",
+	"casa_abandonada": "casa_abandonada",
 }
+const LUGARES_CONTINUOS: Array[String] = ["casa_abandonada"]
 
 const EFECTOS_LINEA_TELEFONICA := [
 	"estatica",
@@ -125,6 +127,10 @@ const FINALES_ALT = {
 			"El culpable sigue suelto entre nosotros. Pero esta mañana, al menos, alguien entró vivo a su casa."
 		]
 	},
+	"final_nino": {
+		"titulo": "Primera luz",
+		"lineas": []
+	},
 	"sin_rumbo": {
 		"titulo": "Noche sin nombre",
 		"lineas": [
@@ -135,6 +141,12 @@ const FINALES_ALT = {
 		]
 	}
 }
+
+
+func obtener_titulo_final(id_final: String, respaldo: String = "Fin del turno") -> String:
+	var datos: Dictionary = FINALES_ALT.get(id_final, {})
+	var titulo: String = str(datos.get("titulo", "")).strip_edges()
+	return titulo if titulo != "" else respaldo
 
 const ESCENAS_FINALES = {
 	"sin_rumbo": "res://final_sin_rumbo.tscn",
@@ -578,6 +590,19 @@ func entrar_lugar_cerrado(
 	fade_entrada: float = 1.0
 ) -> void:
 	_asegurar_reproductor_lugar()
+	if (
+		nombre_lugar in LUGARES_CONTINUOS
+		and _en_lugar_cerrado
+		and _lugar_cerrado_actual == nombre_lugar
+		and _reproductor_lugar != null
+		and is_instance_valid(_reproductor_lugar)
+		and _reproductor_lugar.playing
+	):
+		var escena_cont: Node = get_tree().current_scene
+		if escena_cont != null:
+			_detener_audio_escena(escena_cont)
+		return
+
 	detener_musica()
 	detener_todos_los_efectos()
 
@@ -652,6 +677,40 @@ func _activar_bucle_audio(audio: AudioStream) -> void:
 	var wav: AudioStreamWAV = audio as AudioStreamWAV
 	if wav != null:
 		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+
+
+func resolver_musica_final(
+	cancion_directa: AudioStream,
+	ruta_cancion: String,
+	nombre_defecto: String = ""
+) -> AudioStream:
+	if cancion_directa != null:
+		_activar_bucle_audio(cancion_directa)
+		return cancion_directa
+
+	if ruta_cancion != "" and ResourceLoader.exists(ruta_cancion):
+		var stream: AudioStream = load(ruta_cancion) as AudioStream
+		if stream != null:
+			_activar_bucle_audio(stream)
+			return stream
+
+	var permite_fallback: bool = (
+		nombre_defecto != ""
+		and (ruta_cancion == "" or ruta_cancion.get_file().get_basename() == nombre_defecto)
+	)
+	if permite_fallback:
+		for ext: String in EXTENSIONES_AUDIO:
+			var candidata: String = "%s%s.%s" % [CARPETA_MUSICA_LUGARES, nombre_defecto, ext]
+			if ResourceLoader.exists(candidata):
+				var stream_alt: AudioStream = load(candidata) as AudioStream
+				if stream_alt != null:
+					_activar_bucle_audio(stream_alt)
+					return stream_alt
+
+	if ruta_cancion != "" or nombre_defecto != "":
+		var etiqueta: String = ruta_cancion if ruta_cancion != "" else (CARPETA_MUSICA_LUGARES + nombre_defecto)
+		push_warning("No se encontró la música del final: " + etiqueta)
+	return null
 
 
 func _detener_audio_escena(nodo: Node) -> void:

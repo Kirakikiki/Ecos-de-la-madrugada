@@ -83,6 +83,7 @@ func _ready() -> void:
 	aviso_iglesia.hide()
 	aviso_parque.hide()
 	aviso_casa.hide()
+	aviso_casa.text = "[E] Entrar a la casa abandonada" if Estado.noche == 5 else "[E] Examinar casa abandonada"
 	panel_pensamiento.hide()
 
 	area_volver.body_entered.connect(func(b: Node2D) -> void:
@@ -375,10 +376,25 @@ func _mostrar_pensamiento(texto: String) -> void:
 
 
 func _examinar_casa_abandonada() -> void:
+	if Estado.noche != 5:
+		if ResourceLoader.exists("res://audio/efectos_dialogos/tres_golpes.wav") and _indice_nota_casa == 1:
+			var sfx: AudioStreamPlayer = AudioStreamPlayer.new()
+			sfx.stream = load("res://audio/efectos_dialogos/tres_golpes.wav") as AudioStream
+			sfx.volume_db = -14.0
+			sfx.finished.connect(sfx.queue_free)
+			add_child(sfx)
+			sfx.play()
+		else:
+			Estado.reproducir_efecto("puerta", -12.0)
+		_mostrar_pensamiento(NOTAS_CASA_ABANDONADA[_indice_nota_casa])
+		_indice_nota_casa = (_indice_nota_casa + 1) % NOTAS_CASA_ABANDONADA.size()
+		return
+
 	if _saliendo:
 		return
 	_saliendo = true
 	aviso_casa.hide()
+	_detener_ambiente_calle()
 	Estado.detener_todos_los_efectos()
 	Estado.reproducir_efecto("puerta", -6.0)
 	Transicion.cambiar_escena("res://casa_abandonada_interior.tscn", "Interior de la casa abandonada", 0.65)
