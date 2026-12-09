@@ -3,9 +3,12 @@ extends Control
 
 signal volver_al_menu_solicitado
 
+const FuenteTitulo: Font = preload("res://ui/fuentes/cinzel_titulo.tres")
+const FuenteCursiva: Font = preload("res://ui/fuentes/AveriaSerifLibre-Italic.ttf")
+
 const COLOR_TITULO: Color = Color("e8b86a")
 const COLOR_SUBTITULO: Color = Color("9e9278")
-const TAMANO_TITULO: int = 12
+const TAMANO_TITULO: int = 11
 const TAMANO_SUBTITULO: int = 7
 const DURACION_FADE_TITULO: float = 1.1
 const DURACION_FADE_SUBTITULO: float = 1.4
@@ -37,6 +40,7 @@ func _asegurar_ui() -> void:
 		_titulo_lbl.offset_bottom = 6
 		_titulo_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_titulo_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_titulo_lbl.add_theme_font_override("font", FuenteTitulo)
 		_titulo_lbl.add_theme_color_override("font_color", COLOR_TITULO)
 		_titulo_lbl.add_theme_font_size_override("font_size", TAMANO_TITULO)
 		_titulo_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -53,6 +57,7 @@ func _asegurar_ui() -> void:
 		_sub_lbl.offset_bottom = 28
 		_sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_sub_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_sub_lbl.add_theme_font_override("font", FuenteCursiva)
 		_sub_lbl.add_theme_color_override("font_color", COLOR_SUBTITULO)
 		_sub_lbl.add_theme_font_size_override("font_size", TAMANO_SUBTITULO)
 		_sub_lbl.text = TEXTO_SUBTITULO_DEFECTO

@@ -3,6 +3,9 @@ extends CanvasLayer
 signal dialogo_cerrado
 
 const RUTA_ESTE_SCRIPT := "res://Personajes/dialogo_calle_ui.gd"
+const FuenteNombre: Font = preload("res://ui/fuentes/cinzel_titulo.tres")
+const FuenteTexto: Font = preload("res://ui/fuentes/AveriaSerifLibre-Regular.ttf")
+const FuenteCursiva: Font = preload("res://ui/fuentes/AveriaSerifLibre-Italic.ttf")
 const C_FONDO := Color(0.05, 0.06, 0.09, 0.95)
 const C_BORDE := Color(0.78, 0.58, 0.24, 0.92)
 const C_NOMBRE := Color(0.93, 0.76, 0.44, 1.0)
@@ -91,11 +94,13 @@ func _construir_interfaz() -> void:
 	vbox.add_child(barra)
 
 	_lbl_nombre = Label.new()
+	_lbl_nombre.add_theme_font_override("font", FuenteNombre)
 	_lbl_nombre.add_theme_color_override("font_color", C_NOMBRE)
 	_lbl_nombre.add_theme_font_size_override("font_size", 8)
 	barra.add_child(_lbl_nombre)
 
 	_lbl_rol = Label.new()
+	_lbl_rol.add_theme_font_override("font", FuenteCursiva)
 	_lbl_rol.add_theme_color_override("font_color", C_ROL)
 	_lbl_rol.add_theme_font_size_override("font_size", 6)
 	_lbl_rol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -104,6 +109,7 @@ func _construir_interfaz() -> void:
 
 	_lbl_hint = Label.new()
 	_lbl_hint.text = "[E] Seguir"
+	_lbl_hint.add_theme_font_override("font", FuenteCursiva)
 	_lbl_hint.add_theme_color_override("font_color", C_HINT)
 	_lbl_hint.add_theme_font_size_override("font_size", 6)
 	_lbl_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -118,6 +124,7 @@ func _construir_interfaz() -> void:
 	_lbl_texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_lbl_texto.custom_minimum_size = Vector2(302.0, 26.0)
 	_lbl_texto.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_lbl_texto.add_theme_font_override("font", FuenteTexto)
 	_lbl_texto.add_theme_color_override("font_color", C_TEXTO)
 	_lbl_texto.add_theme_font_size_override("font_size", 7)
 	_lbl_texto.add_theme_constant_override("line_spacing", 1)

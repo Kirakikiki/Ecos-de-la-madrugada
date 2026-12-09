@@ -1,6 +1,7 @@
 extends Control
 
 const VentanaEspaciosScene: PackedScene = preload("res://ventana_espacios.tscn")
+const FuenteTituloMenu: Font = preload("res://ui/fuentes/cinzel_titulo.tres")
 
 const COLOR_SELECCION := Color("fff0c8")
 const COLOR_NORMAL := Color("a89f8e")
@@ -138,8 +139,11 @@ func _construir_ui() -> void:
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		btn.custom_minimum_size = Vector2(118, 18)
-		btn.add_theme_font_size_override("font_size", 9)
+		btn.custom_minimum_size = Vector2(126, 18)
+		btn.add_theme_font_override("font", FuenteTituloMenu)
+		btn.add_theme_font_size_override("font_size", 8)
+		btn.add_theme_color_override("font_outline_color", Color(0.03, 0.04, 0.07, 0.9))
+		btn.add_theme_constant_override("outline_size", 2)
 		btn.modulate.a = 0.0
 		btn.pressed.connect(callbacks[i])
 		btn.mouse_entered.connect(_on_opcion_hover.bind(i))
@@ -292,7 +296,7 @@ func _refrescar_opciones() -> void:
 	for i: int in range(_botones.size()):
 		var btn: Button = _botones[i]
 		var seleccionado: bool = _menu_activo and (i == _indice)
-		btn.text = ("> " + etiquetas[i]) if seleccionado else ("  " + etiquetas[i])
+		btn.text = ("» " + etiquetas[i]) if seleccionado else ("  " + etiquetas[i])
 
 		var sb_sel := StyleBoxFlat.new()
 		sb_sel.bg_color = COLOR_FONDO_SEL if seleccionado else Color(0, 0, 0, 0)
