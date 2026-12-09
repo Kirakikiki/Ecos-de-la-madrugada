@@ -4,6 +4,7 @@ const ESCENA_INICIO := "res://pantalla_inicio.tscn"
 const VentanaEspaciosScene: PackedScene = preload("res://ventana_espacios.tscn")
 const MarcoUIScene: PackedScene = preload("res://ui/marco_ui.tscn")
 const DialogoCalleUI = preload("res://Personajes/dialogo_calle_ui.gd")
+const FuenteTitulo: Font = preload("res://ui/fuentes/cinzel_titulo.tres")
 
 var _raiz: Control
 var _panel_principal: MarcoUI
@@ -53,6 +54,7 @@ func _construir_ui() -> void:
 	var titulo := Label.new()
 	titulo.text = "PAUSA"
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titulo.add_theme_font_override("font", FuenteTitulo)
 	titulo.add_theme_font_size_override("font_size", 10)
 	titulo.add_theme_color_override("font_color", MarcoUI.COLOR_TITULO)
 	vbox.add_child(titulo)

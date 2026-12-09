@@ -1,3 +1,13 @@
 [gd_resource type="Theme" format=3 uid="uid://0ddl03q7h485"]
 
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Regular.ttf" id="1_reg"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Italic.ttf" id="2_ita"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Bold.ttf" id="3_bld"]
+
 [resource]
+default_font = ExtResource("1_reg")
+default_font_size = 7
+Button/fonts/font = ExtResource("3_bld")
+Label/fonts/font = ExtResource("1_reg")
+TooltipLabel/font_sizes/font_size = 7
+TooltipLabel/fonts/font = ExtResource("2_ita")

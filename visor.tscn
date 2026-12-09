@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://7vxi8fqbf28c" path="res://visor.gd" id="1_3ilh3"]
 [ext_resource type="Shader" uid="uid://3p01k7h4xhrd" path="res://visor.gdshader" id="1_lewg6"]
+[ext_resource type="Font" path="res://ui/fuentes/cinzel_titulo.tres" id="2_cinzel"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Italic.ttf" id="3_ita"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_d7sbs"]
 shader = ExtResource("1_lewg6")
@@ -29,6 +31,7 @@ grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="Centro" unique_id=350504313]
 layout_mode = 2
+theme_override_constants/separation = 5
 
 [node name="Imagen" type="TextureRect" parent="Centro/VBox" unique_id=1397931655]
 texture_filter = 1
@@ -39,12 +42,20 @@ stretch_mode = 5
 
 [node name="Titulo" type="Label" parent="Centro/VBox" unique_id=450075015]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.83, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.07, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_cinzel")
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 1
 
 [node name="Texto" type="Label" parent="Centro/VBox" unique_id=1979905695]
-custom_minimum_size = Vector2(220, 0)
+custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.9, 0.83, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.07, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_ita")
 theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 autowrap_mode = 3

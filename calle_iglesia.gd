@@ -47,6 +47,7 @@ const NOTAS_CASA_ABANDONADA := [
 func _ready() -> void:
 	Estado.calle_actual = "iglesia"
 	get_tree().paused = false
+	texto_pensamiento.add_theme_font_override("font", preload("res://ui/fuentes/AveriaSerifLibre-Italic.ttf"))
 	if Estado.regresando_de_interior_iglesia:
 		Estado.regresando_de_interior_iglesia = false
 		jugador.global_position = Vector2(260.0, 162.0)

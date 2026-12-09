@@ -1,5 +1,9 @@
 extends Control
 
+const FuenteTitulo: Font = preload("res://ui/fuentes/cinzel_titulo.tres")
+const FuenteTexto: Font = preload("res://ui/fuentes/AveriaSerifLibre-Regular.ttf")
+const FuenteCursiva: Font = preload("res://ui/fuentes/AveriaSerifLibre-Italic.ttf")
+
 # Paleta extraída de los assets del juego
 const C_AMBAR       := Color("c8933a")
 const C_AMBAR_CLARO := Color("e8b86a")
@@ -67,8 +71,9 @@ func _build_ui() -> void:
 	titulo.offset_bottom = 20
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo.vertical_alignment   = VERTICAL_ALIGNMENT_CENTER
+	titulo.add_theme_font_override("font", FuenteTitulo)
 	titulo.add_theme_color_override("font_color", C_AMBAR)
-	titulo.add_theme_font_size_override("font_size", 11)
+	titulo.add_theme_font_size_override("font_size", 10)
 	add_child(titulo)
 
 	var sep_titulo := ColorRect.new()
@@ -139,6 +144,7 @@ func _make_card(data: Dictionary) -> Panel:
 	var nombre_lbl := Label.new()
 	nombre_lbl.text = data["nombre"]
 	nombre_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nombre_lbl.add_theme_font_override("font", FuenteTitulo)
 	nombre_lbl.add_theme_color_override("font_color", C_AMBAR_CLARO)
 	nombre_lbl.add_theme_font_size_override("font_size", 8)
 	vbox.add_child(nombre_lbl)
@@ -146,6 +152,7 @@ func _make_card(data: Dictionary) -> Panel:
 	var oficio_lbl := Label.new()
 	oficio_lbl.text = data["oficio"]
 	oficio_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	oficio_lbl.add_theme_font_override("font", FuenteCursiva)
 	oficio_lbl.add_theme_color_override("font_color", C_TENUE)
 	oficio_lbl.add_theme_font_size_override("font_size", 6)
 	oficio_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -161,6 +168,7 @@ func _make_card(data: Dictionary) -> Panel:
 	pistas_lbl.size_flags_vertical  = Control.SIZE_EXPAND_FILL
 	pistas_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pistas_lbl.vertical_alignment   = VERTICAL_ALIGNMENT_CENTER
+	pistas_lbl.add_theme_font_override("font", FuenteTexto)
 	pistas_lbl.add_theme_color_override("font_color", C_TEXTO)
 	pistas_lbl.add_theme_font_size_override("font_size", 5)
 	pistas_lbl.add_theme_constant_override("line_spacing", 0)
@@ -171,6 +179,7 @@ func _make_card(data: Dictionary) -> Panel:
 	btn.text = "ACUSAR"
 	btn.custom_minimum_size = Vector2(0, 14)
 	btn.focus_mode = Control.FOCUS_NONE
+	btn.add_theme_font_override("font", FuenteTitulo)
 	btn.add_theme_color_override("font_color", C_AMBAR_CLARO)
 	btn.add_theme_font_size_override("font_size", 7)
 
@@ -223,8 +232,9 @@ func _make_confirmation() -> Control:
 	header_lbl.offset_bottom = 11
 	header_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	header_lbl.vertical_alignment   = VERTICAL_ALIGNMENT_CENTER
+	header_lbl.add_theme_font_override("font", FuenteTitulo)
 	header_lbl.add_theme_color_override("font_color", C_AMBAR_CLARO)
-	header_lbl.add_theme_font_size_override("font_size", 7)
+	header_lbl.add_theme_font_size_override("font_size", 6)
 	modal.add_child(header_lbl)
 
 	var vbox := VBoxContainer.new()
@@ -239,6 +249,7 @@ func _make_confirmation() -> Control:
 
 	_lbl_confirmacion = Label.new()
 	_lbl_confirmacion.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lbl_confirmacion.add_theme_font_override("font", FuenteTexto)
 	_lbl_confirmacion.add_theme_color_override("font_color", C_TEXTO)
 	_lbl_confirmacion.add_theme_font_size_override("font_size", 8)
 	_lbl_confirmacion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -253,8 +264,9 @@ func _make_confirmation() -> Control:
 	btn_si.text = "SÍ"
 	btn_si.focus_mode = Control.FOCUS_NONE
 	btn_si.custom_minimum_size = Vector2(38, 0)
+	btn_si.add_theme_font_override("font", FuenteTitulo)
 	btn_si.add_theme_color_override("font_color", C_AMBAR_CLARO)
-	btn_si.add_theme_font_size_override("font_size", 9)
+	btn_si.add_theme_font_size_override("font_size", 8)
 	var ssi := StyleBoxFlat.new()
 	ssi.bg_color = C_ROJO
 	ssi.border_color = C_AMBAR_OSCURO
@@ -271,8 +283,9 @@ func _make_confirmation() -> Control:
 	btn_no.text = "NO"
 	btn_no.focus_mode = Control.FOCUS_NONE
 	btn_no.custom_minimum_size = Vector2(38, 0)
+	btn_no.add_theme_font_override("font", FuenteTitulo)
 	btn_no.add_theme_color_override("font_color", C_TENUE)
-	btn_no.add_theme_font_size_override("font_size", 9)
+	btn_no.add_theme_font_size_override("font_size", 8)
 	var sno := StyleBoxFlat.new()
 	sno.bg_color = Color("1a1510")
 	sno.border_color = C_LINEA

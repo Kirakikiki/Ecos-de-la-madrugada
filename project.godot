@@ -48,6 +48,11 @@ project/assembly_name="Juego del equipo (3D)"
 
 enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 
+[gui]
+
+theme/custom="res://ui/tema_global.tres"
+theme/custom_font="res://ui/fuentes/AveriaSerifLibre-Regular.ttf"
+
 [input]
 
 move_left={

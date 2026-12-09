@@ -1,6 +1,18 @@
 [gd_resource type="Theme" format=3]
 
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Regular.ttf" id="1_reg"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Italic.ttf" id="2_ita"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Bold.ttf" id="3_bld"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-BoldItalic.ttf" id="4_bli"]
+
 [resource]
+default_font = ExtResource("1_reg")
 default_font_size = 8
-Label/colors/font_color = Color(0.909804, 0.886275, 0.835294, 1)
 Button/colors/font_color = Color(0.909804, 0.886275, 0.835294, 1)
+Button/fonts/font = ExtResource("1_reg")
+Label/colors/font_color = Color(0.909804, 0.886275, 0.835294, 1)
+Label/fonts/font = ExtResource("1_reg")
+RichTextLabel/fonts/bold_font = ExtResource("3_bld")
+RichTextLabel/fonts/bold_italics_font = ExtResource("4_bli")
+RichTextLabel/fonts/italics_font = ExtResource("2_ita")
+RichTextLabel/fonts/normal_font = ExtResource("1_reg")
