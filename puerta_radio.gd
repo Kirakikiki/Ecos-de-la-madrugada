@@ -1,5 +1,8 @@
 extends Area2D
 
+const FuenteTitulo: Font = preload("res://ui/fuentes/cinzel_titulo.tres")
+const FuenteTexto: Font = preload("res://ui/fuentes/AveriaSerifLibre-Regular.ttf")
+
 const C_AMBAR := Color("c8933a")
 const C_AMBAR_CLARO := Color("e8b86a")
 const C_AMBAR_OSCURO := Color("5a3a0a")
@@ -212,6 +215,7 @@ func _construir_modal_confirmacion() -> void:
 	header_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
 	header_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	header_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	header_lbl.add_theme_font_override("font", FuenteTitulo)
 	header_lbl.add_theme_color_override("font_color", C_AMBAR_CLARO)
 	header_lbl.add_theme_font_size_override("font_size", 7)
 	header.add_child(header_lbl)
@@ -228,6 +232,7 @@ func _construir_modal_confirmacion() -> void:
 
 	_lbl_confirmacion = Label.new()
 	_lbl_confirmacion.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lbl_confirmacion.add_theme_font_override("font", FuenteTexto)
 	_lbl_confirmacion.add_theme_color_override("font_color", C_TEXTO)
 	_lbl_confirmacion.add_theme_font_size_override("font_size", 8)
 	_lbl_confirmacion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

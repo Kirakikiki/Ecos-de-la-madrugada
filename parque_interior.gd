@@ -94,6 +94,7 @@ func _ready() -> void:
 	_configurar_farolas_y_profundidad_parque()
 
 	aviso_salida.hide()
+	texto_pensamiento.add_theme_font_override("font", preload("res://ui/fuentes/AveriaSerifLibre-Italic.ttf"))
 	panel_pensamiento.hide()
 
 	puerta_salida.body_entered.connect(func(b: Node2D) -> void:

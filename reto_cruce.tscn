@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cfoqk0webhs3l" path="res://Personajes/Aurelio.tscn" id="3_aurelio"]
 [ext_resource type="TileSet" uid="uid://bw014pfr0adf1" path="res://tileset_suelo.tres" id="4_suelo"]
 [ext_resource type="TileSet" uid="uid://b5x7cbvhicrm5" path="res://tileset_borde_suelo.tres" id="5_borde"]
+[ext_resource type="Font" path="res://ui/fuentes/cinzel_titulo.tres" id="6_cinzel"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
 size = Vector2(16, 220)
@@ -109,6 +110,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
 theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("6_cinzel")
 theme_override_font_sizes/font_size = 11
 text = "¡Cruzaste al otro lado!"
 horizontal_alignment = 1

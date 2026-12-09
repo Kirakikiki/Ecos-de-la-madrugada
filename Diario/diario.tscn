@@ -5,12 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://bjugnoruejxad" path="res://Diario/imagenes/diario1.png" id="1_xlpmq"]
 [ext_resource type="PackedScene" uid="uid://5ctgj0q25fpx" path="res://Diario/slot_palabra.tscn" id="2_tr4tx"]
 [ext_resource type="Texture2D" uid="uid://dxwgnl6rxhas0" path="res://Diario/imagenes/diario2.png" id="3_bdnjn"]
+[ext_resource type="Font" path="res://ui/fuentes/cinzel_titulo.tres" id="4_cinzel"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Bold.ttf" id="5_bld"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Italic.ttf" id="6_ita"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_04tqp"]
 content_margin_left = 8.0
-content_margin_top = 8.0
+content_margin_top = 6.0
 content_margin_right = 8.0
-content_margin_bottom = 8.0
+content_margin_bottom = 6.0
 texture = ExtResource("1_xlpmq")
 texture_margin_left = 3.0
 texture_margin_top = 1.0
@@ -19,9 +22,9 @@ texture_margin_bottom = 1.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6i7j0"]
 content_margin_left = 8.0
-content_margin_top = 8.0
+content_margin_top = 6.0
 content_margin_right = 8.0
-content_margin_bottom = 8.0
+content_margin_bottom = 6.0
 texture = ExtResource("3_bdnjn")
 texture_margin_left = 3.0
 texture_margin_top = 1.0
@@ -73,11 +76,13 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_04tqp")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/Panel/HBoxContainer/Palabras" unique_id=1303160017]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 5
 
 [node name="Titulo" type="Label" parent="Control/MarginContainer/Panel/HBoxContainer/Palabras/VBoxContainer" unique_id=1267790004]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.91, 0.77, 0.48, 1)
+theme_override_fonts/font = ExtResource("4_cinzel")
+theme_override_font_sizes/font_size = 10
 text = "PALABRAS"
 horizontal_alignment = 1
 
@@ -85,8 +90,8 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 3
 columns = 2
 
 [node name="SlotPalabra" parent="Control/MarginContainer/Panel/HBoxContainer/Palabras/VBoxContainer/Grid" unique_id=2040942076 instance=ExtResource("2_tr4tx")]
@@ -139,11 +144,13 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_6i7j0")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/Panel/HBoxContainer/Pistas" unique_id=1693922465]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 6
 
 [node name="Titulo" type="Label" parent="Control/MarginContainer/Panel/HBoxContainer/Pistas/VBoxContainer" unique_id=552527593]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.91, 0.77, 0.48, 1)
+theme_override_fonts/font = ExtResource("4_cinzel")
+theme_override_font_sizes/font_size = 10
 text = "PISTAS"
 horizontal_alignment = 1
 
@@ -151,16 +158,19 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 8
+theme_override_constants/separation = 5
 
 [node name="TituloPista" type="Label" parent="Control/MarginContainer/Panel/HBoxContainer/Pistas/VBoxContainer/Hoja" unique_id=265123807]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.95, 0.86, 0.64, 1)
+theme_override_fonts/font = ExtResource("5_bld")
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
 
 [node name="Imagen" type="TextureRect" parent="Control/MarginContainer/Panel/HBoxContainer/Pistas/VBoxContainer/Hoja" unique_id=627366796]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(56, 56)
+custom_minimum_size = Vector2(52, 50)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
@@ -169,7 +179,9 @@ stretch_mode = 5
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.9, 0.87, 0.8, 1)
+theme_override_fonts/font = ExtResource("6_ita")
+theme_override_font_sizes/font_size = 7
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -179,16 +191,18 @@ theme_override_constants/separation = 8
 
 [node name="Anterior" type="Button" parent="Control/MarginContainer/Panel/HBoxContainer/Pistas/VBoxContainer/Nav" unique_id=588936379]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(48, 16)
+custom_minimum_size = Vector2(48, 15)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("4_cinzel")
+theme_override_font_sizes/font_size = 8
 text = "Anterior"
 
 [node name="Siguiente" type="Button" parent="Control/MarginContainer/Panel/HBoxContainer/Pistas/VBoxContainer/Nav" unique_id=1974438716]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(48, 16)
+custom_minimum_size = Vector2(48, 15)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("4_cinzel")
+theme_override_font_sizes/font_size = 8
 text = "Siguiente"

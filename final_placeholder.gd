@@ -2,6 +2,8 @@ extends Control
 
 const RUTA_DIALOGO_ACUSACION := "res://dialogos/final_acusacion.dialogue"
 const ESCENA_MENU := "res://pantalla_inicio.tscn"
+const FuenteTitulo: Font = preload("res://ui/fuentes/cinzel_titulo.tres")
+const FuenteCursiva: Font = preload("res://ui/fuentes/AveriaSerifLibre-Italic.ttf")
 
 const RETRATOS := {
 	"ernesto": "res://assets/sospechosos/ernesto.jpg",
@@ -81,8 +83,9 @@ func _construir_ui() -> void:
 	_titulo_lbl.offset_bottom = 6
 	_titulo_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_titulo_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_titulo_lbl.add_theme_font_override("font", FuenteTitulo)
 	_titulo_lbl.add_theme_color_override("font_color", Color("e8b86a"))
-	_titulo_lbl.add_theme_font_size_override("font_size", 12)
+	_titulo_lbl.add_theme_font_size_override("font_size", 11)
 	_titulo_lbl.modulate.a = 0.0
 	add_child(_titulo_lbl)
 
@@ -94,6 +97,7 @@ func _construir_ui() -> void:
 	_sub_lbl.offset_bottom = 28
 	_sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_sub_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_sub_lbl.add_theme_font_override("font", FuenteCursiva)
 	_sub_lbl.add_theme_color_override("font_color", Color("9e9278"))
 	_sub_lbl.add_theme_font_size_override("font_size", 7)
 	_sub_lbl.text = "Pulsa [E] para volver al menú"

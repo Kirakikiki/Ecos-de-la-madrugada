@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://bm7jxxx1svrss" path="res://dialogos/balloon.gd" id="1_wapvo"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_pyewq"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_633dk"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Regular.ttf" id="4_reg"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Italic.ttf" id="5_ita"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Bold.ttf" id="6_bld"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-BoldItalic.ttf" id="7_bli"]
+[ext_resource type="Font" path="res://ui/fuentes/cinzel_titulo.tres" id="8_cinzel"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_235ry"]
 content_margin_left = 6.0
@@ -25,12 +30,12 @@ content_margin_left = 6.0
 content_margin_top = 3.0
 content_margin_right = 6.0
 content_margin_bottom = 3.0
-bg_color = Color(0.227451, 0.227451, 0.227451, 1)
+bg_color = Color(0.18, 0.15, 0.1, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(1, 1, 1, 1)
+border_color = Color(0.86, 0.68, 0.34, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -41,11 +46,12 @@ content_margin_left = 6.0
 content_margin_top = 3.0
 content_margin_right = 6.0
 content_margin_bottom = 3.0
-bg_color = Color(0.0666667, 0.0666667, 0.0666667, 1)
+bg_color = Color(0.08, 0.07, 0.06, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
+border_color = Color(0.55, 0.43, 0.22, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -61,33 +67,43 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
+border_color = Color(0.38, 0.3, 0.16, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i6nbm"]
-bg_color = Color(0, 0, 0, 1)
+bg_color = Color(0.03, 0.03, 0.05, 0.95)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
+border_color = Color(0.55, 0.42, 0.2, 0.85)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
 [sub_resource type="Theme" id="Theme_qq3yp"]
+default_font = ExtResource("4_reg")
 default_font_size = 8
+Button/fonts/font = ExtResource("4_reg")
 Button/styles/disabled = SubResource("StyleBoxFlat_235ry")
 Button/styles/focus = SubResource("StyleBoxFlat_ufjut")
 Button/styles/hover = SubResource("StyleBoxFlat_fcbqo")
 Button/styles/normal = SubResource("StyleBoxFlat_t6i7a")
+Label/fonts/font = ExtResource("4_reg")
 MarginContainer/constants/margin_bottom = 4
 MarginContainer/constants/margin_left = 8
 MarginContainer/constants/margin_right = 8
 MarginContainer/constants/margin_top = 4
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_i6nbm")
+RichTextLabel/colors/default_color = Color(0.93, 0.9, 0.82, 1)
+RichTextLabel/fonts/bold_font = ExtResource("6_bld")
+RichTextLabel/fonts/bold_italics_font = ExtResource("7_bli")
+RichTextLabel/fonts/italics_font = ExtResource("5_ita")
+RichTextLabel/fonts/normal_font = ExtResource("4_reg")
 
 [sub_resource type="Animation" id="Animation_i6nbm"]
 resource_name = "progress"
@@ -151,9 +167,13 @@ size_flags_horizontal = 3
 
 [node name="CharacterLabel" type="RichTextLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1215135358]
 unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.501961)
+modulate = Color(0.94, 0.78, 0.46, 0.92)
 layout_mode = 2
 mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("8_cinzel")
+theme_override_fonts/bold_font = ExtResource("8_cinzel")
+theme_override_font_sizes/normal_font_size = 8
+theme_override_font_sizes/bold_font_size = 8
 bbcode_enabled = true
 text = "Character"
 fit_content = true
@@ -172,6 +192,7 @@ size_flags_vertical = 8
 
 [node name="Progress" type="Polygon2D" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=570583621]
 unique_name_in_owner = true
+color = Color(0.94, 0.78, 0.46, 0.9)
 polygon = PackedVector2Array(0, 0, 2.5, 3, 5, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=1392989128]

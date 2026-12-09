@@ -7,6 +7,9 @@ signal partida_cargada(espacio: int)
 signal partida_guardada(espacio: int)
 
 const MarcoUIScene: PackedScene = preload("res://ui/marco_ui.tscn")
+const FuenteTitulo: Font = preload("res://ui/fuentes/cinzel_titulo.tres")
+const FuenteNegrita: Font = preload("res://ui/fuentes/AveriaSerifLibre-Bold.ttf")
+const FuenteCursiva: Font = preload("res://ui/fuentes/AveriaSerifLibre-Italic.ttf")
 
 var modo: Modo = Modo.CARGAR
 var _indice: int = 0
@@ -72,9 +75,11 @@ func actualizar() -> void:
 		fila["ocupado"] = ocupado
 		if ocupado:
 			lbl_izq.text = "Espacio %d · Noche %d" % [espacio, int(info.get("noche", 1))]
+			lbl_izq.add_theme_font_override("font", FuenteNegrita)
 			lbl_der.text = str(info.get("fecha_hora", ""))
 		else:
 			lbl_izq.text = "Espacio %d · Espacio vacío" % espacio
+			lbl_izq.add_theme_font_override("font", FuenteCursiva)
 			lbl_der.text = ""
 
 	_refrescar_seleccion()
@@ -108,6 +113,7 @@ func _construir_ui() -> void:
 
 	_titulo = Label.new()
 	_titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_titulo.add_theme_font_override("font", FuenteTitulo)
 	_titulo.add_theme_font_size_override("font_size", 8)
 	_titulo.add_theme_color_override("font_color", MarcoUI.COLOR_TITULO)
 	contenido.add_child(_titulo)

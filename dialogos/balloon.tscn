@@ -4,6 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://h0i5sagaovdw" path="res://assets/Gemini_Generated_Image_gxao84gxao84gxao.png" id="2_414ji"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_hfvdi"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_1j1j0"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Regular.ttf" id="4_reg"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Italic.ttf" id="5_ita"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Bold.ttf" id="6_bld"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-BoldItalic.ttf" id="7_bli"]
+[ext_resource type="Font" path="res://ui/fuentes/cinzel_titulo.tres" id="8_cinzel"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0pojb"]
 texture = ExtResource("2_414ji")
@@ -21,16 +26,24 @@ texture = ExtResource("2_414ji")
 texture = ExtResource("2_414ji")
 
 [sub_resource type="Theme" id="Theme_qq3yp"]
+default_font = ExtResource("4_reg")
 default_font_size = 6
+Button/fonts/font = ExtResource("4_reg")
 Button/styles/disabled = SubResource("StyleBoxTexture_0pojb")
 Button/styles/focus = SubResource("StyleBoxTexture_bjhji")
 Button/styles/hover = SubResource("StyleBoxTexture_noehk")
 Button/styles/normal = SubResource("StyleBoxTexture_alvpj")
+Label/fonts/font = ExtResource("4_reg")
 MarginContainer/constants/margin_bottom = 3
 MarginContainer/constants/margin_left = 8
 MarginContainer/constants/margin_right = 8
 MarginContainer/constants/margin_top = 3
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_6y8px")
+RichTextLabel/colors/default_color = Color(0.93, 0.9, 0.82, 1)
+RichTextLabel/fonts/bold_font = ExtResource("6_bld")
+RichTextLabel/fonts/bold_italics_font = ExtResource("7_bli")
+RichTextLabel/fonts/italics_font = ExtResource("5_ita")
+RichTextLabel/fonts/normal_font = ExtResource("4_reg")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kvwxa"]
 texture = ExtResource("2_414ji")
@@ -59,6 +72,12 @@ _data = {
 }
 
 [sub_resource type="Theme" id="Theme_nytdc"]
+default_font = ExtResource("4_reg")
+default_font_size = 6
+Button/colors/font_color = Color(0.91, 0.87, 0.78, 1)
+Button/colors/font_focus_color = Color(1, 0.92, 0.72, 1)
+Button/colors/font_hover_color = Color(1, 0.92, 0.72, 1)
+Button/fonts/font = ExtResource("4_reg")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t68b1"]
 texture = ExtResource("2_414ji")
@@ -126,9 +145,13 @@ size_flags_horizontal = 3
 
 [node name="CharacterLabel" type="RichTextLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1215135358]
 unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.501961)
+modulate = Color(0.94, 0.78, 0.46, 0.92)
 layout_mode = 2
 mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("8_cinzel")
+theme_override_fonts/bold_font = ExtResource("8_cinzel")
+theme_override_font_sizes/normal_font_size = 7
+theme_override_font_sizes/bold_font_size = 7
 bbcode_enabled = true
 text = "Character"
 fit_content = true
@@ -148,6 +171,7 @@ size_flags_vertical = 8
 
 [node name="Progress" type="Polygon2D" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=570583621]
 unique_name_in_owner = true
+color = Color(0.94, 0.78, 0.46, 0.9)
 polygon = PackedVector2Array(0, 0, 2.5, 3, 5, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=1392989128]

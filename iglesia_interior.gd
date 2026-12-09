@@ -39,6 +39,7 @@ func _ready() -> void:
 
 	aviso_altar.hide()
 	aviso_salida.hide()
+	texto_pensamiento.add_theme_font_override("font", preload("res://ui/fuentes/AveriaSerifLibre-Italic.ttf"))
 	panel_pensamiento.hide()
 
 	zona_altar.body_entered.connect(func(b: Node2D) -> void:
