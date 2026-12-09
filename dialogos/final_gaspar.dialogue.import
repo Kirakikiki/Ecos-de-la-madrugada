@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c5ejyvw5qfpyo"
+path="res://.godot/imported/final_gaspar.dialogue-f489fffc3f51d96367b98e6e5a2d2e79.tres"
+
+[deps]
+
+source_file="res://dialogos/final_gaspar.dialogue"
+dest_files=["res://.godot/imported/final_gaspar.dialogue-f489fffc3f51d96367b98e6e5a2d2e79.tres"]
+
+[params]
+
+defaults=true

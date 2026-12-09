@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b7hx2t3acdpmr"
+path="res://.godot/imported/final_ernesto.dialogue-3961fac5c442f197b83186c1bf320b91.tres"
+
+[deps]
+
+source_file="res://dialogos/final_ernesto.dialogue"
+dest_files=["res://.godot/imported/final_ernesto.dialogue-3961fac5c442f197b83186c1bf320b91.tres"]
+
+[params]
+
+defaults=true
