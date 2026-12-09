@@ -1,5 +1,12 @@
 extends Node2D
 
+@export_group("Audio del lugar")
+@export var cancion_iglesia: AudioStream = null
+@export_file("*.mp3", "*.ogg", "*.wav") var ruta_cancion_iglesia: String = "res://audio/musica/noche_iglesia.mp3"
+@export var volumen_musica_db: float = -6.0
+@export var fade_entrada_seg: float = 1.0
+@export var fade_salida_seg: float = 0.8
+
 @onready var jugador: CharacterBody2D = $Aurelio
 @onready var zona_altar: Area2D = $ZonaAltar
 @onready var aviso_altar: Label = $ZonaAltar/Aviso
@@ -65,6 +72,8 @@ func _ready() -> void:
 	)
 
 	_iniciar_ambiente()
+	if is_instance_valid(HudPa) and HudPa.has_method("refrescar"):
+		HudPa.refrescar(false)
 
 
 func _process(delta: float) -> void:
@@ -96,26 +105,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _iniciar_ambiente() -> void:
-	if ResourceLoader.exists("res://audio/efectos_dialogos/goteo.wav"):
-		var goteo := AudioStreamPlayer.new()
-		goteo.name = "GoteoIglesia"
-		goteo.stream = load("res://audio/efectos_dialogos/goteo.wav")
-		goteo.volume_db = -14.0
-		goteo.finished.connect(goteo.play)
-		add_child(goteo)
-		goteo.play()
-
-	if ResourceLoader.exists("res://audio/efectos_dialogos/reloj.mp3"):
-		var reloj := AudioStreamPlayer.new()
-		reloj.name = "EcoReloj"
-		var st = load("res://audio/efectos_dialogos/reloj.mp3")
-		if st is AudioStreamMP3:
-			st.loop = true
-		reloj.stream = st
-		reloj.volume_db = -15.0
-		reloj.finished.connect(reloj.play)
-		add_child(reloj)
-		reloj.play()
+	var audio: AudioStream = cancion_iglesia
+	if audio == null and ruta_cancion_iglesia != "" and ResourceLoader.exists(ruta_cancion_iglesia):
+		audio = load(ruta_cancion_iglesia) as AudioStream
+	Estado.entrar_lugar_cerrado("iglesia", audio, volumen_musica_db, fade_entrada_seg)
 
 
 func _mostrar_pensamiento(texto: String) -> void:
@@ -134,6 +127,7 @@ func _salir_a_calle_iglesia() -> void:
 	if _saliendo:
 		return
 	_saliendo = true
+	Estado.salir_a_calle(fade_salida_seg)
 	Estado.detener_todos_los_efectos()
 	Estado.reproducir_efecto("puerta", -6.0)
 	Estado.regresando_de_interior_iglesia = true

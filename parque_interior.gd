@@ -1,5 +1,12 @@
 extends Node2D
 
+@export_group("Audio del lugar")
+@export var cancion_parque: AudioStream = null
+@export_file("*.mp3", "*.ogg", "*.wav") var ruta_cancion_parque: String = "res://audio/musica/noche_parque.mp3"
+@export var volumen_musica_db: float = -6.0
+@export var fade_entrada_seg: float = 1.0
+@export var fade_salida_seg: float = 0.8
+
 @onready var jugador: CharacterBody2D = $Mundo/Aurelio
 @onready var puerta_salida: Area2D = $PuertaSalida
 @onready var aviso_salida: Label = $PuertaSalida/Aviso
@@ -118,6 +125,8 @@ func _ready() -> void:
 	_conectar_zona(zona_reja_norte, aviso_reja_norte, "reja_norte")
 
 	_iniciar_ambiente()
+	if is_instance_valid(HudPa) and HudPa.has_method("refrescar"):
+		HudPa.refrescar(false)
 
 
 func _conectar_zona(area: Area2D, aviso: Label, clave: String) -> void:
@@ -201,26 +210,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _iniciar_ambiente() -> void:
-	if ResourceLoader.exists("res://audio/efectos_dialogos/viento.mp3"):
-		var viento := AudioStreamPlayer.new()
-		viento.name = "VientoParque"
-		var st = load("res://audio/efectos_dialogos/viento.mp3")
-		if st is AudioStreamMP3:
-			st.loop = true
-		viento.stream = st
-		viento.volume_db = -10.5
-		viento.finished.connect(viento.play)
-		add_child(viento)
-		viento.play()
-
-	if ResourceLoader.exists("res://audio/efectos_dialogos/goteo.wav"):
-		var agua := AudioStreamPlayer.new()
-		agua.name = "AguaFuente"
-		agua.stream = load("res://audio/efectos_dialogos/goteo.wav")
-		agua.volume_db = -16.5
-		agua.finished.connect(agua.play)
-		add_child(agua)
-		agua.play()
+	var audio: AudioStream = cancion_parque
+	if audio == null and ruta_cancion_parque != "" and ResourceLoader.exists(ruta_cancion_parque):
+		audio = load(ruta_cancion_parque) as AudioStream
+	Estado.entrar_lugar_cerrado("parque", audio, volumen_musica_db, fade_entrada_seg)
 
 
 func _mostrar_pensamiento(texto: String) -> void:
@@ -239,6 +232,7 @@ func _salir_a_calle_iglesia() -> void:
 	if _saliendo:
 		return
 	_saliendo = true
+	Estado.salir_a_calle(fade_salida_seg)
 	Estado.detener_todos_los_efectos()
 	Estado.reproducir_efecto("puerta", -7.0)
 	Estado.regresando_de_parque = true

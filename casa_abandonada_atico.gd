@@ -1,5 +1,11 @@
 extends Node2D
 
+@export_group("Audio del lugar")
+@export var cancion_casa: AudioStream = null
+@export_file("*.ogg", "*.mp3", "*.wav") var ruta_cancion_casa: String = "res://audio/musica/casa_abandonada.mp3"
+@export var volumen_musica_db: float = -6.0
+@export var fade_entrada_seg: float = 1.0
+
 @onready var jugador: CharacterBody2D = $Aurelio
 @onready var escalera_bajada: Area2D = $EscaleraBajada
 @onready var aviso_bajada: Label = $EscaleraBajada/Aviso
@@ -217,17 +223,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _iniciar_ambiente() -> void:
-	if ResourceLoader.exists("res://audio/efectos_dialogos/viento.mp3"):
-		var viento := AudioStreamPlayer.new()
-		viento.name = "VientoAtico"
-		var st = load("res://audio/efectos_dialogos/viento.mp3")
-		if st is AudioStreamMP3:
-			st.loop = true
-		viento.stream = st
-		viento.volume_db = -12.5
-		viento.finished.connect(viento.play)
-		add_child(viento)
-		viento.play()
+	if Estado.noche != 5:
+		return
+	var audio_casa: AudioStream = cancion_casa
+	if audio_casa == null and ruta_cancion_casa != "" and ResourceLoader.exists(ruta_cancion_casa):
+		audio_casa = load(ruta_cancion_casa) as AudioStream
+	Estado.entrar_lugar_cerrado("casa_abandonada", audio_casa, volumen_musica_db, fade_entrada_seg)
 
 
 func _mostrar_pensamiento(texto: String) -> void:

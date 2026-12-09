@@ -27,6 +27,9 @@ var _postes_farola: Array[Dictionary] = []
 
 
 func _ready() -> void:
+	Estado.calle_actual = "principal"
+	if Estado.esta_en_lugar_cerrado():
+		Estado.salir_a_calle(0.8)
 	_iniciar_viento_ambiente()
 	_jugador_ref = get_tree().get_first_node_in_group("jugador") as Node2D
 	if Estado.regresando_de_iglesia:
@@ -38,6 +41,8 @@ func _ready() -> void:
 	_iniciar_trafico_cruce_ambiente()
 	_actualizar_profundidad_postes()
 	_mostrar_nota_pista_guardada() # si acaba de ganar un reto, muestra la nota del diario
+	if is_instance_valid(HudPa) and HudPa.has_method("refrescar"):
+		HudPa.refrescar(false)
 
 
 func _process(delta: float) -> void:
@@ -148,6 +153,8 @@ func _actualizar_profundidad_postes() -> void:
 
 
 func _iniciar_viento_ambiente() -> void:
+	if get_node_or_null("VientoAmbiente") != null:
+		return
 	if ResourceLoader.exists("res://audio/efectos_dialogos/viento.mp3"):
 		var viento := AudioStreamPlayer.new()
 		viento.name = "VientoAmbiente"
