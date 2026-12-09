@@ -12,6 +12,7 @@ extends CanvasLayer
 ]
 #@export var escenas_visibles: Array[String] = ["res://calle.tscn", "res://lugar_panaderia.tscn"]
 
+const FuentePA: Font = preload("res://ui/fuentes/cinzel_titulo.tres")
 const ENCENDIDO = Color("#FFC15E")
 const NUCLEO = Color("#FFF4D6")
 const APAGADO = Color("#3A3D48")
@@ -141,7 +142,7 @@ func _encender(i, retraso):
 	_tweens[i] = t
 
 func _dibujar():
-	var fnt = fuente if fuente else ThemeDB.fallback_font
+	var fnt = fuente if fuente else FuentePA
 	var ancho = 26 + (total - 1) * SEPARACION + 14
 	var origen: Vector2 = Vector2(margen_esquina).floor()
 

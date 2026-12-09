@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://boqdd1b1gngfc" path="res://assets/cabina/nube_pensamiento.png" id="22_nube"]
 [ext_resource type="Texture2D" uid="uid://bj0rxhc1yysx0" path="res://Personajes/Sprits/Aurelio/right.png" id="23_aurelio_right"]
 [ext_resource type="Texture2D" uid="uid://vdee4dey022y" path="res://assets/cabina/ventana_frente.png" id="24_ventana_frente"]
+[ext_resource type="FontFile" path="res://ui/fuentes/AveriaSerifLibre-Italic.ttf" id="25_ita"]
 
 [sub_resource type="Image" id="Image_os6jd"]
 data = {
@@ -798,6 +799,7 @@ offset_bottom = 81.0
 scale = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(0.16, 0.11, 0.07, 1)
 theme_override_constants/line_spacing = -1
+theme_override_fonts/font = ExtResource("25_ita")
 theme_override_font_sizes/font_size = 9
 horizontal_alignment = 1
 vertical_alignment = 1

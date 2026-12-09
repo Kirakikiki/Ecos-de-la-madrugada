@@ -1,0 +1,21 @@
+~ gaspar_advertencia
+Gaspar: ¡Usted no entiende! ¡Yo no apagaba las luces! ¡Intentaba mantenerlas encendidas!
+Aurelio: Ya tuvo suficientes oportunidades para explicar lo que estaba haciendo.
+Gaspar: ¡Escúcheme! Cuando todas se apagan, alguien puede caminar por el pueblo sin que nadie lo vea. ¡Eso es lo que he estado intentando evitar!
+=> END
+
+~ gaspar_ninio
+Niño: ¿Señor Aurelio? Tengo que decirle algo...
+Aurelio: Te escucho. ¿Qué sucede?
+Niño: El hombre está aquí. Escuché sus llaves... Está subiendo las escaleras.
+=> END
+
+~ gaspar_puerta
+Hombre: Buenas noches, locutor. Ha estado haciendo demasiadas preguntas.
+Aurelio: ¿Quién eres?
+Hombre: Alguien a quien nunca debió buscar.
+=> END
+
+~ gaspar_grabacion
+Aurelio: Si alguien encuentra esta grabación... no confíen en las luces. Él siempre estuvo ahí.
+=> END

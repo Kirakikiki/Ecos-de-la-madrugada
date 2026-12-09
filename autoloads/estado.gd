@@ -185,6 +185,9 @@ var posicion_retorno_reto: Vector2 = Vector2.ZERO
 var pista_recien_guardada : String = ""
 var calle_actual: String = "iglesia"
 
+# VARIABLES PARA FINALES
+var acusado: String = ""
+
 # Reproductores de efectos de sonido, línea telefónica y música persistente
 var reproductores_efectos: Dictionary = {}
 var _reproductor_musica: AudioStreamPlayer = null
@@ -737,23 +740,11 @@ func terminar_juego(final: String) -> void:
 	juego_terminado.emit(final)
 
 
-func culpar(sospechoso: String) -> void:
-	var sospechosos_validos = [
-		"ernesto",
-		"gaspar",
-		"hijo_marta"
-	]
+func culpar(id: String) -> void:
+	acusado = id
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://final_jugador.tscn")
 
-	if sospechoso not in sospechosos_validos:
-		push_warning("Sospechoso no válido: " + sospechoso)
-		return
-
-	acusado_elegido = sospechoso
-	final_actual = "acusa_" + sospechoso
-
-	print("El jugador ha culpado a: ", acusado_elegido)
-
-	Transicion.cambiar_escena("res://final_placeholder.tscn", "", 1.0)
 
 
 # ---------------------------------------------------------

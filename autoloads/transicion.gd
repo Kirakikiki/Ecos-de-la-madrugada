@@ -10,7 +10,8 @@ const VELOCIDAD_TEXTO := 38.0
 const LECTURA_BASE := 1.2
 const LECTURA_POR_LETRA := 0.03
 const TAMANO_TEXTO := 10
-const RUTA_FUENTE := ""
+const RUTA_FUENTE := "res://ui/fuentes/AveriaSerifLibre-Italic.ttf"
+const RUTA_FUENTE_AVISO := "res://ui/fuentes/AveriaSerifLibre-Regular.ttf"
 
 var _rect: ColorRect
 var _label: Label
@@ -60,7 +61,9 @@ func _ready() -> void:
 	if RUTA_FUENTE != "" and ResourceLoader.exists(RUTA_FUENTE):
 		var f = load(RUTA_FUENTE)
 		_label.add_theme_font_override("font", f)
-		_aviso.add_theme_font_override("font", f)
+	if RUTA_FUENTE_AVISO != "" and ResourceLoader.exists(RUTA_FUENTE_AVISO):
+		var fa = load(RUTA_FUENTE_AVISO)
+		_aviso.add_theme_font_override("font", fa)
 
 
 func esta_ocupado() -> bool:
