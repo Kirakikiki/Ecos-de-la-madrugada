@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b6afd6reybv6m"]
 
-[ext_resource type="Script" path="res://menu_pausa.gd" id="1_mp"]
+[ext_resource type="Script" uid="uid://dxlp6pcpim7lv" path="res://menu_pausa.gd" id="1_mp"]
 
-[node name="MenuPausa" type="CanvasLayer"]
+[node name="MenuPausa" type="CanvasLayer" unique_id=2036486511]
 layer = 130
 script = ExtResource("1_mp")

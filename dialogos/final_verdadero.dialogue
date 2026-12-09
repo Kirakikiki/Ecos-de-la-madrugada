@@ -1,0 +1,68 @@
+~ verdad_desaparicion
+Marta: ¿Te sucede algo? Llevas días comportándote de una manera extraña.
+Hijo: No me pasa nada. Déjame tranquilo.
+Marta: Soy tu madre. Puedes contarme lo que sea.
+Hijo: No entenderías.
+=> END
+
+~ verdad_crimen
+Hijo: ¡Oye! ¡Tú! ¿Qué estabas haciendo aquí?
+Niño: Yo... no vi nada.
+Hijo: ¡No mientas! ¡Te vi mirando!
+=> END
+
+~ verdad_sotano
+Niño: Por favor, déjeme ir. Mi familia debe estar buscándome.
+Hijo: Si alguien descubre que estás aquí, todo será mucho peor.
+=> END
+
+~ verdad_llamadas
+Narrador: Las primeras llamadas eran breves y entrecortadas. El niño tenía miedo de ser descubierto, pero sabía que aquella podía ser su única oportunidad de escapar.
+Narrador: No imaginaba que la misma radio que utilizaba para distraerse terminaría siendo la herramienta que permitiría encontrarlo.
+=> END
+
+~ verdad_conclusion
+Aurelio: No era un desconocido que había llegado al pueblo. Era su propio hijo...
+Aurelio: Necesito que envíen agentes inmediatamente. Sé dónde está el niño y quién lo tiene.
+=> END
+
+~ verdad_ultima_llamada
+Niño: ¿Señor Aurelio? ¿Sigue ahí?
+Aurelio: Sí, te escucho. ¿Estás solo?
+Niño: Creo que sí. Escuché que salió otra vez.
+Aurelio: Escúchame con atención. Ya sabemos dónde estás. Voy a ir a buscarte.
+Niño: ¿De verdad?
+Aurelio: Te lo prometo. Pero necesito que te mantengas escondido hasta que lleguemos.
+Niño: Está bien... Tengo mucho miedo.
+Aurelio: Aguanta un poco más. Esta vez no estarás solo.
+=> END
+
+~ verdad_rescate
+Agente: Silencio. ¿Escucharon eso?
+Agente: ¡Policía! ¡Abra la puerta!
+Aurelio: ¡Es él! ¡Es el niño que ha estado llamando a la emisora!
+Niño: ¿Señor Aurelio...?
+Aurelio: Sí, pequeño. Ya estamos aquí.
+Niño: Pensé que no iba a venir...
+Aurelio: Te dije que no dejaría de escucharte.
+=> END
+
+~ verdad_detencion
+Agente: ¡Alto! ¡Policía!
+Hijo: ¡No! ¡No pueden estar aquí!
+Agente: ¡Está detenido! No oponga resistencia.
+Hijo: ¡No saben lo que están haciendo!
+Hijo: ¡Tú! ¡No debiste hablar con nadie!
+Aurelio: Se acabó. Ya no tienes a quién esconderte.
+=> END
+
+~ verdad_amanecer
+Marta: ¿Por qué...? ¿Por qué hiciste todo esto?
+Aurelio: Buenas noches, pueblo. Esta madrugada hemos encontrado al niño que llevaba varias noches comunicándose con nuestra emisora. Está a salvo y el responsable ha sido detenido.
+Aurelio: Durante mucho tiempo escuchamos historias, rumores y voces que parecían no tener relación entre sí. Pero algunas veces, basta con escuchar con atención para descubrir la verdad.
+Niño: Soy yo, señor Aurelio. Ya estoy con mi familia.
+Aurelio: Me alegra mucho escucharlo.
+Niño: Gracias por contestar mis llamadas.
+Aurelio: Gracias a ti por confiar en mí.
+Narrador: El sol comenzó a iluminar las calles del pueblo. Gaspar pudo regresar a sus rondas sin temor. Ernesto volvió a abrir su panadería y Rosa dejó de mirar el reloj de la torre.
+=> END

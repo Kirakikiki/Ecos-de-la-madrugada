@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://qs5jjuaclfas"]
+
+[ext_resource type="Script" uid="uid://b3a0r2stxw345" path="res://final_jugador.gd" id="1_t318a"]
+
+[node name="FinalJugador" type="Control" unique_id=450900366]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_t318a")

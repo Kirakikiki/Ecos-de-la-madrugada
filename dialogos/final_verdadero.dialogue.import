@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c50ichq47ns4g"
+path="res://.godot/imported/final_verdadero.dialogue-1f78f8adfcf63d569d69d0a183730e04.tres"
+
+[deps]
+
+source_file="res://dialogos/final_verdadero.dialogue"
+dest_files=["res://.godot/imported/final_verdadero.dialogue-1f78f8adfcf63d569d69d0a183730e04.tres"]
+
+[params]
+
+defaults=true
